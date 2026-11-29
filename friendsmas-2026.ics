@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Friendsmas//2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:friendsmas-2026-1219@friendsmas
+DTSTAMP:20261129T000000Z
+DTSTART:20261219T073000Z
+DTEND:20261219T135900Z
+SUMMARY:Friendsmas 2026
+LOCATION:5 Parker Street\, Labrador QLD
+DESCRIPTION:Secret Santa ($50 budget)\, sunset on the terrace from 6pm\, ga
+ mes to be announced. Visitor parking is underground\, or there is street p
+ arking. Dress code: festive\, tacky\, PJs or all three.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Friendsmas is tomorrow. Got your Secret Santa gift?
+END:VALARM
+END:VEVENT
+END:VCALENDAR

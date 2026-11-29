@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Friendsmas 2026: The One With The Secret Santa</title>
+<meta name="description" content="Friendsmas season 15. Saturday 19 December, 5.30pm. Secret Santa, sunset on the terrace, games to be announced.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6E1118">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Friendsmas 2026: The One With The Secret Santa">
+<meta property="og:description" content="Saturday 19 December, 5.30pm. Secret Santa, sunset on the terrace, games to be announced.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='26' y='3' width='12' height='10' rx='2' fill='%23F4C04E'/%3E%3Ccircle cx='32' cy='38' r='24' fill='%23E0312F'/%3E%3Ccircle cx='24' cy='30' r='6' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#6E1118; --night-2:#5A0D14; --night-3:#3A060B;
+  --paper:#FFFDF7; --ink:#2A1214; --ink-soft:#6B4F4C;
+  --red:#E0312F; --red-deep:#B3211E; --gold:#F4C04E; --coral:#FF7A59;
+  --mist:#F7D3CE; --line:rgba(255,214,208,.22);
+  --marker:'Permanent Marker','Marker Felt','Comic Sans MS',cursive;
+  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --nav-h:66px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.4' stroke-linecap='round' opacity='.07'%3E%3Cpath id='f' d='M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5' transform='translate(40 52)'/%3E%3Cpath d='M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5' transform='translate(172 28) scale(.7)'/%3E%3Cpath d='M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5' transform='translate(214 166) scale(1.2)'/%3E%3Cpath d='M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5' transform='translate(92 196) scale(.85)'/%3E%3Cpath d='M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5' transform='translate(138 112) scale(.55)'/%3E%3C/g%3E%3C/svg%3E") repeat;color:#fff;font:400 17px/1.6 var(--sans);padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));overflow-x:hidden;-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+h1[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+h1,h2,h3{font-family:var(--marker);font-weight:400;line-height:1.12;margin:0 0 .45em;letter-spacing:.01em}
+h2{font-size:clamp(30px,7.4vw,42px)}
+p{margin:0 0 1em}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .12s,background-color .2s;-webkit-tap-highlight-color:transparent;user-select:none}
+.btn:active{transform:scale(.96)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-red{background:var(--paper);color:var(--red-deep)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.btn-ghost-ink{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn[disabled]{opacity:.6;cursor:progress}
+.linkbtn{background:none;border:0;padding:6px 0;color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ---------- nav + sound ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(52,5,10,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a,.tab-sound{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:var(--nav-h);color:var(--mist);text-decoration:none;font-weight:700;font-size:13px;-webkit-tap-highlight-color:transparent}
+.tab-sound{background:none;border:0;padding:0;cursor:pointer;font-family:var(--sans)}
+.tab-sound svg{display:block;width:22px;height:22px;fill:currentColor}
+.tab-sound #musicLbl{max-width:100%;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab-sound.on{color:#fff}
+.tab-sound.on svg{fill:var(--gold)}
+.tabs .ico{font-size:22px;line-height:1.1}
+.tabs a[aria-current="page"]{color:#fff}
+.tabs a[aria-current="page"]::after{content:"";width:26px;height:3px;border-radius:2px;background:var(--gold);margin-top:3px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(108px + env(safe-area-inset-top)) 20px 48px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(62% 46% at 50% 36%,#9A2129 0%,rgba(154,33,41,0) 72%),var(--night)}
+.garland{position:absolute;left:0;right:0;top:0;z-index:2;pointer-events:none}
+.garland svg{display:block}
+.garland .glow,.page-garland .glow,.intro-garland .glow{animation:twinkle var(--tw,2.4s) ease-in-out var(--td,0s) infinite alternate}
+@keyframes twinkle{from{opacity:.2}to{opacity:.95}}
+.garland .hang,.intro-garland .hang{animation:bsway var(--hw,4.5s) ease-in-out var(--hd,0s) infinite alternate}
+@keyframes bsway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.bow-top{position:absolute;z-index:4;width:64px;height:auto;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+#safeProbe{position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none}
+.snow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-12px;left:var(--l);width:var(--d);height:var(--d);border-radius:50%;background:#fff;opacity:var(--o);animation:fall var(--t) linear var(--dl) infinite}
+@keyframes fall{to{transform:translate3d(var(--x),110vh,0)}}
+
+.ornament-wrap{position:relative;z-index:3;width:min(76vw,370px);margin-top:4px;transform-origin:50% -90px;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.ornament-wrap.ring{animation:ring 1.3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ring{0%{transform:rotate(0)}14%{transform:rotate(10deg)}34%{transform:rotate(-8deg)}54%{transform:rotate(5deg)}74%{transform:rotate(-2.5deg)}100%{transform:rotate(0)}}
+.ribbon{position:absolute;left:50%;bottom:110%;width:6px;height:90px;transform:translateX(-50%);background:linear-gradient(90deg,#a87a22,#f9dc85 45%,#c08d2a);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.ornament{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:50%;border:0;padding:0;margin:0;cursor:pointer;background:none;-webkit-tap-highlight-color:transparent}
+.o-ball{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0,#F3EEE6 45%,#CFC5B8 85%,#A3978A 100%);box-shadow:0 34px 60px rgba(30,0,4,.55),0 10px 22px rgba(30,0,4,.35)}
+.o-cap{position:absolute;left:50%;top:-5%;z-index:2;width:17%;height:9%;transform:translateX(-50%);border-radius:5px 5px 9px 9px;background:repeating-linear-gradient(90deg,rgba(80,50,0,.2) 0 2px,rgba(0,0,0,0) 2px 6px),linear-gradient(90deg,#7A5410 0%,#E8C462 22%,#FFF1BE 38%,#D6A73C 58%,#8C6416 82%,#C99A2E 100%);box-shadow:inset 0 -3px 4px rgba(60,35,0,.45),0 3px 6px rgba(0,0,0,.35)}
+.o-cap::after{content:"";position:absolute;left:-7%;right:-7%;bottom:-16%;height:36%;border-radius:0 0 50% 50%;background:linear-gradient(90deg,#6E4A0C,#E2B94F 30%,#FBE7A6 45%,#B88A26 70%,#6E4A0C);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.o-loop{position:absolute;left:50%;top:-12%;z-index:1;width:8%;height:9%;transform:translateX(-50%);border:3px solid #D9AB43;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,240,190,.45),0 1px 2px rgba(0,0,0,.3)}
+.bubble{position:absolute;right:-2%;top:2%;z-index:3;max-width:58%;background:#fff;color:var(--ink);font:700 15px/1.3 var(--sans);padding:10px 14px;border-radius:18px 18px 18px 4px;box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(8px) scale(.9);transform-origin:0 100%;transition:opacity .2s,transform .25s;pointer-events:none;text-align:left}
+.bubble.show{opacity:1;transform:none}
+.ornament-hint{margin:14px 0 0;font-size:13px;color:var(--mist);opacity:.8}
+
+.episode-no{margin:22px 0 2px;color:var(--mist);font-weight:700;font-size:15px}
+.episode-title{font-size:clamp(31px,8.6vw,54px);margin:0 auto 18px}
+.episode-title .eo-line{display:block}
+.eo-art{display:block;width:min(88vw,540px);height:auto;margin:8px auto 0}
+.airs{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 14px;margin:0 0 26px;color:var(--mist);font-weight:700;font-size:15px}
+.airs .lead{width:100%;font-size:15px}
+.airs b{font:800 clamp(30px,8.4vw,46px)/1 var(--sans);color:var(--gold);font-variant-numeric:tabular-nums;margin-right:4px}
+.airs .live{display:inline-flex;align-items:center;gap:8px;color:#fff;font:800 22px var(--sans)}
+.airs .live::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.hero-actions{position:relative;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cal{position:static}
+.cal summary{list-style:none}
+.cal summary::-webkit-details-marker{display:none}
+.cal-menu{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);z-index:5;background:var(--paper);border-radius:14px;padding:6px;min-width:240px;box-shadow:0 18px 40px rgba(0,0,0,.45);text-align:left}
+.cal-menu a{display:block;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700}
+.cal-menu a:hover,.cal-menu a:focus-visible{background:#F2ECDD}
+.cal-menu small{display:block;font-weight:600;color:var(--ink-soft)}
+
+/* ---------- episode column ---------- */
+.col{max-width:660px;margin:0 auto;padding:0 20px}
+.block{margin:84px 0}
+section[id]{scroll-margin-top:20px}
+.captions{margin:0}
+.captions span{background:#050d0a;color:#fff;font-weight:600;font-size:18px;line-height:2.05;padding:3px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lede{font-size:19px}
+.title-img{margin:0 0 .5em;line-height:0}
+.title-img img{display:block;width:min(100%,var(--tw,500px));height:auto;margin:0 auto}
+.centered{text-align:center}
+.starring-img{display:block;width:min(100%,440px);height:auto;margin:0 auto}
+.view{position:relative}
+.page-garland{position:absolute;left:0;right:0;top:0;z-index:1;pointer-events:none}
+
+.sheet{background:var(--paper);color:var(--ink);border-radius:4px;padding:26px 22px 14px;box-shadow:0 20px 44px rgba(0,0,0,.38);transform:rotate(-.7deg)}
+.sheet h2{color:var(--ink);margin-bottom:2px}
+.sheet .sub{color:var(--ink-soft);font-size:15px;font-weight:600;margin:0 0 6px;padding-bottom:14px;border-bottom:2px solid var(--red)}
+.sheet dl{margin:0}
+.sheet .row{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed #D8D0BE}
+.sheet .row:last-child{border-bottom:0}
+.sheet dt{font-weight:800;font-size:14px;color:var(--ink-soft);padding-top:2px}
+.sheet dd{margin:0;font-weight:700;font-size:17px;line-height:1.45}
+.sheet dd small{display:block;font-weight:500;font-size:15px;color:var(--ink-soft);margin-top:2px}
+.sheet dd a{color:var(--red-deep);font-weight:700;margin-right:14px;white-space:nowrap;display:inline-block}
+
+.rules ul{list-style:none;margin:0;padding:0}
+.rules li{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.rules li:last-child{border-bottom:1px solid var(--line)}
+.rules .e{font-size:24px;line-height:1.25}
+
+.intro-copy{color:var(--mist);font-size:18px}
+.chips{border:0;padding:0;margin:0 0 20px;min-width:0}
+.chips legend{font-weight:800;margin:0 0 10px;padding:0}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid rgba(191,216,203,.45);font-weight:700;font-size:15px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background-color .15s,border-color .15s}
+.chip input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.chip input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.card{position:relative;background:var(--paper);color:var(--ink);border-radius:5px;padding:18px 18px 10px;box-shadow:0 20px 44px rgba(0,0,0,.38);transition:box-shadow .2s}
+.card:focus-within{box-shadow:0 0 0 3px var(--gold),0 20px 44px rgba(0,0,0,.38)}
+.prompt-row{display:flex;gap:12px;align-items:flex-start;padding-bottom:12px;border-bottom:2px solid #F2A0A0}
+.prompt{flex:1;margin:0;font-weight:700;font-size:17px;line-height:1.4}
+.dice{flex:none;border:0;background:#F1EBDD;color:var(--ink);border-radius:10px;min-height:42px;padding:0 12px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
+.dice:active{transform:rotate(-8deg)}
+.card textarea{display:block;width:100%;min-height:150px;resize:vertical;border:0;outline:0;margin-top:2px;background:transparent repeating-linear-gradient(to bottom,transparent 0 29px,#C3DAF0 29px 30px);background-attachment:local;font:21px/30px var(--marker);color:var(--ink);padding:0 2px}
+.card textarea::placeholder{color:#A3ADA7}
+.count{text-align:right;font-size:13px;color:var(--ink-soft);margin-top:4px}
+.stamp{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-11deg) scale(1.7);border:4px solid var(--red);color:var(--red);font:800 21px/1.2 var(--sans);white-space:nowrap;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;text-align:center;background:rgba(255,253,247,.9)}
+.card.sealed .stamp{animation:stamp .38s cubic-bezier(.2,1.5,.4,1) forwards}
+.card.sealed textarea{opacity:.3}
+@keyframes stamp{to{opacity:1;transform:translate(-50%,-50%) rotate(-11deg) scale(1)}}
+.who{display:grid;gap:14px;margin:26px 0 22px}
+.field label{display:block;font-weight:800;margin-bottom:6px}
+.field input{width:100%;min-height:50px;border-radius:12px;border:0;padding:0 16px;font:600 17px var(--sans);background:var(--paper);color:var(--ink)}
+.field.dim{opacity:.4}
+.switch{display:flex;align-items:center;gap:12px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.switch input{-webkit-appearance:none;appearance:none;width:50px;height:30px;border-radius:999px;background:rgba(191,216,203,.28);position:relative;cursor:pointer;flex:none;margin:0;transition:background-color .2s}
+.switch input::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch input:checked{background:var(--gold)}
+.switch input:checked::after{transform:translateX(20px)}
+.send-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.form-status{min-height:1.6em;margin:14px 0 0;font-weight:700}
+.form-status.err{color:#FFB4A6}
+.tally{color:var(--mist);font-size:15px;margin-top:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.credits{text-align:center}
+.credits .aside{color:var(--mist);margin-top:-6px}
+.credits ul{list-style:none;padding:0;margin:20px 0 0}
+.credits li{font:800 clamp(25px,6.8vw,36px)/1.4 var(--sans)}
+.credits li.cat{font:italic 600 19px/1.6 var(--sans);color:var(--mist);margin-top:10px}
+
+.play{width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--ink);border:0;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.play:active{transform:scale(.94)}
+.play svg{width:22px;height:22px;fill:currentColor;margin-left:3px}
+.track.playing .play svg{margin-left:0}
+.tracks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.track{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;border-radius:18px;background:rgba(0,0,0,.18);transition:background-color .2s}
+.track.playing{background:rgba(244,192,78,.16)}
+.track-text{flex:1;min-width:0}
+.track-text b{display:block;font-size:17px;line-height:1.3}
+.track-text span{color:var(--mist);font-size:14px}
+.track-bar{height:4px;border-radius:2px;background:rgba(255,214,208,.2);margin-top:8px;overflow:hidden}
+.track-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s linear}
+.music-note{color:var(--mist);text-wrap:balance}
+.play[disabled]{opacity:.45;cursor:default}
+.foot{text-align:center;color:var(--mist);font-size:14px;padding:30px 20px 40px}
+
+/* ---------- games ---------- */
+.page-head{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:calc(104px + env(safe-area-inset-top)) 20px 6px;text-align:center}
+.page-head h1{margin:0 0 10px}
+.page-head p{color:var(--mist);font-size:19px;max-width:34ch;margin-left:auto;margin-right:auto}
+.envelopes{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 16px;max-width:900px;margin:30px auto 0;padding:0 20px}
+.env{background:none;border:0;padding:0;cursor:pointer;text-align:center;color:#fff;-webkit-tap-highlight-color:transparent}
+.env .paper{position:relative;display:block;aspect-ratio:1.45/1;background:#F5ECD8;border-radius:6px;box-shadow:0 14px 28px rgba(0,0,0,.38);overflow:hidden}
+.env .paper::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:#E9DCBC;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .paper::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(0,0,0,.07) 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),rgba(0,0,0,.07) 50%,transparent calc(50% + 1px))}
+.seal{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);z-index:1;width:30%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F26A63,var(--red) 55%,#9A1B18);display:grid;place-items:center;font:clamp(18px,5vw,26px)/1 var(--marker);color:#FFE3DE;box-shadow:0 2px 0 rgba(0,0,0,.2),inset 0 0 0 3px rgba(0,0,0,.08)}
+.env .label{display:block;font-family:var(--marker);font-size:22px;margin-top:12px}
+.env .tba{display:block;color:var(--mist);font-size:14px;font-weight:700}
+.env.shake .paper{animation:shake .5s}
+@keyframes shake{20%{transform:rotate(-5deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.game-card{background:var(--paper);color:var(--ink);border-radius:6px;padding:20px;text-align:left;box-shadow:0 14px 28px rgba(0,0,0,.38)}
+.game-card h3{font-size:26px;color:var(--red-deep);margin-bottom:6px}
+.game-card p{margin:0}
+.games-cta{max-width:900px;margin:34px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.games-cta p{margin:0;color:var(--mist);font-weight:600}
+.hof{max-width:660px;margin:84px auto 0;padding:0 20px}
+.hof ul{list-style:none;padding:0;margin:18px 0 0}
+.hof li{padding:14px 0;border-top:1px solid var(--line)}
+.hof li:last-child{border-bottom:1px solid var(--line)}
+.hof b{display:block;font-family:var(--marker);font-weight:400;font-size:23px;color:var(--gold);line-height:1.3}
+.hof li span{color:var(--mist)}
+
+/* ---------- extras ---------- */
+.menu{max-width:700px;margin:26px auto 0;padding:0 20px}
+.menu details{border-top:1px solid var(--line)}
+.menu details:last-child{border-bottom:1px solid var(--line)}
+.menu summary{list-style:none;display:flex;align-items:center;gap:14px;padding:20px 2px;cursor:pointer;font:800 21px/1.25 var(--sans);-webkit-tap-highlight-color:transparent}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary small{display:block;font:600 15px/1.4 var(--sans);color:var(--mist);margin-top:3px}
+.cur{flex:none;width:0;height:0;border-left:13px solid var(--gold);border-top:9px solid transparent;border-bottom:9px solid transparent;opacity:.25;transition:opacity .15s,transform .2s}
+.menu summary:hover .cur,.menu summary:focus-visible .cur,.menu details[open] .cur{opacity:1}
+.menu details[open] .cur{transform:rotate(90deg)}
+.panel{padding:0 2px 28px 27px}
+.text-bubble{background:var(--paper);color:var(--ink);border-radius:20px 20px 20px 5px;padding:16px 18px;font-weight:700;font-size:18px;line-height:1.45;margin:0 0 16px;max-width:30em}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px}
+.panic{width:150px;height:150px;border-radius:50%;border:6px solid var(--paper);cursor:pointer;background:radial-gradient(circle at 38% 32%,#F5706A,var(--red) 55%,#931917);color:#fff;font:34px/1 var(--marker);box-shadow:0 10px 0 #7d1412,0 22px 30px rgba(0,0,0,.4);margin:6px 0 30px;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+.panic:active{transform:translateY(8px);box-shadow:0 2px 0 #7d1412,0 8px 14px rgba(0,0,0,.4)}
+.gift-price{display:block;color:var(--ink-soft);font-weight:600;font-size:15px;margin-top:6px}
+.quiz-step{color:var(--mist);font-weight:700;font-size:14px;margin:0 0 6px}
+.quiz h3{font:800 21px/1.35 var(--sans);margin:0 0 14px}
+.quiz-opts{display:grid;gap:10px}
+.quiz-opts button{text-align:left;background:transparent;border:1.5px solid rgba(191,216,203,.45);border-radius:14px;padding:14px 16px;font-weight:700;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent}
+.quiz-opts button:hover{border-color:var(--gold)}
+.quiz-result h3{font:400 32px/1.15 var(--marker);color:var(--gold)}
+.board{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:520px}
+.pad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;font-weight:800;font-size:15px;color:#fff;-webkit-tap-highlight-color:transparent;transition:transform .08s,background-color .15s}
+.pad .ico{font-size:30px;line-height:1}
+.pad:active,.pad.hit{transform:scale(.95);background:rgba(244,192,78,.25)}
+.hint{color:var(--mist);font-size:14px;margin-top:14px}
+
+/* ---------- toast, confetti ---------- */
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:80;background:var(--paper);color:var(--ink);padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;width:max-content;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150}
+
+/* ---------- intro ---------- */
+.intro{position:fixed;inset:0;z-index:200;background:#000;color:#fff;overflow:hidden;transition:opacity .5s;--orn:min(64vw,330px,40vh);--hang:calc(116px + env(safe-area-inset-top))}
+.intro.out{opacity:0}
+.intro-garland{position:absolute;left:0;right:0;top:0;z-index:2;pointer-events:none}
+.intro .bow-top{z-index:5}
+.intro-hang{position:absolute;left:50%;top:var(--hang);z-index:4;width:var(--orn);margin-left:calc(var(--orn) / -2);opacity:0;transition:opacity .7s;animation:sway 5s ease-in-out infinite alternate}
+.intro-hang.show{opacity:1}
+.intro-hang .ornament{cursor:default}
+.intro-start,.intro-sub{position:absolute;left:0;right:0;z-index:4;top:calc(var(--hang) + var(--orn) + 30px);padding:0 24px;text-align:center}
+.intro-start .tiny{color:var(--mist);font-weight:700;margin:0 0 4px}
+.intro-start p{color:var(--mist)}
+.intro-start .btn{margin-top:6px;font-size:18px;min-height:56px;padding:0 30px}
+.intro-sub{margin:0;font:clamp(28px,7.6vw,44px)/1.1 var(--marker);color:#fff;opacity:0;transition:opacity .7s}
+.intro-sub img{display:block;width:min(84vw,500px);height:auto;margin:8px auto 0}
+.intro-sub.show{opacity:1}
+.skip{position:absolute;z-index:6;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+.stage{position:absolute;left:50%;top:calc(50% + 34px);z-index:3;width:min(92vw,760px);transform:translate(-50%,-50%);text-align:center;opacity:0;transition:opacity .45s}
+.stage .t-img{display:block;height:auto;margin:0 auto}
+.stage .t-prev{width:min(88vw,560px)}
+.stage .t-starring{width:auto;max-width:88vw;max-height:min(70vh,700px)}
+.stage .t-starring.roll{animation:roll 6.5s linear forwards}
+@keyframes roll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.stage.on{opacity:1}
+.stage p{font:clamp(27px,7vw,50px)/1.25 var(--marker);margin:0;text-wrap:balance}
+.stage .small{font:700 18px var(--sans);color:var(--mist);margin-bottom:10px}
+.stage ul{list-style:none;margin:0;padding:0}
+.stage li{font:800 clamp(26px,7vw,44px)/1.35 var(--sans);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.stage li.on{opacity:1;transform:none}
+.stage li.cat{font:italic 600 20px/1.6 var(--sans);color:var(--mist)}
+
+/* ---------- host mode ---------- */
+.host{position:fixed;inset:0;z-index:120;background:radial-gradient(70% 60% at 50% 40%,#93202A,#3A060B);color:#fff;display:flex;flex-direction:column;overflow:auto}
+.host-setup{max-width:660px;width:100%;margin:0 auto;padding:calc(48px + env(safe-area-inset-top)) 20px 40px}
+.host-setup h1{font-size:clamp(40px,10vw,60px)}
+.host-setup p{color:var(--mist)}
+.host-setup label.paste{display:block;font-weight:800;margin:22px 0 8px}
+.host-setup textarea{width:100%;border:0;border-radius:12px;padding:14px;font:500 16px/1.5 var(--sans);background:var(--paper);color:var(--ink)}
+.host-setup .row-btns{margin-top:20px}
+.host-show{flex:1;display:flex;flex-direction:column;min-height:100%}
+.host-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+.h-meta{color:var(--mist);font-weight:700;margin:0}
+.h-cat{font-family:var(--marker);color:var(--gold);font-size:clamp(24px,3.6vw,44px);margin:8px 0 18px}
+.h-text{font:800 clamp(28px,5.4vw,74px)/1.2 var(--sans);max-width:22ch;margin:0;text-wrap:balance}
+.h-text.rolling{animation:pulse .5s ease-in-out infinite alternate;color:var(--mist)}
+.h-text.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pulse{to{opacity:.4;transform:scale(.97)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.h-by{margin:24px 0 0;color:var(--mist);font-size:clamp(17px,2vw,26px)}
+.h-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px;background:rgba(0,0,0,.28)}
+.h-controls button{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.h-controls button.primary{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.keys{text-align:center;color:var(--mist);font-size:13px;padding:0 16px 14px;margin:0;background:rgba(0,0,0,.28)}
+
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .tabs{top:14px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);grid-template-columns:repeat(4,auto);border-radius:999px;border:1px solid var(--line);padding:4px}
+  .tabs a,.tab-sound{flex-direction:row;gap:8px;height:44px;padding:0 18px;font-size:15px;border-radius:999px}
+  .tab-sound{border-left:1px solid var(--line);border-radius:0 999px 999px 0}
+  .tabs .ico{font-size:18px}
+  .tab-sound svg{width:18px;height:18px}
+  .tab-sound #musicLbl{max-width:150px}
+  .tabs a[aria-current="page"]{background:rgba(255,255,255,.1)}
+  .tabs a[aria-current="page"]::after{display:none}
+  .hero{padding-top:calc(178px + env(safe-area-inset-top))}
+  .toast{bottom:28px}
+  .page-head{padding-top:calc(186px + env(safe-area-inset-top))}
+  .envelopes{grid-template-columns:repeat(3,1fr);gap:34px 26px}
+  .board{grid-template-columns:repeat(3,1fr)}
+  section[id]{scroll-margin-top:80px}
+  .sheet{padding:32px 34px 18px}
+  .sheet .row{grid-template-columns:130px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ornament-wrap,.ornament-wrap.ring,.intro-hang,.garland .glow,.garland .hang,.page-garland .glow,.intro-garland .glow,.stage .t-starring.roll{animation:none}
+  .snow{display:none}
+  .stage li{transform:none}
+  .airs .live::before{animation:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="bulbGlow"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".95"/><stop offset=".35" stop-color="#FFD873" stop-opacity=".45"/><stop offset="1" stop-color="#FFD873" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gGold" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFF3C2"/><stop offset=".45" stop-color="#F4C04E"/><stop offset="1" stop-color="#9C6A12"/></radialGradient>
+    <radialGradient id="gSilver" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#E4E9EC"/><stop offset="1" stop-color="#8E979C"/></radialGradient>
+    <radialGradient id="gGreen" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#A6E8BA"/><stop offset=".45" stop-color="#2E8A4C"/><stop offset="1" stop-color="#0E4424"/></radialGradient>
+    <symbol id="bow" viewBox="-34 -20 68 52">
+      <path d="M-3 4 L-15 30 L-8 26 L-4 32 L2 6Z" fill="#D9A02E" stroke="#8C6416" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M3 4 L15 30 L8 26 L4 32 L-2 6Z" fill="#E7B23F" stroke="#8C6416" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M0 0 C-10 -16 -32 -16 -30 -2 C-29 10 -12 8 0 0Z" fill="url(#gGold)" stroke="#8C6416" stroke-width="1.4"/>
+      <path d="M0 0 C10 -16 32 -16 30 -2 C29 10 12 8 0 0Z" fill="url(#gGold)" stroke="#8C6416" stroke-width="1.4"/>
+      <ellipse cx="0" cy="0" rx="6" ry="6.5" fill="#F4C04E" stroke="#8C6416" stroke-width="1.4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Opening credits (first visit) -->
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Opening credits" hidden>
+  <div class="intro-garland" id="introGarland" aria-hidden="true"></div>
+  <svg class="bow-top" id="introBow" viewBox="-34 -20 68 52" aria-hidden="true"><use href="#bow" x="-34" y="-20" width="68" height="52"/></svg>
+  <button class="skip" id="introSkip" type="button">Skip intro</button>
+  <div class="intro-hang show" id="introHang" aria-hidden="true">
+    <span class="ribbon"></span>
+    <div class="ornament"><span class="o-loop"></span><span class="o-cap"></span><canvas class="o-ball" id="introCanvas" width="600" height="600"></canvas></div>
+  </div>
+  <div class="intro-start" id="introStart">
+    <h2 class="sr-only">Merry Friendsmas</h2>
+    <p class="tiny">Season 15, Episode 1</p>
+    <p>Sound on for the full experience.</p>
+    <button class="btn btn-gold" id="introPlay" type="button">&#9654;&nbsp; Start the episode</button>
+  </div>
+  <p class="intro-sub" id="introSub" aria-hidden="true">The One With<img src="title-secret-santa.png" alt="" width="1200" height="161"></p>
+  <div class="stage" id="introStage" aria-live="polite" hidden></div>
+</div>
+
+<nav class="tabs" aria-label="Pages">
+  <a href="#episode" data-tab="episode" aria-current="page"><span class="ico" aria-hidden="true">📺</span>Episode</a>
+  <a href="#games" data-tab="games"><span class="ico" aria-hidden="true">🎲</span>Games</a>
+  <a href="#extras" data-tab="extras"><span class="ico" aria-hidden="true">📼</span>Extras</a>
+  <button class="tab-sound" id="musicBtn" type="button" aria-label="Music"><span class="ico" aria-hidden="true"><svg id="musicIco" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span id="musicLbl">Music</span></button>
+</nav>
+
+
+<main>
+<!-- ================= EPISODE ================= -->
+<div id="view-episode" class="view">
+  <header class="hero">
+    <div class="garland" id="garland" aria-hidden="true"></div>
+    <svg class="bow-top" id="bowTop" viewBox="-34 -20 68 52" aria-hidden="true"><use href="#bow" x="-34" y="-20" width="68" height="52"/></svg>
+    <span id="safeProbe" aria-hidden="true"></span>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+
+    <div class="ornament-wrap" id="ornWrap">
+      <span class="ribbon" aria-hidden="true"></span>
+      <button class="ornament" id="ornament" type="button" aria-label="Merry Friendsmas 2026. Tap to ring the ornament.">
+        <span class="o-loop" aria-hidden="true"></span>
+        <span class="o-cap" aria-hidden="true"></span>
+        <canvas class="o-ball" id="ornCanvas" width="600" height="600" aria-hidden="true"></canvas>
+      </button>
+      <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+    </div>
+    <p class="ornament-hint">Tap the ornament</p>
+
+    <p class="episode-no">Season 15, Episode 1</p>
+    <h1 class="episode-title"><span class="eo-line">The One With</span><img class="eo-art" src="title-secret-santa.png" alt="The Secret Santa" width="1200" height="161"></h1>
+    <p class="sr-only">Starts Saturday 19 December 2026 at 5.30pm.</p>
+    <div class="airs" id="airs" aria-hidden="true"></div>
+    <div class="hero-actions">
+      <details class="cal" id="calMenu">
+        <summary class="btn btn-gold">Add to calendar</summary>
+        <div class="cal-menu">
+          <a href="friendsmas-2026.ics" download="friendsmas-2026.ics">iPhone, Mac or Outlook<small>Downloads a calendar invite</small></a>
+          <a id="gcalLink" href="#" target="_blank" rel="noopener">Google Calendar<small>Opens in a new tab</small></a>
+        </div>
+      </details>
+      <a class="btn btn-ghost" href="#writers-room">Pitch a joke</a>
+    </div>
+  </header>
+
+  <div class="col">
+    <section class="block centered" aria-labelledby="prev-h">
+      <h2 id="prev-h" class="title-img" style="--tw:420px"><img src="title-previously.png" alt="Previously on Funmas" width="1000" height="653"></h2>
+      <p class="captions"><span>Grown adults blew cotton balls off cups with party horns.</span> <span>Someone put out a candle by fanning it with a paper plate held in their mouth.</span> <span>A candy cane went into a bottle with the focus of a brain surgeon.</span> <span>Nobody has fully recovered.</span></p>
+    </section>
+
+    <section class="block" aria-labelledby="ep-h">
+      <h2 id="ep-h" class="title-img"><img src="title-episode.png" alt="Tonight's episode" width="1200" height="444"></h2>
+      <p class="lede">Friendsmas is back for season 15. The most wonderful, chaotic, slightly competitive night of the year, now with a Secret Santa. That means you're not just buying a gift, you're carrying the reputation of the whole group on your shoulders. No pressure.</p>
+      <p>Expect a sunset on the terrace, good food, games nobody is allowed to know about yet, and at least one person getting far too invested in a cotton ball. Last year's champions, your crown is on the line.</p>
+    </section>
+
+    <section class="block" aria-labelledby="cs-h">
+      <div class="sheet">
+        <h2 id="cs-h">Call sheet</h2>
+        <p class="sub">Friendsmas, season 15, episode 1</p>
+        <dl>
+          <div class="row"><dt>Date</dt><dd>Saturday 19 December</dd></div>
+          <div class="row"><dt>Call time</dt><dd>5.30pm<small>Or whenever you roll in. We know who you are.</small></dd></div>
+          <div class="row"><dt>Golden hour</dt><dd>On the terrace from 6pm<small>The sun goes down around 6.40pm.</small></dd></div>
+          <div class="row"><dt>Location</dt><dd>5 Parker Street, Labrador<small><a id="gmapsLink" href="https://www.google.com/maps/search/?api=1&amp;query=5%20Parker%20Street%2C%20Labrador%20QLD" target="_blank" rel="noopener">Google Maps</a><a href="https://maps.apple.com/?address=5%20Parker%20Street%2C%20Labrador%20QLD%2C%20Australia" target="_blank" rel="noopener">Apple Maps</a></small></dd></div>
+          <div class="row"><dt>Parking</dt><dd>Visitor parking is underground<small>Street parking is available too.</small></dd></div>
+          <div class="row"><dt>Wardrobe</dt><dd>Festive, tacky, PJs or all three</dd></div>
+          <div class="row"><dt>Secret Santa</dt><dd>$50 budget, one gift, total secrecy</dd></div>
+          <div class="row"><dt>Bring</dt><dd>Your gift, your appetite and your game face</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block rules" aria-labelledby="rules-h">
+      <h2 id="rules-h">Secret Santa rules</h2>
+      <ul>
+        <li><span class="e" aria-hidden="true">🤫</span><span>You get one name. Keep it secret. Yes, that means you, the one who can't hold their tongue after two drinks 🍷</span></li>
+        <li><span class="e" aria-hidden="true">💸</span><span>Stick to the $50 budget. No going over!</span></li>
+        <li><span class="e" aria-hidden="true">🚫</span><span>No gift cards unless you've genuinely run out of ideas and personality.</span></li>
+        <li><span class="e" aria-hidden="true">♻️</span><span>Regifting is allowed if you're brave enough to look them in the eye 👀</span></li>
+        <li><span class="e" aria-hidden="true">😁</span><span>If you get a bad gift, you smile and say "oh my god, I love it." That's the Christmas spirit ✨</span></li>
+      </ul>
+    </section>
+
+    <section class="block" id="writers-room" aria-labelledby="wr-h">
+      <h2 id="wr-h">The writers' room</h2>
+      <p class="intro-copy">Pitch a joke, a confession, a prediction or a game idea. Every pitch gets read out on the night, so make it count.</p>
+
+      <form name="writers-room" id="pitchForm" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="writers-room">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="prompt" id="promptField" value="">
+
+        <fieldset class="chips">
+          <legend>What are you pitching?</legend>
+          <div class="chip-row">
+            <label class="chip"><input type="radio" name="category" value="Episode title" checked><span>🎬 Episode title</span></label>
+            <label class="chip"><input type="radio" name="category" value="Cracker joke"><span>🎄 Cracker joke</span></label>
+            <label class="chip"><input type="radio" name="category" value="Confession"><span>🤫 Confession</span></label>
+            <label class="chip"><input type="radio" name="category" value="Prediction"><span>🔮 Prediction</span></label>
+            <label class="chip"><input type="radio" name="category" value="Roast"><span>🔥 Roast (keep it festive)</span></label>
+            <label class="chip"><input type="radio" name="category" value="Game idea"><span>🎲 Game idea</span></label>
+          </div>
+        </fieldset>
+
+        <div class="card" id="pitchCard">
+          <div class="prompt-row">
+            <p class="prompt" id="promptText">Name tonight's episode. It has to start with "The One Where" or "The One With".</p>
+            <button class="dice" type="button" id="newPrompt" aria-label="Show a different prompt">🎲 New prompt</button>
+          </div>
+          <label class="sr-only" for="message">Your pitch</label>
+          <textarea id="message" name="message" maxlength="300" rows="5" placeholder="The One Where Someone Brings a Gift Card"></textarea>
+          <p class="count" id="count">0/300</p>
+          <div class="stamp" aria-hidden="true">Sealed until<br>19 December</div>
+        </div>
+
+        <div class="who">
+          <div class="field" id="nameField">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="given-name" maxlength="40" placeholder="So we know who to blame">
+          </div>
+          <label class="switch"><input type="checkbox" id="anon" name="anonymous" value="yes"> Keep me anonymous</label>
+        </div>
+
+        <div class="send-row">
+          <button class="btn btn-red" type="submit" id="sendBtn">Seal it in the vault</button>
+          <button class="btn btn-ghost" type="button" id="againBtn" hidden>Pitch another one</button>
+        </div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="tally" id="tally" hidden></p>
+      </form>
+    </section>
+
+    <section class="block credits" aria-labelledby="cast-h">
+      <h2 id="cast-h" class="sr-only">Starring</h2>
+      <img class="starring-img" id="starringImg" src="title-starring.png" alt="Starring Kristina and Chris, Ivana and Sam, Nicolas and John, Oscar and Sergen, Elon, Ozan, Paula, and the cat as the cat" width="898" height="1301">
+      <ul id="castList" hidden></ul>
+      <p class="aside" style="margin-top:14px">In no particular order. Don't start.</p>
+    </section>
+
+    <section class="block" id="musicSection" aria-labelledby="music-h">
+      <h2 id="music-h" class="title-img" style="--tw:420px"><img src="title-music.png" alt="Music" width="1200" height="436"></h2>
+      <p class="music-note centered" id="musicNote">Every page has its own song. Tap one to play it.</p>
+      <ul class="tracks" id="trackList"></ul>
+    </section>
+  </div>
+  <footer class="foot">Friendsmas 2026. Filmed in front of a live studio audience on a terrace in Labrador.</footer>
+</div>
+
+<!-- ================= GAMES ================= -->
+<div id="view-games" class="view" hidden>
+  <div class="page-garland" data-garland aria-hidden="true"></div>
+  <div class="page-head">
+    <h1 tabindex="-1" class="title-img"><img src="title-the-games.png" alt="The games" width="1200" height="221"></h1>
+    <p id="gamesIntro">To be announced. The writers are still arguing about this one.</p>
+  </div>
+  <div class="envelopes" id="gamesGrid"></div>
+  <div class="games-cta">
+    <p>Got a better idea?</p>
+    <button class="btn btn-gold" type="button" id="pitchGameBtn">Pitch a game</button>
+  </div>
+  <section class="hof" aria-labelledby="hof-h">
+    <h2 id="hof-h">Funmas 2025 hall of fame</h2>
+    <p style="color:var(--mist)">Last year's line-up. Defending champions, you know who you are.</p>
+    <ul>
+      <li><b>Snow blower</b><span>Cotton balls versus party horns. The cotton balls lost.</span></li>
+      <li><b>Christmas fan-atic</b><span>A paper plate, a mouth and a candle. Dignity optional.</span></li>
+      <li><b>Chimney drop</b><span>Two people, one ribbon, one candy cane, zero chill.</span></li>
+      <li><b>Holiday hollar</b><span>Yelling "merry Christmas" at tea lights until they gave up.</span></li>
+      <li><b>Christmas touchdown</b><span>Precision placement. No throwing. A lot of arguing.</span></li>
+    </ul>
+  </section>
+  <footer class="foot">Rules will be explained on the night. Arguing about them is part of the game.</footer>
+</div>
+
+<!-- ================= EXTRAS ================= -->
+<div id="view-extras" class="view" hidden>
+  <div class="page-garland" data-garland aria-hidden="true"></div>
+  <div class="page-head">
+    <h1 tabindex="-1" class="title-img"><img src="title-bonus-features.png" alt="Bonus features" width="1200" height="162"></h1>
+    <p>Everything that didn't make the final cut.</p>
+  </div>
+  <div class="menu">
+    <details>
+      <summary><span class="cur" aria-hidden="true"></span><span>Running late?<small>Excuse generator for the group chat</small></span></summary>
+      <div class="panel">
+        <p class="text-bubble" id="excuseText">Tap the button for a believable excuse.</p>
+        <div class="row-btns">
+          <button class="btn btn-gold" type="button" id="excuseBtn">Give me an excuse</button>
+          <button class="btn btn-ghost" type="button" id="copyExcuse">Copy it</button>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><span class="cur" aria-hidden="true"></span><span>Secret Santa panic button<small>Gift ideas under $50, for emergencies</small></span></summary>
+      <div class="panel">
+        <button class="panic" type="button" id="panicBtn">Panic</button>
+        <p class="text-bubble" id="giftText" hidden></p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="cur" aria-hidden="true"></span><span>What kind of Secret Santa are you?<small>Four questions. No wrong answers (there are wrong answers).</small></span></summary>
+      <div class="panel"><div class="quiz" id="quiz"></div></div>
+    </details>
+    <details>
+      <summary><span class="cur" aria-hidden="true"></span><span>Studio soundboard<small>For reading out the pitches on the night</small></span></summary>
+      <div class="panel">
+        <div class="board">
+          <button class="pad" type="button" data-sound="rimshot"><span class="ico" aria-hidden="true">🥁</span>Ba-dum-tss</button>
+          <button class="pad" type="button" data-sound="applause"><span class="ico" aria-hidden="true">👏</span>Applause</button>
+          <button class="pad" type="button" data-sound="drumroll"><span class="ico" aria-hidden="true">🪘</span>Drumroll</button>
+          <button class="pad" type="button" data-sound="trombone"><span class="ico" aria-hidden="true">🎺</span>Sad trombone</button>
+          <button class="pad" type="button" data-sound="sleigh"><span class="ico" aria-hidden="true">🔔</span>Sleigh bells</button>
+          <button class="pad" type="button" data-sound="jingle"><span class="ico" aria-hidden="true">🎄</span>Jingle</button>
+        </div>
+        <p class="hint">No sound on an iPhone? Check the silent switch is off.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="cur" aria-hidden="true"></span><span>Replay the opening credits<small>Previously on Funmas…</small></span></summary>
+      <div class="panel"><button class="btn btn-gold" type="button" id="replayIntro">Roll the credits</button></div>
+    </details>
+  </div>
+  <footer class="foot">No reindeer were harmed in the making of this website.</footer>
+</div>
+</main>
+
+<!-- ================= HOST MODE (open with #host) ================= -->
+<div id="host" class="host" role="dialog" aria-modal="true" aria-labelledby="hostTitle" hidden>
+  <div class="host-setup" id="hostSetup">
+    <h1 id="hostTitle">Host mode</h1>
+    <p>Read the pitches out on the night. In Netlify, open <b>Forms</b>, choose <b>writers-room</b> and select <b>Download as CSV</b>. Load that file here, or paste the pitches in, one per line.</p>
+    <div class="row-btns">
+      <label class="btn btn-gold" for="hostFile">Load the CSV</label>
+      <input class="sr-only" type="file" id="hostFile" accept=".csv,text/csv,text/plain">
+    </div>
+    <label class="paste" for="hostPaste">Or paste them here</label>
+    <textarea id="hostPaste" rows="7" placeholder="One pitch per line"></textarea>
+    <p style="margin-top:16px"><label class="switch"><input type="checkbox" id="hostShuffle" checked> Shuffle the order</label></p>
+    <div class="row-btns">
+      <button class="btn btn-red" type="button" id="hostStart">Start the show</button>
+      <button class="btn btn-ghost" type="button" id="hostDemo">Try it with sample pitches</button>
+    </div>
+    <p class="form-status" id="hostMsg" role="status" aria-live="polite"></p>
+    <button class="linkbtn" type="button" data-host-exit>Back to the site</button>
+  </div>
+  <div class="host-show" id="hostShow" hidden>
+    <div class="host-stage">
+      <p class="h-meta" id="hMeta"></p>
+      <p class="h-cat" id="hCat"></p>
+      <p class="h-text" id="hText" aria-live="polite"></p>
+      <p class="h-by" id="hBy"></p>
+    </div>
+    <div class="h-controls">
+      <button type="button" id="hPrev">Back</button>
+      <button type="button" id="hNext" class="primary">Drumroll, next pitch</button>
+      <button type="button" data-sound="rimshot">Ba-dum-tss</button>
+      <button type="button" data-sound="applause">Applause</button>
+      <button type="button" data-sound="trombone">Sad trombone</button>
+      <button type="button" id="hFull">Full screen</button>
+      <button type="button" id="hSetup">Load different pitches</button>
+      <button type="button" data-host-exit>Exit</button>
+    </div>
+    <p class="keys">Keyboard: right arrow or space for next, left arrow to go back, R rimshot, A applause, T trombone, F full screen</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   EDIT ME: the bits you might want to change
+   ===================================================================== */
+var EVENT = {
+  start: '2026-12-19T17:30:00+10:00',  // 5.30pm Gold Coast time
+  end:   '2026-12-19T23:59:00+10:00',
+  title: 'Friendsmas 2026',
+  location: '5 Parker Street, Labrador QLD',
+  details: 'Secret Santa ($50 budget), sunset on the terrace from 6pm, games to be announced. Visitor parking is underground, or there is street parking. Dress code: festive, tacky, PJs or all three.'
+};
+
+// The cast, as listed on the page and in the opening credits
+var CAST = ['Kristina & Chris', 'Ivana & Sam', 'Nicolas & John', 'Oscar & Sergen', 'Elon', 'Ozan', 'Paula'];
+var CAST_EXTRA = 'and the cat, as the cat';
+
+// When the games are decided, list them here and they replace the sealed envelopes, e.g.
+// { name: 'Snow blower', about: 'Knock the cotton balls off the cups with a party horn. Last one standing wins.' },
+var GAMES = [];
+var SEALED_ENVELOPES = ['Game 1', 'Game 2', 'Game 3', 'Game 4', 'Final round'];
+
+// Your Merry Friendsmas artwork, printed on the ornament and shown on the intro title screens
+var ART_FILE = 'friendsmas.png';
+var STARRING_FILE = 'title-starring.png', PREVIOUSLY_FILE = 'title-previously.png';
+
+// Music. Each file sits next to index.html. The theme plays over the opening credits and from the
+// Theme song button, and each tab plays its own track when you open it.
+var TRACKS = {
+  theme:   { src: 'theme.mp3',   title: 'Friends theme (8-bit)',      short: 'Theme song',    where: 'Opening credits' },
+  episode: { src: 'episode.mp3', title: 'Phoebe\'s Christmas song',   short: 'Phoebe\'s song', where: 'Episode page' },
+  games:   { src: 'games.mp3',   title: 'Smelly Cat',                 short: 'Smelly Cat',    where: 'Games page' },
+  extras:  { src: 'extras.mp3',  title: 'Ross had to stop mid-bite',  short: 'Ross clip',     where: 'Extras page' }
+};
+
+/* ===================================================================== */
+
+var PROMPTS = {
+  'Episode title': [
+    'Name tonight\'s episode. It has to start with "The One Where" or "The One With".',
+    'Name the episode about last year\'s Funmas.',
+    'Name the episode where the Secret Santa goes horribly wrong.',
+    'Name the episode about someone in this group. Keep it friendly-ish.'
+  ],
+  'Cracker joke': [
+    'Your worst Christmas cracker joke. The groan is the goal.',
+    'A joke so bad it deserves a sad trombone.',
+    'A Christmas pun about the Gold Coast.'
+  ],
+  'Confession': [
+    'Confess a Christmas crime. Regifting counts.',
+    'The worst gift you\'ve ever received, and what you said when you opened it.',
+    'Something you\'ve never told this group. Christmas-related, please.'
+  ],
+  'Prediction': [
+    'Predict who cries first, and over what.',
+    'Who arrives last, and what\'s their excuse going to be?',
+    'Predict who wins the games. Trash talk encouraged.',
+    'Predict the first thing to get spilled on the terrace.'
+  ],
+  'Roast': [
+    'Roast someone in the group in one line. Christmas spirit applies.',
+    'Describe a friend\'s dancing in under 20 words.',
+    'Which friend would survive a Gold Coast Christmas the worst, and why?'
+  ],
+  'Game idea': [
+    'Pitch a game for the night. Bonus points if it involves a paper plate.',
+    'Invent a game you could set up with $10 of Kmart supplies.',
+    'Pitch a forfeit for whoever comes last.'
+  ]
+};
+var PLACEHOLDERS = {
+  'Episode title': 'The One Where Someone Brings a Gift Card',
+  'Cracker joke': 'What do you call a reindeer with no eyes? No idea.',
+  'Confession': 'I regifted last year. It was a candle. It might have been yours.',
+  'Prediction': 'Someone cries during the cotton ball game. It will be a grown adult.',
+  'Roast': 'Your dancing looks like a screensaver.',
+  'Game idea': 'Pin the hat on Santa, blindfolded, on the terrace, in the wind.'
+};
+var ORNAMENT_LINES = [
+  'Ho ho ho!', 'Careful, I\'m fragile.', 'How you doin\'?', 'Pivot! Pivot!',
+  'Could this BE any more festive?', 'We were on a break! From Christmas.',
+  'Ring me again. I dare you.', 'Is it 5.30 yet?'
+];
+var PEEK_LINES = [
+  'Nice try. It\'s to be announced.', 'Classified until 19 December.', 'The writers said no.',
+  'This envelope is guarded by a very angry cat.', 'You can\'t open it. You\'re not Santa.',
+  'Bribes are accepted. Kidding. Mostly.'
+];
+var EXCUSE = {
+  open: ['Running late, sorry!', 'Don\'t start without me.', 'Two minutes away, I swear.', 'Slight delay on my end.', 'I\'m so close. Emotionally.'],
+  why: [
+    'The M1 has turned into a car park.',
+    'I\'m still wrapping the Secret Santa gift.',
+    'I\'m buying the Secret Santa gift at the servo right now.',
+    'A bin chicken stole my prawns.',
+    'My fake tan is still developing.',
+    'Google Maps sent me to Labrador in Canada.',
+    'The underground visitor parking ate my car.',
+    'I\'m double-checking my gift is actually under $50.',
+    'My outfit wasn\'t tacky enough, so I started again.',
+    'I got stuck behind a mobility scooter on Marine Parade.',
+    'The lift is taking the scenic route.',
+    'My Secret Santa gift needed batteries. It did not come with batteries.'
+  ],
+  eta: ['ETA 10 minutes.', 'Be there by sunset. Probably.', 'Save me a drink.', 'Don\'t open the presents without me.', 'Start without me. Actually, don\'t.', 'Tell everyone I said hi.']
+};
+var GIFTS = [
+  ['A light-up Christmas shirt so bad it\'s good', 'Roughly $30'],
+  ['A beach towel and a bucket hat. Gold Coast essentials.', 'Roughly $40'],
+  ['A fancy candle that smells like a resort pool', 'Roughly $35'],
+  ['A mug printed with their most unhinged quote', 'Roughly $25'],
+  ['A pot plant with a pun name written on the pot', 'Roughly $25'],
+  ['A pool float shaped like something ridiculous', 'Roughly $30'],
+  ['Novelty socks and a really good block of chocolate', 'Roughly $20'],
+  ['A framed photo of the group\'s most cursed moment', 'Roughly $20'],
+  ['A cocktail kit for one sunset on the terrace', 'Roughly $45'],
+  ['Sunscreen, lip balm and cheap sunnies. A Queensland survival kit.', 'Roughly $30'],
+  ['A homemade voucher for one free favour (terms and conditions apply)', 'Free, but priceless'],
+  ['Fairy lights for their balcony', 'Roughly $25'],
+  ['A card game for the next group night', 'Roughly $35']
+];
+var QUIZ = [
+  { q: 'When do you buy your Secret Santa gift?', a: [['Already bought, wrapped and labelled', 'A'], ['On the way there', 'B'], ['I\'ve been making it since October', 'C'], ['Whenever a dare tells me to', 'D']] },
+  { q: 'How do you wrap it?', a: [['Matching paper, ribbon and a handwritten tag', 'A'], ['In the bag it came in', 'B'], ['Recycled paper and a hand-drawn card', 'C'], ['Twelve layers and a decoy box', 'D']] },
+  { q: 'The budget is $50. You spend:', a: [['$49.95, exactly', 'A'], ['Whatever was in my wallet', 'B'], ['$12 and a lot of love', 'C'], ['$50 on paper. $80 in reality.', 'D']] },
+  { q: 'At the party you\'re most likely to:', a: [['Run the games schedule', 'A'], ['Arrive after the games have started', 'B'], ['Give a speech nobody asked for', 'C'], ['Start a rumour about who has who', 'D']] }
+];
+var RESULTS = {
+  A: ['The Overachiever', 'Bought in October, wrapped by November, gift receipt already in an envelope. Everyone else is a little scared of you.'],
+  B: ['The Servo Santa', 'You\'ll grab it at the servo on the way. It\'ll be a phone charger and a Freddo. Somehow it\'ll be the best gift there.'],
+  C: ['The Sentimental One', 'Handmade, heartfelt and slightly over budget on emotional damage. Someone is going to cry, and it might be you.'],
+  D: ['The Chaos Agent', 'Your gift is a decoy box inside a decoy box, and you\'ve already started a rumour about who has who. We love you. We\'re watching you.']
+};
+var SAMPLE_PITCHES = [
+  { category: 'Episode title', message: 'The One Where Nobody Stuck to the $50 Budget', name: 'Anonymous' },
+  { category: 'Cracker joke', message: 'What do you call a reindeer with no eyes? No idea.', name: 'Anonymous' },
+  { category: 'Prediction', message: 'Someone cries during the cotton ball game. It will be a grown adult.', name: 'Anonymous' }
+];
+
+/* ---------- helpers ---------- */
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function pick(a, not) { if (a.length < 2) return a[0]; var x; do { x = a[Math.floor(Math.random() * a.length)]; } while (x === not); return x; }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var store = {
+  get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+var toastTimer;
+function toast(msg) {
+  var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+}
+
+/* ---------- sound (all synthesised, nothing to download) ---------- */
+var Sound = (function () {
+  var ctx = null, master = null, noiseBuf = null;
+  var enabled = true;
+  var NOTE = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
+  // Jingle Bells chorus (public domain, 1857). [note, beats]
+  var MELODY = [['E',1],['E',1],['E',2], ['E',1],['E',1],['E',2], ['E',1],['G',1],['C',1.5],['D',.5], ['E',4],
+    ['F',1],['F',1],['F',1.5],['F',.5], ['F',1],['E',1],['E',1],['E',.5],['E',.5], ['E',1],['D',1],['D',1],['E',1], ['D',2],['G',2],
+    ['E',1],['E',1],['E',2], ['E',1],['E',1],['E',2], ['E',1],['G',1],['C',1.5],['D',.5], ['E',4],
+    ['F',1],['F',1],['F',1.5],['F',.5], ['F',1],['E',1],['E',1],['E',.5],['E',.5], ['G',1],['G',1],['F',1],['D',1], ['C',4]];
+  var BASS = [[130.81,98],[130.81,98],[130.81,98],[130.81,98],[174.61,130.81],[130.81,98],[146.83,110],[98,146.83],
+              [130.81,98],[130.81,98],[130.81,98],[130.81,98],[174.61,130.81],[130.81,98],[98,146.83],[130.81,130.81]];
+
+  function ac() {
+    if (!enabled) return null;
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { return null; }
+      master = ctx.createGain(); master.gain.value = 0.85; master.connect(ctx.destination);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === 'suspended') { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); }
+    return ctx;
+  }
+  function env(g, t, attack, peak, decay) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+  }
+  function tone(type, freq, t, attack, peak, decay, dest) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq; env(g, t, attack, peak, decay);
+    o.connect(g); g.connect(dest || master); o.start(t); o.stop(t + attack + decay + 0.05);
+  }
+  function bell(freq, t, dur, vol, dest) {
+    tone('sine', freq, t, 0.004, vol, dur, dest);
+    tone('sine', freq * 2.76, t, 0.003, vol * 0.3, dur * 0.45, dest);
+    tone('sine', freq * 5.4, t, 0.002, vol * 0.12, dur * 0.25, dest);
+  }
+  function noise(t, dur, type, freq, q, vol, dest) {
+    var s = ctx.createBufferSource(); s.buffer = noiseBuf;
+    var f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    var g = ctx.createGain(); env(g, t, 0.002, vol, dur);
+    s.connect(f); f.connect(g); g.connect(dest || master);
+    s.start(t, Math.random() * Math.max(0, 1.9 - dur)); s.stop(t + dur + 0.05);
+  }
+  function drum(t, f0, f1, vol, len) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len * 0.8);
+    env(g, t, 0.003, vol, len); o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.05);
+  }
+  function snare(t, vol) { noise(t, 0.13, 'bandpass', 1900, 0.8, vol); drum(t, 230, 150, vol * 0.5, 0.08); }
+  function cymbal(t, dur, vol) { noise(t, dur, 'highpass', 6500, 0.5, vol); noise(t, dur * 0.6, 'bandpass', 9500, 1.2, vol * 0.6); }
+  function sleighShake(t, vol, dest) {
+    for (var j = 0; j < 5; j++) noise(t + j * 0.013, 0.07, 'bandpass', 6500 + Math.random() * 3000, 3, vol, dest);
+  }
+
+  var fx = {
+    rimshot: function (n) { snare(n, 0.32); drum(n, 260, 170, 0.5, 0.18); drum(n + 0.17, 180, 105, 0.6, 0.22); drum(n + 0.4, 140, 48, 0.8, 0.3); cymbal(n + 0.4, 1.1, 0.24); },
+    drumroll: function (n, len) {
+      len = len || 1.6;
+      for (var t = 0; t < len; t += 0.036) snare(n + t, (0.05 + 0.27 * (t / len)) * (0.8 + Math.random() * 0.4));
+      drum(n + len, 140, 45, 0.9, 0.35); cymbal(n + len, 1.5, 0.3);
+    },
+    applause: function (n) {
+      var len = 2.8;
+      for (var i = 0; i < 300; i++) {
+        var t = Math.random() * len, shape = Math.pow(Math.sin(Math.PI * Math.min(1, t / len)), 0.5);
+        noise(n + t, 0.02 + Math.random() * 0.035, 'bandpass', 900 + Math.random() * 1900, 0.9, 0.16 * shape + 0.01);
+      }
+    },
+    trombone: function (n) {
+      var notes = [[233.08, 0.42], [220, 0.42], [207.65, 0.42], [196, 1.5]], t = n;
+      notes.forEach(function (nt, i) {
+        var f = nt[0], d = nt[1];
+        var o = ctx.createOscillator(); o.type = 'sawtooth';
+        o.frequency.setValueAtTime(f * 1.03, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.07);
+        var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 5;
+        lp.frequency.setValueAtTime(380, t); lp.frequency.linearRampToValueAtTime(1500, t + 0.12); lp.frequency.linearRampToValueAtTime(560, t + d);
+        var g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.2, t + 0.05);
+        g.gain.setValueAtTime(0.2, t + d - 0.09); g.gain.linearRampToValueAtTime(0.0001, t + d);
+        if (i === 3) { var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 6; lg.gain.value = 5; lfo.connect(lg); lg.connect(o.frequency); lfo.start(t + 0.3); lfo.stop(t + d); }
+        o.connect(lp); lp.connect(g); g.connect(master); o.start(t); o.stop(t + d + 0.05); t += d;
+      });
+    },
+    sleigh: function (n) { for (var k = 0; k < 8; k++) sleighShake(n + k * 0.16, 0.09); bell(2093, n + 0.02, 0.5, 0.05); bell(2637, n + 0.66, 0.5, 0.04); },
+    tick: function (n) { bell(1568, n, 0.18, 0.08); },
+    jingle: function (n) { jingle(4, 0.22); }
+  };
+
+  // returns a stop() function
+  function jingle(bars, q) {
+    if (!ac()) return function () {};
+    var bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master);
+    var t = ctx.currentTime + 0.06, beats = 0, limit = bars * 4;
+    for (var i = 0; beats < limit; i++) {
+      var m = MELODY[i % MELODY.length];
+      bell(NOTE[m[0]], t + beats * q, Math.min(1.1, 0.35 + m[1] * q), 0.2, bus);
+      beats += m[1];
+    }
+    for (var b = 0; b < bars; b++) {
+      var bb = BASS[b % BASS.length];
+      tone('triangle', bb[0], t + b * 4 * q, 0.01, 0.2, 2 * q, bus);
+      tone('triangle', bb[1], t + (b * 4 + 2) * q, 0.01, 0.16, 2 * q, bus);
+      for (var k = 0; k < 4; k++) sleighShake(t + (b * 4 + k) * q, k % 2 ? 0.035 : 0.06, bus);
+    }
+    return function stop() {
+      try { var n = ctx.currentTime; bus.gain.cancelScheduledValues(n); bus.gain.setValueAtTime(bus.gain.value, n); bus.gain.linearRampToValueAtTime(0, n + 0.25); setTimeout(function () { bus.disconnect(); }, 400); } catch (e) {}
+    };
+  }
+
+  return {
+    play: function (name, arg) { if (!ac() || !fx[name]) return; fx[name](ctx.currentTime + 0.03, arg); },
+    jingle: jingle,
+    unlock: function () { ac(); },
+    get enabled() { return enabled; },
+    set: function (on) { enabled = on; store.set('fm26-sound', on ? 'on' : 'off'); if (!on && ctx) ctx.suspend(); if (on && ctx) ctx.resume(); }
+  };
+})();
+
+
+/* ---------- confetti ---------- */
+function confetti() {
+  if (reduced) return;
+  var c = $('#confetti'), x = c.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+  var W = window.innerWidth, H = window.innerHeight;
+  c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var cols = ['#E0312F', '#F4C04E', '#FFFDF7', '#2FA36B', '#FF7A59'], ps = [];
+  for (var i = 0; i < 150; i++) ps.push({ x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * 0.45, vx: (Math.random() - 0.5) * 13, vy: -Math.random() * 15 - 5, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.35, c: cols[i % cols.length] });
+  var t0 = performance.now();
+  (function frame(t) {
+    var age = t - t0; x.clearRect(0, 0, W, H);
+    ps.forEach(function (p) { p.vy += 0.42; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.globalAlpha = Math.max(0, 1 - age / 2600); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); x.restore(); });
+    if (age < 2600) requestAnimationFrame(frame); else x.clearRect(0, 0, W, H);
+  })(t0);
+}
+
+/* ---------- hero: ornament letters, snow, ornament tap, countdown ---------- */
+/* the glass ornament, with the Friendsmas artwork printed on it */
+var Bauble = (function () {
+  var canvases = [$('#ornCanvas'), $('#introCanvas')], art = null, img = new Image(), cache = {};
+  img.onload = function () { art = img; cache = {}; canvases.forEach(function (c) { draw(c, true); }); };
+  img.onerror = function () { art = null; canvases.forEach(function (c) { draw(c, true); }); };
+  img.src = ART_FILE;
+  // print the artwork flat, then bend it round the front of the ball
+  function wrapped(N) {
+    if (cache[N]) return cache[N];
+    var flat = document.createElement('canvas'); flat.width = flat.height = N;
+    var f = flat.getContext('2d'), w = N * 0.84, h = w * art.naturalHeight / art.naturalWidth;
+    f.drawImage(art, (N - w) / 2, (N - h) / 2 + N * 0.03, w, h);
+    var src;
+    try { src = f.getImageData(0, 0, N, N).data; } catch (e) { return flat; }
+    var out = document.createElement('canvas'); out.width = out.height = N;
+    var o = out.getContext('2d'), od = o.createImageData(N, N), d = od.data, R = N / 2, K = 2 / Math.PI, S = 0.6, W4 = N * 4;
+    for (var y = 0; y < N; y++) {
+      var v = (y + 0.5 - R) / R;
+      for (var x = 0; x < N; x++) {
+        var u = (x + 0.5 - R) / R, r2 = u * u + v * v;
+        if (r2 >= 1) continue;
+        var r = Math.sqrt(r2), k = r > 1e-6 ? (1 - S) + S * Math.asin(r) * K / r : (1 - S) + S * K;
+        var sx = u * k * R + R - 0.5, sy = v * k * R + R - 0.5, x0 = Math.floor(sx), y0 = Math.floor(sy);
+        if (x0 < 0 || y0 < 0 || x0 >= N - 1 || y0 >= N - 1) continue;
+        var fx = sx - x0, fy = sy - y0, i00 = y0 * W4 + x0 * 4, i10 = i00 + 4, i01 = i00 + W4, i11 = i01 + 4;
+        var w00 = (1 - fx) * (1 - fy) * src[i00 + 3], w10 = fx * (1 - fy) * src[i10 + 3], w01 = (1 - fx) * fy * src[i01 + 3], w11 = fx * fy * src[i11 + 3];
+        var A = w00 + w10 + w01 + w11;
+        if (A <= 0) continue;
+        var j = y * W4 + x * 4;
+        d[j] = (src[i00] * w00 + src[i10] * w10 + src[i01] * w01 + src[i11] * w11) / A;
+        d[j + 1] = (src[i00 + 1] * w00 + src[i10 + 1] * w10 + src[i01 + 1] * w01 + src[i11 + 1] * w11) / A;
+        d[j + 2] = (src[i00 + 2] * w00 + src[i10 + 2] * w10 + src[i01 + 2] * w01 + src[i11 + 2] * w11) / A;
+        d[j + 3] = A;
+      }
+    }
+    o.putImageData(od, 0, 0);
+    cache[N] = out;
+    return out;
+  }
+  function glow(c, x, y, rad, rgba) {
+    var g = c.createRadialGradient(x, y, 0, x, y, rad);
+    g.addColorStop(0, rgba); g.addColorStop(1, rgba.replace(/[\d.]+\)$/, '0)'));
+    c.fillStyle = g; c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  function draw(canvas, force) {
+    var css = canvas.clientWidth; if (!css) return;
+    var N = Math.min(900, Math.round(css * Math.min(2.5, window.devicePixelRatio || 1)));
+    if (!force && String(N) === canvas.dataset.n) return;
+    canvas.dataset.n = N; canvas.width = canvas.height = N;
+    var c = canvas.getContext('2d'), R = N / 2;
+    c.save(); c.beginPath(); c.arc(R, R, R - 0.5, 0, Math.PI * 2); c.clip();
+    c.fillStyle = '#fff'; c.fillRect(0, 0, N, N);
+    if (art) c.drawImage(wrapped(N), 0, 0);
+    else {
+      c.fillStyle = '#2A1214'; c.textAlign = 'center'; c.font = Math.round(N * 0.14) + 'px "Permanent Marker", cursive';
+      c.fillText('MERRY', R, R * 0.9); c.font = Math.round(N * 0.1) + 'px "Permanent Marker", cursive'; c.fillText('FRIENDSMAS', R, R * 1.18);
+    }
+    // the ball's own shading, then the red room reflected along the bottom
+    c.globalCompositeOperation = 'multiply';
+    var g = c.createRadialGradient(R * 0.7, R * 0.6, R * 0.05, R, R, R);
+    g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.5, '#F6F1EA'); g.addColorStop(0.78, '#DDD3C6'); g.addColorStop(0.93, '#B8AC9E'); g.addColorStop(1, '#8F8374');
+    c.fillStyle = g; c.fillRect(0, 0, N, N);
+    var g2 = c.createRadialGradient(R * 1.1, R * 1.35, R * 0.55, R, R, R * 1.05);
+    g2.addColorStop(0, '#FFFFFF'); g2.addColorStop(0.72, '#FFF6F4'); g2.addColorStop(1, '#D98A8A');
+    c.fillStyle = g2; c.fillRect(0, 0, N, N);
+    c.globalCompositeOperation = 'source-over';
+    // gloss: a soft sheen, a window-shaped highlight, a sharp glint and the fairy lights reflected
+    glow(c, R * 0.62, R * 0.5, R * 0.55, 'rgba(255,255,255,0.55)');
+    c.save(); c.translate(R * 0.56, R * 0.4); c.rotate(-0.6); c.scale(1, 0.42);
+    glow(c, 0, 0, R * 0.22, 'rgba(255,255,255,0.95)'); c.restore();
+    c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.ellipse(R * 0.48, R * 0.33, R * 0.035, R * 0.02, -0.6, 0, Math.PI * 2); c.fill();
+    for (var i = 0; i < 7; i++) { var a = -1.2 + i * 0.1; glow(c, R + Math.cos(a) * R * 0.87, R + Math.sin(a) * R * 0.87, R * 0.028, 'rgba(255,236,170,0.75)'); }
+    c.restore();
+  }
+  canvases.forEach(function (c) {
+    if (window.ResizeObserver) new ResizeObserver(function () { draw(c, false); }).observe(c);
+    draw(c, true);
+  });
+  if (!window.ResizeObserver) window.addEventListener('resize', function () { canvases.forEach(function (c) { draw(c, false); }); });
+  return { draw: function () { canvases.forEach(function (c) { draw(c, false); }); } };
+})();
+
+(function snow() {
+  if (reduced) return;
+  var box = $('#snow'), html = '';
+  for (var i = 0; i < 28; i++) {
+    var d = 2 + Math.random() * 4;
+    html += '<span class="flake" style="--l:' + (Math.random() * 100).toFixed(1) + '%;--d:' + d.toFixed(1) + 'px;--o:' + (0.35 + Math.random() * 0.5).toFixed(2) + ';--t:' + (9 + Math.random() * 10).toFixed(1) + 's;--dl:-' + (Math.random() * 18).toFixed(1) + 's;--x:' + ((Math.random() - 0.5) * 80).toFixed(0) + 'px"></span>';
+  }
+  box.innerHTML = html;
+})();
+
+(function ornament() {
+  var wrap = $('#ornWrap'), btn = $('#ornament'), bub = $('#bubble'), taps = 0, timer, last;
+  btn.addEventListener('click', function () {
+    taps++;
+    wrap.classList.remove('ring'); void wrap.offsetWidth; wrap.classList.add('ring');
+    Sound.jingle(2, 0.2);
+    if (taps === 10) { last = 'Okay, okay. You win Friendsmas.'; confetti(); }
+    else last = pick(ORNAMENT_LINES, last);
+    bub.textContent = last; bub.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { bub.classList.remove('show'); }, 2400);
+  });
+  wrap.addEventListener('animationend', function (e) { if (e.animationName === 'ring') wrap.classList.remove('ring'); });
+})();
+
+(function countdown() {
+  var el = $('#airs'), start = Date.parse(EVENT.start), end = Date.parse(EVENT.end);
+  function unit(n, one, many, pad) { return '<span><b>' + (pad ? ('0' + n).slice(-2) : n) + '</b>' + (n === 1 ? one : many) + '</span>'; }
+  function tick() {
+    var now = Date.now();
+    if (now < start) {
+      var s = Math.floor((start - now) / 1000);
+      var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+      el.innerHTML = '<span class="lead">Airs in</span>' + (d ? unit(d, 'day', 'days') : '') + unit(h, 'hr', 'hrs') + unit(m, 'min', 'mins', true) + unit(sec, 'sec', 'secs', true);
+    } else if (now < end) {
+      el.innerHTML = '<span class="live">On air now</span><span class="lead">Get up to the terrace.</span>';
+    } else {
+      el.innerHTML = '<span class="lead">That\'s a wrap on season 15. Thanks for watching.</span>';
+      return;
+    }
+    setTimeout(tick, 1000 - (now % 1000));
+  }
+  tick();
+})();
+
+(function calendar() {
+  var fmt = function (iso) { return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+  $('#gcalLink').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(EVENT.title) +
+    '&dates=' + fmt(EVENT.start) + '/' + fmt(EVENT.end) + '&location=' + encodeURIComponent(EVENT.location) + '&details=' + encodeURIComponent(EVENT.details);
+  var menu = $('#calMenu');
+  document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  $$('.cal-menu a').forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { menu.open = false; }, 100); }); });
+})();
+
+$('#castList').innerHTML = CAST.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + (CAST_EXTRA ? '<li class="cat">' + esc(CAST_EXTRA) + '</li>' : '');
+(function () {
+  var img = $('#starringImg');
+  function fallback() { img.hidden = true; $('#castList').hidden = false; $('#cast-h').className = ''; $('#cast-h').textContent = 'Starring'; }
+  img.addEventListener('error', fallback);
+  if (img.complete && !img.naturalWidth) fallback();
+})();
+
+/* ---------- writers' room ---------- */
+var Pitch = (function () {
+  var form = $('#pitchForm'), msg = $('#message'), card = $('#pitchCard'), status = $('#formStatus'),
+      send = $('#sendBtn'), again = $('#againBtn'), anon = $('#anon'), name = $('#name'), tally = $('#tally');
+  var current = '';
+  function category() { var r = form.querySelector('input[name="category"]:checked'); return r ? r.value : 'Episode title'; }
+  function setPrompt() {
+    var cat = category();
+    current = pick(PROMPTS[cat], current);
+    $('#promptText').textContent = current; $('#promptField').value = current;
+    msg.placeholder = PLACEHOLDERS[cat];
+  }
+  function say(text, isErr) { status.textContent = text; status.classList.toggle('err', !!isErr); }
+  function paintTally() {
+    var n = parseInt(store.get('fm26-pitches') || '0', 10);
+    if (n > 0) { tally.hidden = false; tally.textContent = n === 1 ? 'You\'ve pitched 1 so far. The writers thank you.' : 'You\'ve pitched ' + n + ' so far. The writers thank you.'; }
+  }
+  $$('input[name="category"]', form).forEach(function (r) { r.addEventListener('change', function () { setPrompt(); Sound.play('tick'); }); });
+  $('#newPrompt').addEventListener('click', function () { setPrompt(); Sound.play('tick'); });
+  msg.addEventListener('input', function () { $('#count').textContent = msg.value.length + '/300'; if (status.classList.contains('err')) say(''); });
+  anon.addEventListener('change', function () { name.disabled = anon.checked; $('#nameField').classList.toggle('dim', anon.checked); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!msg.value.trim()) { say('Write something first. Even a bad joke counts.', true); msg.focus(); return; }
+    if (location.protocol === 'file:') { say('Pitches only send from the live site. Put it on Netlify first.', true); return; }
+    send.disabled = true; send.textContent = 'Sealing…'; say('');
+    var body = new URLSearchParams(new FormData(form)).toString();
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+      .then(function (res) { if (!res.ok) throw new Error(String(res.status)); })
+      .then(function () {
+        card.classList.add('sealed'); msg.readOnly = true;
+        Sound.play('applause'); confetti();
+        say('Sealed. It gets read out on 19 December.');
+        store.set('fm26-pitches', String(parseInt(store.get('fm26-pitches') || '0', 10) + 1)); paintTally();
+        send.hidden = true; again.hidden = false; again.focus();
+      })
+      .catch(function (err) {
+        say(err && err.message === '404'
+          ? 'This site isn\'t collecting pitches yet. In Netlify, turn on form detection, then deploy again.'
+          : 'That didn\'t send. Check your connection and try again.', true);
+      })
+      .then(function () { send.disabled = false; send.textContent = 'Seal it in the vault'; });
+  });
+  again.addEventListener('click', function () {
+    card.classList.remove('sealed'); msg.readOnly = false; msg.value = ''; $('#count').textContent = '0/300';
+    setPrompt(); send.hidden = false; again.hidden = true; say(''); msg.focus();
+  });
+  setPrompt(); paintTally();
+  return {
+    choose: function (cat) { var r = form.querySelector('input[name="category"][value="' + cat + '"]'); if (r) { r.checked = true; setPrompt(); } }
+  };
+})();
+
+/* ---------- music: the theme song plus one track per tab ---------- */
+var Music = (function () {
+  var player = new Audio(), key = null, fadeT = null, known = {}, userPaused = false;
+  player.preload = 'auto';
+  var PLAY = '<path d="M6 4l14 8-14 8z"/>', PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  function playing() { return !!key && !player.paused && !player.ended; }
+  function paint() {
+    var ok = !!key && known[key] !== false, on = playing(), btn = $('#musicBtn');
+    $('#musicIco').innerHTML = on ? PAUSE : PLAY;
+    $('#musicLbl').textContent = ok ? TRACKS[key].short : 'Music';
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-label', ok ? (on ? 'Pause ' : 'Play ') + TRACKS[key].title : 'Music');
+    $$('.track').forEach(function (row) {
+      var k = row.getAttribute('data-key'), here = k === key && on, b = $('.play', row);
+      row.classList.toggle('playing', here);
+      $('svg', b).innerHTML = here ? PAUSE : PLAY;
+      b.setAttribute('aria-label', (here ? 'Pause ' : 'Play ') + TRACKS[k].title);
+      b.disabled = known[k] === false;
+      if (k !== key) $('.track-bar i', row).style.width = '0%';
+    });
+    var none = Object.keys(TRACKS).every(function (k) { return known[k] === false; });
+    $('#musicNote').textContent = none ? 'The music plays once the site is live on Netlify.' : 'Every page has its own song. Tap one to play it.';
+  }
+  $('#trackList').innerHTML = Object.keys(TRACKS).map(function (k) {
+    return '<li class="track" data-key="' + k + '"><button class="play" type="button" aria-label="Play ' + esc(TRACKS[k].title) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + PLAY + '</svg></button>' +
+      '<div class="track-text"><b>' + esc(TRACKS[k].title) + '</b><span>' + esc(TRACKS[k].where) + '</span><div class="track-bar"><i></i></div></div></li>';
+  }).join('');
+  ['play', 'pause', 'ended'].forEach(function (ev) { player.addEventListener(ev, paint); });
+  player.addEventListener('timeupdate', function () {
+    var row = key && $('.track[data-key="' + key + '"] .track-bar i');
+    if (row && player.duration) row.style.width = (player.currentTime / player.duration * 100).toFixed(2) + '%';
+  });
+  player.addEventListener('error', function () { if (key) { known[key] = false; paint(); } });
+  function load(k) { if (key !== k) { key = k; player.src = TRACKS[k].src; } }
+  function play(k, fromStart) {
+    if (!TRACKS[k] || known[k] === false) return Promise.resolve(false);
+    clearInterval(fadeT);
+    var same = key === k, p; load(k);
+    try { player.volume = 1; if (same && (fromStart || player.ended)) player.currentTime = 0; } catch (e) {}
+    try { p = player.play(); } catch (e) { paint(); return Promise.resolve(false); }
+    paint();
+    if (p && p.then) return p.then(function () { paint(); return true; }, function () { paint(); return false; });
+    return Promise.resolve(!player.paused);
+  }
+  function fadeOut(ms, then) {
+    clearInterval(fadeT);
+    if (player.paused) { if (then) then(); return; }
+    var steps = 12, i = 0, v0 = player.volume || 1;
+    fadeT = setInterval(function () {
+      i++; try { player.volume = Math.max(0, v0 * (1 - i / steps)); } catch (e) {}
+      if (i >= steps) { clearInterval(fadeT); player.pause(); try { player.volume = 1; } catch (e) {} if (then) then(); }
+    }, Math.max(10, ms / steps));
+  }
+  function forView(view, mode) {
+    if (!TRACKS[view]) return;
+    if (key === view && playing()) { paint(); return; }
+    if (mode === 'play' && !userPaused) play(view, true);
+    else { clearInterval(fadeT); if (playing()) player.pause(); load(view); paint(); }
+  }
+  $('#musicBtn').addEventListener('click', function () {
+    if (playing()) { userPaused = true; fadeOut(200); return; }
+    if (!key || known[key] === false) { toast('The music plays once the site is live on Netlify.'); return; }
+    userPaused = false; play(key, player.ended);
+  });
+  $$('.track .play').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.closest('.track').getAttribute('data-key');
+      if (key === k && playing()) { userPaused = true; fadeOut(200); return; }
+      userPaused = false; play(k, key !== k);
+    });
+  });
+  if (window.fetch && location.protocol !== 'file:') {
+    Object.keys(TRACKS).forEach(function (k) {
+      fetch(TRACKS[k].src, { method: 'HEAD', cache: 'no-store' })
+        .then(function (r) { known[k] = r.ok && !/text\/html/.test(r.headers.get('content-type') || ''); }, function () { known[k] = false; })
+        .then(paint);
+    });
+  } else { Object.keys(TRACKS).forEach(function (k) { known[k] = false; }); paint(); }
+  return {
+    play: play, fadeOut: fadeOut, forView: forView,
+    suspend: function () { fadeOut(300); },
+    is: function (k) { return key === k; }
+  };
+})();
+
+/* ---------- games ---------- */
+(function games() {
+  var grid = $('#gamesGrid'), last;
+  if (GAMES.length) {
+    $('#gamesIntro').textContent = 'Here\'s what you\'re up against.';
+    grid.innerHTML = GAMES.map(function (g) { return '<div class="game-card"><h3>' + esc(g.name) + '</h3><p>' + esc(g.about || '') + '</p></div>'; }).join('');
+    return;
+  }
+  grid.innerHTML = SEALED_ENVELOPES.map(function (label) {
+    return '<button class="env" type="button" aria-label="' + esc(label) + ', to be announced"><span class="paper"><span class="seal" aria-hidden="true">?</span></span><span class="label">' + esc(label) + '</span><span class="tba">To be announced</span></button>';
+  }).join('');
+  $$('.env', grid).forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+      last = pick(PEEK_LINES, last); toast(last); Sound.play('rimshot');
+    });
+    b.addEventListener('animationend', function () { b.classList.remove('shake'); });
+  });
+})();
+$('#pitchGameBtn').addEventListener('click', function () { Pitch.choose('Game idea'); location.hash = 'writers-room'; });
+
+/* ---------- extras ---------- */
+(function extras() {
+  var lastWhy, lastGift;
+  $('#excuseBtn').addEventListener('click', function () {
+    lastWhy = pick(EXCUSE.why, lastWhy);
+    $('#excuseText').textContent = pick(EXCUSE.open) + ' ' + lastWhy + ' ' + pick(EXCUSE.eta);
+    Sound.play('tick');
+  });
+  $('#copyExcuse').addEventListener('click', function () {
+    var text = $('#excuseText').textContent;
+    if (/^Tap the button/.test(text)) { toast('Generate an excuse first'); return; }
+    var done = function () { toast('Copied. Paste it in the group chat.'); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () { toast('Couldn\'t copy. Press and hold the text instead.'); });
+    else toast('Press and hold the text to copy it');
+  });
+  $('#panicBtn').addEventListener('click', function () {
+    lastGift = pick(GIFTS, lastGift);
+    var g = $('#giftText'); g.hidden = false;
+    g.innerHTML = esc(lastGift[0]) + '<span class="gift-price">' + esc(lastGift[1]) + '</span>';
+    Sound.play('sleigh');
+  });
+  $$('[data-sound]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      Sound.play(b.getAttribute('data-sound'));
+      b.classList.add('hit'); setTimeout(function () { b.classList.remove('hit'); }, 150);
+    });
+  });
+
+  var quiz = $('#quiz'), answers = [];
+  function renderQuiz(i) {
+    if (i >= QUIZ.length) {
+      var tally = { A: 0, B: 0, C: 0, D: 0 }; answers.forEach(function (a) { tally[a]++; });
+      var best = 'A'; Object.keys(tally).forEach(function (k) { if (tally[k] > tally[best]) best = k; });
+      quiz.innerHTML = '<div class="quiz-result"><p class="quiz-step">You are…</p><h3>' + RESULTS[best][0] + '</h3><p>' + RESULTS[best][1] + '</p><button class="btn btn-ghost" type="button" id="quizAgain">Take it again</button></div>';
+      $('#quizAgain').addEventListener('click', function () { answers = []; renderQuiz(0); });
+      Sound.play('rimshot'); return;
+    }
+    var q = QUIZ[i];
+    quiz.innerHTML = '<p class="quiz-step">Question ' + (i + 1) + ' of ' + QUIZ.length + '</p><h3>' + esc(q.q) + '</h3><div class="quiz-opts">' +
+      q.a.map(function (o) { return '<button type="button" data-v="' + o[1] + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>';
+    $$('.quiz-opts button', quiz).forEach(function (b) {
+      b.addEventListener('click', function () { answers.push(b.getAttribute('data-v')); Sound.play('tick'); renderQuiz(i + 1); var f = quiz.querySelector('button'); if (f) f.focus({ preventScroll: true }); });
+    });
+  }
+  renderQuiz(0);
+  $('#replayIntro').addEventListener('click', function () { Intro.open(); });
+})();
+
+/* ---------- opening credits ---------- */
+var Intro = (function () {
+  var el = $('#intro'), start = $('#introStart'), stage = $('#introStage'), hang = $('#introHang'), sub = $('#introSub'), run = 0, stop = null;
+  function scene(id, html, ms) {
+    stage.innerHTML = html; void stage.offsetWidth; stage.classList.add('on');
+    return sleep(ms).then(function () { if (id !== run) throw 'skip'; stage.classList.remove('on'); return sleep(450); })
+      .then(function () { if (id !== run) throw 'skip'; });
+  }
+  function textCredits() {
+    return '<p class="small">Starring</p><ul>' + CAST.map(function (n) { return '<li class="on">' + esc(n) + '</li>'; }).join('') + (CAST_EXTRA ? '<li class="cat on">' + esc(CAST_EXTRA) + '</li>' : '') + '</ul>';
+  }
+  function play() {
+    var id = ++run;
+    Sound.unlock(); stop = null;
+    if (Sound.enabled) {
+      Music.play('theme', true).then(function (playing) {
+        if (id !== run) { if (playing && Music.is('theme')) Music.fadeOut(300, afterIntro); else afterIntro(); return; }
+        if (playing) stop = function () { Music.fadeOut(1200, afterIntro); };
+        else { var j = Sound.jingle(48, 0.21); stop = function () { j(); afterIntro(); }; }
+      });
+    }
+    start.hidden = true; hang.classList.remove('show'); stage.hidden = false;
+    sleep(500).then(function () { if (id !== run) throw 'skip'; return scene(id, '<img class="t-img t-prev" src="' + PREVIOUSLY_FILE + '" alt="Previously on Funmas…">', 4200); })
+      .then(function () { return scene(id, '<p>Grown adults blew cotton balls off cups with party horns.</p>', 5000); })
+      .then(function () { return scene(id, '<p>Someone put out a candle by fanning it with a paper plate held in their mouth.</p>', 5600); })
+      .then(function () { return scene(id, '<p>A candy cane went into a bottle with the focus of a brain surgeon.</p>', 5000); })
+      .then(function () { return scene(id, '<p>Nobody has fully recovered.</p>', 3000); })
+      .then(function () {
+        stage.innerHTML = '<img class="t-img t-starring roll" src="' + STARRING_FILE + '" alt="Starring ' + esc(CAST.join(', ')) + '">';
+        var im = $('img', stage); im.addEventListener('error', function () { stage.innerHTML = textCredits(); });
+        void stage.offsetWidth; stage.classList.add('on');
+        return sleep(10200).then(function () { if (id !== run) throw 'skip'; stage.classList.remove('on'); return sleep(450); });
+      })
+      .then(function () {
+        if (id !== run) throw 'skip';
+        stage.hidden = true; hang.classList.add('show'); sub.classList.add('show');
+        return sleep(6200);
+      })
+      .then(function () { if (id === run) finish(); }, function () {});
+  }
+  function afterIntro() { Music.forView(activeView || 'episode', 'play'); }
+  function finish() {
+    run++; if (stop) { stop(); stop = null; }
+    store.set('fm26-intro', 'seen');
+    el.classList.add('out');
+    setTimeout(function () { el.hidden = true; el.classList.remove('out'); stage.classList.remove('on'); }, 500);
+  }
+  function open() {
+    run++; start.hidden = false; stage.hidden = true; stage.innerHTML = ''; stage.classList.remove('on');
+    hang.classList.add('show'); sub.classList.remove('show'); el.hidden = false;
+    requestAnimationFrame(function () { Garland.intro(); Bauble.draw(); });
+    $('#introPlay').focus();
+  }
+  $('#introPlay').addEventListener('click', play);
+  $('#introSkip').addEventListener('click', finish);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) finish(); });
+  window.addEventListener('resize', function () { if (!el.hidden) Garland.intro(); });
+  return { open: open, seen: function () { return store.get('fm26-intro') === 'seen'; } };
+})();
+
+/* ---------- host mode ---------- */
+var Host = (function () {
+  var el = $('#host'), setup = $('#hostSetup'), show = $('#hostShow'), items = [], idx = -1, busy = false;
+  function parseCSV(text) {
+    var rows = [], row = [], f = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; continue; }
+      if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+      else if (c !== '\r') f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  function parse(text) {
+    text = (text || '').replace(/^﻿/, '').trim();
+    if (!text) return [];
+    var rows = parseCSV(text), head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+    var mi = head.indexOf('message');
+    if (mi > -1) {
+      var ni = head.indexOf('name'), ai = head.indexOf('anonymous'), ci = head.indexOf('category');
+      return rows.slice(1).map(function (r) {
+        var anon = ai > -1 && /yes|true|on/i.test(r[ai] || '');
+        return { message: (r[mi] || '').trim(), category: ci > -1 ? (r[ci] || '').trim() : '', name: anon ? '' : (ni > -1 ? (r[ni] || '').trim() : '') };
+      }).filter(function (p) { return p.message; });
+    }
+    return text.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) { return { message: l, category: '', name: '' }; });
+  }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function paint(p) {
+    $('#hMeta').textContent = 'Pitch ' + (idx + 1) + ' of ' + items.length;
+    $('#hCat').textContent = p.category || 'From the writers\' room';
+    var t = $('#hText'); t.classList.remove('rolling', 'pop'); void t.offsetWidth; t.textContent = p.message; t.classList.add('pop');
+    $('#hBy').textContent = 'Pitched by ' + (p.name || 'Anonymous') + (p.name ? '' : ' (or are they?)');
+  }
+  function next() {
+    if (busy || !items.length) return;
+    if (idx >= items.length - 1) {
+      $('#hMeta').textContent = 'That\'s every pitch'; $('#hCat').textContent = 'Roll credits';
+      $('#hText').classList.remove('rolling'); $('#hText').textContent = 'Thanks for watching Friendsmas.'; $('#hBy').textContent = '';
+      Sound.play('applause'); idx = items.length; return;
+    }
+    busy = true; idx++;
+    var t = $('#hText'); t.classList.remove('pop'); t.classList.add('rolling'); t.textContent = 'Drumroll, please…';
+    $('#hMeta').textContent = 'Pitch ' + (idx + 1) + ' of ' + items.length; $('#hCat').textContent = ''; $('#hBy').textContent = '';
+    Sound.play('drumroll', 1.5);
+    setTimeout(function () { paint(items[idx]); busy = false; }, Sound.enabled ? 1550 : 500);
+  }
+  function prev() { if (busy || idx <= 0) return; idx = Math.min(idx, items.length) - 1; paint(items[idx]); }
+  function begin(list) {
+    items = $('#hostShuffle').checked ? shuffle(list.slice()) : list.slice();
+    if (!items.length) { $('#hostMsg').textContent = 'No pitches found. Load the CSV from Netlify, or paste one pitch per line.'; $('#hostMsg').classList.add('err'); return; }
+    $('#hostMsg').textContent = ''; idx = -1; setup.hidden = true; show.hidden = false; Sound.unlock();
+    $('#hMeta').textContent = items.length + (items.length === 1 ? ' pitch' : ' pitches') + ' loaded';
+    $('#hCat').textContent = 'The writers\' room';
+    $('#hText').classList.remove('rolling', 'pop'); $('#hText').textContent = 'Ready when you are.'; $('#hBy').textContent = '';
+    $('#hNext').focus();
+  }
+  $('#hostFile').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { var list = parse(r.result); $('#hostPaste').value = list.map(function (p) { return p.message; }).join('\n'); $('#hostMsg').classList.remove('err'); $('#hostMsg').textContent = list.length + ' pitches loaded from ' + f.name + '.'; el._loaded = list; };
+    r.readAsText(f);
+  });
+  $('#hostPaste').addEventListener('input', function () { el._loaded = null; });
+  $('#hostStart').addEventListener('click', function () { begin(el._loaded || parse($('#hostPaste').value)); });
+  $('#hostDemo').addEventListener('click', function () { begin(SAMPLE_PITCHES); });
+  $('#hNext').addEventListener('click', next);
+  $('#hPrev').addEventListener('click', prev);
+  $('#hSetup').addEventListener('click', function () { show.hidden = true; setup.hidden = false; });
+  $('#hFull').addEventListener('click', function () {
+    var d = document, de = d.documentElement;
+    try {
+      var r = (d.fullscreenElement || d.webkitFullscreenElement) ? (d.exitFullscreen || d.webkitExitFullscreen).call(d)
+        : de.requestFullscreen ? de.requestFullscreen() : de.webkitRequestFullscreen ? de.webkitRequestFullscreen() : null;
+      if (r && r.catch) r.catch(function () { toast('Full screen isn\'t available here'); });
+    } catch (e) { toast('Full screen isn\'t available here'); }
+  });
+  $$('[data-host-exit]').forEach(function (b) { b.addEventListener('click', function () { location.hash = 'episode'; }); });
+  document.addEventListener('keydown', function (e) {
+    if (el.hidden || show.hidden || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    var k = e.key.toLowerCase();
+    if (k === 'arrowright' || k === ' ') { e.preventDefault(); next(); }
+    else if (k === 'arrowleft') prev();
+    else if (k === 'r') Sound.play('rimshot');
+    else if (k === 'a') Sound.play('applause');
+    else if (k === 't') Sound.play('trombone');
+    else if (k === 'f') $('#hFull').click();
+  });
+  return {
+    open: function () { el.hidden = false; document.body.style.overflow = 'hidden'; },
+    close: function () { if (el.hidden) return; el.hidden = true; document.body.style.overflow = ''; }
+  };
+})();
+
+/* ---------- garland, lights and hanging baubles ---------- */
+var Garland = (function () {
+  var probe = $('#safeProbe'), heroW = 0, timer;
+  var GREENS = ['#08301A', '#0E4022', '#15532C', '#1C6737', '#277E44', '#369553'];
+  var BULBS = ['#FFF4CF', '#FFD25E', '#FFE7A3'];
+  function r(a, b) { return a + Math.random() * (b - a); }
+  function f(n) { return n.toFixed(1); }
+  function safe() { return probe ? probe.offsetHeight : 0; }
+  function build(W, TY, opts) {
+    var mobile = W < 760, DIP = mobile ? 40 : 58, CY = TY + 2 * DIP, cx = W / 2;
+    var span = mobile ? W / 2 : Math.min(380, W / 4), ties = [cx], x;
+    for (x = cx - span; x > -span; x -= span) ties.unshift(x);
+    for (x = cx + span; x < W + span; x += span) ties.push(x);
+    var segs = [];
+    for (var i = 0; i < ties.length - 1; i++) segs.push([ties[i], ties[i + 1]]);
+    function yAt(t) { return (1 - t) * (1 - t) * TY + 2 * (1 - t) * t * CY + t * t * TY; }
+    function yAtX(px) { for (var k = 0; k < segs.length; k++) { var a = segs[k][0], b = segs[k][1]; if (px >= a && px <= b) return yAt((px - a) / (b - a)); } return TY; }
+    var needles = GREENS.map(function () { return []; }), wire = [], glows = [], bulbs = [], bows = [], hang = [], maxY = TY + DIP + 26;
+    segs.forEach(function (sg, si) {
+      var x0 = sg[0], x1 = sg[1], len = x1 - x0;
+      if (x1 < -40 || x0 > W + 40) return;
+      var steps = Math.ceil(len / 2.2);
+      for (var s = 0; s <= steps; s++) {
+        var t = s / steps, px = x0 + t * len, py = yAt(t);
+        var ang = Math.atan2(2 * (CY - TY) * (1 - 2 * t), len), nx = -Math.sin(ang), ny = Math.cos(ang);
+        for (var k = 0; k < 5; k++) {
+          var off = r(-10, 10), bx = px + nx * off, by = py + ny * off;
+          var a = ang + (Math.random() < 0.5 ? 1 : -1) * r(0.35, 1.15) + (Math.random() < 0.3 ? Math.PI : 0);
+          var L = r(7, 13), shade = Math.floor(Math.random() * GREENS.length * (0.5 + 0.5 * (1 - Math.abs(off) / 10)));
+          needles[Math.min(GREENS.length - 1, shade)].push('M' + f(bx) + ' ' + f(by) + 'L' + f(bx + Math.cos(a) * L) + ' ' + f(by + Math.sin(a) * L));
+        }
+      }
+      wire.push('M' + f(x0) + ' ' + f(TY + 7) + 'Q' + f((x0 + x1) / 2) + ' ' + f(CY + 7) + ' ' + f(x1) + ' ' + f(TY + 7));
+      var n = Math.max(3, Math.round(len / 34));
+      for (var j = 1; j < n; j++) {
+        var tb = j / n, qx = x0 + tb * len, qy = yAt(tb) + 9;
+        glows.push('<circle class="glow" cx="' + f(qx) + '" cy="' + f(qy + 5) + '" r="13" fill="url(#bulbGlow)" style="--td:-' + r(0, 3).toFixed(2) + 's;--tw:' + r(1.6, 3.2).toFixed(2) + 's"/>');
+        bulbs.push('<g transform="translate(' + f(qx) + ' ' + f(qy) + ') rotate(' + r(-18, 18).toFixed(0) + ')"><rect x="-2.2" y="-3" width="4.4" height="4" rx="1" fill="#3B2A12"/><ellipse cx="0" cy="5" rx="3.4" ry="5" fill="' + BULBS[(si + j) % BULBS.length] + '"/></g>');
+      }
+    });
+    ties.forEach(function (tx) {
+      if ((!opts.centreBow && Math.abs(tx - cx) < 1) || tx < -40 || tx > W + 40) return;
+      bows.push('<use href="#bow" x="' + f(tx - 21) + '" y="' + f(TY - 12.4) + '" width="42" height="32"/>');
+    });
+    if (opts.baubles) {
+      var spec = mobile ? [[0.06, 30, 'gGold', 12], [0.94, 54, 'gSilver', 12]]
+                        : [[0.07, 54, 'gGold', 18], [0.22, 116, 'gSilver', 15], [0.78, 90, 'gGreen', 17], [0.93, 46, 'gGold', 14]];
+      spec.forEach(function (b) {
+        var hx = b[0] * W, hy = yAtX(hx) + 6, top = hy + b[1], R = b[3], ccy = top + R * 0.35 + R, hlx = hx - R * 0.38, hly = ccy - R * 0.38;
+        maxY = Math.max(maxY, ccy + R + 6);
+        hang.push('<g class="hang" style="transform-origin:' + f(hx) + 'px ' + f(hy) + 'px;--hd:-' + r(0, 4).toFixed(2) + 's;--hw:' + r(3.5, 5.5).toFixed(2) + 's">' +
+          '<line x1="' + f(hx) + '" y1="' + f(hy) + '" x2="' + f(hx) + '" y2="' + f(top) + '" stroke="#E7C873" stroke-width="1.3"/>' +
+          '<circle cx="' + f(hx) + '" cy="' + f(ccy) + '" r="' + R + '" fill="url(#' + b[2] + ')"/>' +
+          '<rect x="' + f(hx - R * 0.32) + '" y="' + f(top - 1) + '" width="' + f(R * 0.64) + '" height="' + f(R * 0.5) + '" rx="1.5" fill="url(#gGold)" stroke="#8C6416" stroke-width=".8"/>' +
+          '<ellipse cx="' + f(hlx) + '" cy="' + f(hly) + '" rx="' + f(R * 0.26) + '" ry="' + f(R * 0.16) + '" fill="#fff" opacity=".6" transform="rotate(-35 ' + f(hlx) + ' ' + f(hly) + ')"/></g>');
+      });
+    }
+    var H = Math.ceil(maxY);
+    return { H: H, cx: cx, html: '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + hang.join('') +
+      '<g fill="none" stroke-linecap="round" stroke-width="1.8">' + needles.map(function (d, c) { return d.length ? '<path stroke="' + GREENS[c] + '" d="' + d.join('') + '"/>' : ''; }).join('') + '</g>' +
+      '<path d="' + wire.join('') + '" fill="none" stroke="#2B1A0C" stroke-width="1.1" opacity=".8"/>' + glows.join('') + bulbs.join('') + bows.join('') + '</svg>' };
+  }
+  function put(host, g) { host.style.height = g.H + 'px'; host.innerHTML = g.html; }
+  // hang an ornament's ribbon from the centre bow
+  function hangFrom(bow, wrap, cx, TY) {
+    bow.style.left = f(cx - 32) + 'px'; bow.style.top = f(TY - 19) + 'px';
+    var wt = wrap.offsetTop, knot = TY + 2;
+    $('.ribbon', wrap).style.height = Math.max(20, wt - wrap.offsetHeight * 0.10 - knot) + 'px';
+    wrap.style.transformOrigin = '50% ' + f(knot - wt) + 'px';
+  }
+  function drawHero(force, topOverride) {
+    var host = $('#garland'), W = host.clientWidth;
+    if (!W || (!force && W === heroW)) return;
+    heroW = W;
+    var TY = topOverride != null ? topOverride : (W < 760 ? 26 : 92) + safe(), g = build(W, TY, { baubles: true });
+    put(host, g); hangFrom($('#bowTop'), $('#ornWrap'), g.cx, TY);
+  }
+  function drawIntro() {
+    var host = $('#introGarland'), W = host.clientWidth; if (!W) return;
+    var TY = 26 + safe(), g = build(W, TY, { baubles: true });
+    put(host, g); hangFrom($('#introBow'), $('#introHang'), g.cx, TY);
+  }
+  function drawPages() {
+    $$('[data-garland]').forEach(function (host) {
+      var W = host.clientWidth; if (!W || host.getAttribute('data-w') === String(W)) return;
+      host.setAttribute('data-w', W);
+      put(host, build(W, (W < 760 ? 26 : 92) + safe(), { centreBow: true }));
+    });
+  }
+  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(function () { drawHero(false); drawPages(); }, 150); });
+  return { draw: drawHero, intro: drawIntro, pages: drawPages };
+})();
+Garland.draw(true);
+window.__friendsmas = { redraw: function (top) { Garland.draw(true, top); } };
+
+/* ---------- pages ---------- */
+var views = { episode: $('#view-episode'), games: $('#view-games'), extras: $('#view-extras') };
+var activeView = null, booted = false, inHost = false;
+function route() {
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'host') { Host.open(); Music.suspend(); inHost = true; return; }
+  Host.close();
+  var leftHost = inHost; inHost = false;
+  var known = Object.prototype.hasOwnProperty.call(views, h);
+  var view = known ? h : 'episode', target = known ? null : (h ? document.getElementById(h) : null);
+  Object.keys(views).forEach(function (k) { views[k].hidden = k !== view; });
+  if (view === 'episode') Garland.draw(false); else Garland.pages();
+  $$('.tabs a').forEach(function (a) { if (a.getAttribute('data-tab') === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (target) requestAnimationFrame(function () { target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); });
+  else if (view !== activeView) { window.scrollTo(0, 0); if (activeView && view !== 'episode') { var h1 = $('h1', views[view]); if (h1) h1.focus({ preventScroll: true }); } }
+  if (view !== activeView || !booted || leftHost) Music.forView(view, booted ? 'play' : 'prepare');
+  activeView = view; booted = true;
+}
+$$('.tabs a').forEach(function (a) {
+  a.addEventListener('click', function () {
+    if (a.getAttribute('aria-current') === 'page' && location.hash.slice(1) === a.getAttribute('data-tab')) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    else Music.forView(a.getAttribute('data-tab'), 'play');
+  });
+});
+window.addEventListener('hashchange', route);
+route();
+
+var firstHash = location.hash.slice(1);
+if (!Intro.seen() && (firstHash === '' || firstHash === 'episode')) Intro.open();
+})();
+</script>
+</body>
+</html>
