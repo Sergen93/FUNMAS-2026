@@ -74,5 +74,5 @@ Everything else on the page (the description, call sheet and Secret Santa rules)
 - Phones won't play sound until someone taps the page, so the music starts after the opening credits or when someone opens a page. The Mute button in the menu turns off the music and sound effects, and Unmute brings them back. Each phone or computer remembers its own choice. Host mode always plays its sound effects.
 - The opening credits show once per phone. To watch them again, go to **Extras** and choose **Replay the opening credits**.
 - On iPhones, the little sound effects (the ornament jingle and the soundboard) are muted when the silent switch is on. The songs still play.
-- If the preview picture doesn't show when you share the link, change `content="preview.jpg"` near the top of `index.html` to the full address, for example `https://your-site.netlify.app/preview.jpg`.
+- The preview picture that shows when you share the link is set to the site's full address, https://friendmas-2026.netlify.app. If the site moves to a new address or domain, change the `og:url` and `og:image` lines near the top of `index.html` to match.
 - The page asks search engines not to list it, but anyone with the link can see the address.
