@@ -60,6 +60,8 @@ p{margin:0 0 1em}
 .tab-sound #musicLbl{max-width:100%;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab-sound.on{color:#fff}
 .tab-sound.on svg{fill:var(--gold)}
+.tab-sound svg .w{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tab-sound.on svg .w{stroke:var(--gold)}
 .tabs .ico{font-size:22px;line-height:1.1}
 .tabs a[aria-current="page"]{color:#fff}
 .tabs a[aria-current="page"]::after{content:"";width:26px;height:3px;border-radius:2px;background:var(--gold);margin-top:3px}
@@ -272,7 +274,8 @@ section[id]{scroll-margin-top:20px}
 .intro-start .tiny{color:var(--mist);font-weight:700;margin:0 0 4px}
 .intro-start p{color:var(--mist)}
 .intro-start .btn{margin-top:6px;font-size:18px;min-height:56px;padding:0 30px}
-.intro-sub{margin:0;font:clamp(28px,7.6vw,44px)/1.1 var(--marker);color:#fff;opacity:0;transition:opacity .7s}
+.intro-sub{margin:0;font:clamp(28px,7.6vw,44px)/1.1 var(--marker);color:#fff;opacity:0;transition:opacity .7s;pointer-events:none}
+.intro-start{z-index:5}
 .intro-sub img{display:block;width:min(84vw,500px);height:auto;margin:8px auto 0}
 .intro-sub.show{opacity:1}
 .skip{position:absolute;z-index:6;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
@@ -320,7 +323,7 @@ section[id]{scroll-margin-top:20px}
   .tab-sound{border-left:1px solid var(--line);border-radius:0 999px 999px 0}
   .tabs .ico{font-size:18px}
   .tab-sound svg{width:18px;height:18px}
-  .tab-sound #musicLbl{max-width:150px}
+  .tab-sound #musicLbl{max-width:150px;min-width:3.9em;text-align:left}
   .tabs a[aria-current="page"]{background:rgba(255,255,255,.1)}
   .tabs a[aria-current="page"]::after{display:none}
   .hero{padding-top:calc(178px + env(safe-area-inset-top))}
@@ -382,7 +385,7 @@ section[id]{scroll-margin-top:20px}
   <a href="#episode" data-tab="episode" aria-current="page"><span class="ico" aria-hidden="true">📺</span>Episode</a>
   <a href="#games" data-tab="games"><span class="ico" aria-hidden="true">🎲</span>Games</a>
   <a href="#extras" data-tab="extras"><span class="ico" aria-hidden="true">📼</span>Extras</a>
-  <button class="tab-sound" id="musicBtn" type="button" aria-label="Music"><span class="ico" aria-hidden="true"><svg id="musicIco" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span id="musicLbl">Music</span></button>
+  <button class="tab-sound" id="musicBtn" type="button"><span class="ico" aria-hidden="true"><svg id="musicIco" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="w" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></span><span id="musicLbl">Unmute</span></button>
 </nav>
 
 
@@ -810,7 +813,7 @@ function toast(msg) {
 /* ---------- sound (all synthesised, nothing to download) ---------- */
 var Sound = (function () {
   var ctx = null, master = null, noiseBuf = null;
-  var enabled = true;
+  var enabled = true, quiet = false;
   var NOTE = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
   // Jingle Bells chorus (public domain, 1857). [note, beats]
   var MELODY = [['E',1],['E',1],['E',2], ['E',1],['E',1],['E',2], ['E',1],['G',1],['C',1.5],['D',.5], ['E',4],
@@ -902,7 +905,7 @@ var Sound = (function () {
 
   // returns a stop() function
   function jingle(bars, q) {
-    if (!ac()) return function () {};
+    if ((quiet && !inHost) || !ac()) return function () {};
     var bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master);
     var t = ctx.currentTime + 0.06, beats = 0, limit = bars * 4;
     for (var i = 0; beats < limit; i++) {
@@ -922,7 +925,8 @@ var Sound = (function () {
   }
 
   return {
-    play: function (name, arg) { if (!ac() || !fx[name]) return; fx[name](ctx.currentTime + 0.03, arg); },
+    play: function (name, arg) { if ((quiet && !inHost) || !ac() || !fx[name]) return; fx[name](ctx.currentTime + 0.03, arg); },
+    quiet: function (on) { quiet = !!on; },
     jingle: jingle,
     unlock: function () { ac(); },
     get enabled() { return enabled; },
@@ -1146,16 +1150,21 @@ var Pitch = (function () {
 
 /* ---------- music: the theme song plus one track per tab ---------- */
 var Music = (function () {
-  var player = new Audio(), key = null, fadeT = null, known = {}, userPaused = false;
+  var player = new Audio(), key = null, fadeT = null, known = {};
+  var muted = store.get('fm26-mute') === '1', userPaused = muted;
   player.preload = 'auto';
+  Sound.quiet(muted);
   var PLAY = '<path d="M6 4l14 8-14 8z"/>', PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  var SPEAKER = '<path d="M3 9h4l5-4v14l-5-4H3z"/>',
+      LOUD = SPEAKER + '<path class="w" d="M15.5 8.8a4.6 4.6 0 0 1 0 6.4M18.4 6.1a8.6 8.6 0 0 1 0 11.8"/>',
+      HUSH = SPEAKER + '<path class="w" d="M16 9.5l5 5M21 9.5l-5 5"/>';
   function playing() { return !!key && !player.paused && !player.ended; }
+  function setMuted(on) { muted = on; userPaused = on; store.set('fm26-mute', on ? '1' : '0'); Sound.quiet(on); }
   function paint() {
-    var ok = !!key && known[key] !== false, on = playing(), btn = $('#musicBtn');
-    $('#musicIco').innerHTML = on ? PAUSE : PLAY;
-    $('#musicLbl').textContent = ok ? TRACKS[key].short : 'Music';
+    var on = playing(), btn = $('#musicBtn');
+    $('#musicIco').innerHTML = on ? LOUD : HUSH;
+    $('#musicLbl').textContent = on ? 'Mute' : 'Unmute';
     btn.classList.toggle('on', on);
-    btn.setAttribute('aria-label', ok ? (on ? 'Pause ' : 'Play ') + TRACKS[key].title : 'Music');
     $$('.track').forEach(function (row) {
       var k = row.getAttribute('data-key'), here = k === key && on, b = $('.play', row);
       row.classList.toggle('playing', here);
@@ -1204,15 +1213,16 @@ var Music = (function () {
     else { clearInterval(fadeT); if (playing()) player.pause(); load(view); paint(); }
   }
   $('#musicBtn').addEventListener('click', function () {
-    if (playing()) { userPaused = true; fadeOut(200); return; }
+    if (playing()) { setMuted(true); fadeOut(200); return; }
+    setMuted(false); paint();
     if (!key || known[key] === false) { toast('The music plays once the site is live on Netlify.'); return; }
-    userPaused = false; play(key, player.ended);
+    play(key, player.ended);
   });
   $$('.track .play').forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.closest('.track').getAttribute('data-key');
       if (key === k && playing()) { userPaused = true; fadeOut(200); return; }
-      userPaused = false; play(k, key !== k);
+      setMuted(false); play(k, key !== k);
     });
   });
   if (window.fetch && location.protocol !== 'file:') {
@@ -1224,6 +1234,7 @@ var Music = (function () {
   } else { Object.keys(TRACKS).forEach(function (k) { known[k] = false; }); paint(); }
   return {
     play: play, fadeOut: fadeOut, forView: forView,
+    unmute: function () { setMuted(false); paint(); },
     suspend: function () { fadeOut(300); },
     is: function (k) { return key === k; }
   };
@@ -1311,7 +1322,7 @@ var Intro = (function () {
   }
   function play() {
     var id = ++run;
-    Sound.unlock(); stop = null;
+    Music.unmute(); Sound.unlock(); stop = null;
     if (Sound.enabled) {
       Music.play('theme', true).then(function (playing) {
         if (id !== run) { if (playing && Music.is('theme')) Music.fadeOut(300, afterIntro); else afterIntro(); return; }

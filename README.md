@@ -23,12 +23,17 @@ The party site for Friendsmas, season 15, on Saturday 19 December. It has three 
 
 ## Putting it live on Netlify
 
-1. Go to app.netlify.com/drop and drop in the zip (or this folder).
-2. Open the new site in Netlify, go to **Forms** and select **Enable form detection**.
-3. Drop the zip in again. Form detection only kicks in from the next upload, so the joke box won't save anything until you do this.
-4. Open the site and send a test pitch from the writers' room. It should turn up in Netlify under **Forms**, in **writers-room**.
+There are no settings to fill in. It's a plain website with no build step, so it doesn't need environment variables, a build command or anything else.
 
-You can change the site's name in its Netlify settings so the link reads nicely.
+1. Log in to Netlify first (or sign up, it's free). Sites dropped while logged out are deleted within an hour unless you claim them.
+2. Go to app.netlify.com/drop and drop in the zip (or this folder).
+3. Open the new site in Netlify, go to **Forms** and select **Enable form detection**.
+4. Drop the zip in again, on the site's **Deploys** page. Form detection only kicks in from the next upload, so the joke box won't save anything until you do this.
+5. Open the site and send a test pitch from the writers' room. It should turn up in Netlify under **Forms**, in **writers-room**.
+
+You can change the site's name in its Netlify settings so the link reads nicely. Do it before you send the link out, because the old link stops working once you rename it.
+
+If you'd rather deploy from GitHub, leave the base directory and build command empty, set the publish directory to the folder with `index.html` in it, and don't add any environment variables.
 
 To update the site later, open it in Netlify, go to **Deploys** and drop the new zip or folder there.
 
@@ -66,7 +71,7 @@ Everything else on the page (the description, call sheet and Secret Santa rules)
 
 ## Good to know
 
-- Phones won't play sound until someone taps the page, so the music starts after the opening credits or when someone opens a page. The music button in the menu plays and pauses it.
+- Phones won't play sound until someone taps the page, so the music starts after the opening credits or when someone opens a page. The Mute button in the menu turns off the music and sound effects, and Unmute brings them back. Each phone or computer remembers its own choice. Host mode always plays its sound effects.
 - The opening credits show once per phone. To watch them again, go to **Extras** and choose **Replay the opening credits**.
 - On iPhones, the little sound effects (the ornament jingle and the soundboard) are muted when the silent switch is on. The songs still play.
 - If the preview picture doesn't show when you share the link, change `content="preview.jpg"` near the top of `index.html` to the full address, for example `https://your-site.netlify.app/preview.jpg`.
