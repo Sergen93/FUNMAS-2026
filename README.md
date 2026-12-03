@@ -40,8 +40,9 @@ To update the site later, open it in Netlify, go to **Deploys** and drop the new
 ## The writers' room (joke box)
 
 - Every pitch lands in Netlify under **Forms**, in **writers-room**.
-- Netlify's spam filter sometimes catches real pitches. If one's missing, switch to the spam list on that page.
-- Netlify can email you each new pitch. Look for form notifications in the site's settings.
+- Netlify's spam filter catches some pitches, especially test ones. Pitches in the spam list don't email you and aren't in the CSV. To rescue one, switch the list to **Spam submissions**, tick it and select **Mark as verified**.
+- Check the spam list before you download the CSV on the night.
+- To get an email for each new pitch, go to **Forms** > **Submission notifications**.
 
 ## On the night: host mode
 
@@ -63,7 +64,8 @@ To update the site later, open it in Netlify, go to **Deploys** and drop the new
 The settings you're most likely to change are at the top of the script in `index.html`, under **EDIT ME**:
 
 - `EVENT`: the date, times, address and calendar details.
-- `CAST`: the guest list. The page and the opening credits show `title-starring.png`, so if the guest list changes, make a new image with the same name. If you delete that image, the site shows the `CAST` list as text instead.
+- `CAST`: the full guest list. The page and the opening credits show `title-starring.png`, and the site only falls back to the `CAST` list as text if that image is missing.
+- `CAST_NEW` and `GUEST_STAR`: people who aren't in `title-starring.png`. They show underneath it on the Episode page ("Joining the cast this season" and "Special guest star"), and get their own credit straight after it in the opening credits. If you make a new Starring image with everyone in it, set `CAST_NEW = []` and `GUEST_STAR = ''`.
 - `GAMES`: when the games are decided, add them here, for example `{ name: 'Snow blower', about: 'Knock the cotton balls off the cups with a party horn.' }`. The sealed envelopes turn into game cards.
 - `TRACKS`: the song for each page. To swap a song, replace the mp3 with a new one of the same name.
 

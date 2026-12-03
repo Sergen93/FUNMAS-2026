@@ -125,7 +125,11 @@ section[id]{scroll-margin-top:20px}
 .title-img{margin:0 0 .5em;line-height:0}
 .title-img img{display:block;width:min(100%,var(--tw,500px));height:auto;margin:0 auto}
 .centered{text-align:center}
-.starring-img{display:block;width:min(100%,440px);height:auto;margin:0 auto}
+.starring-img{display:block;width:min(100%,470px);height:auto;margin:0 auto}
+.newcast{margin:26px auto 0;text-align:center}
+.nc-label{margin:0 0 6px;font:700 15px/1.3 var(--sans);color:var(--gold)}
+.nc-name{margin:0;font:clamp(30px,8.6vw,44px)/1.18 var(--marker);color:#fff}
+.nc-name + .nc-label{margin-top:22px}
 .view{position:relative}
 .page-garland{position:absolute;left:0;right:0;top:0;z-index:1;pointer-events:none}
 
@@ -279,7 +283,7 @@ section[id]{scroll-margin-top:20px}
 .intro-start{z-index:5}
 .intro-sub img{display:block;width:min(84vw,500px);height:auto;margin:8px auto 0}
 .intro-sub.show{opacity:1}
-.skip{position:absolute;z-index:6;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+.skip{position:absolute;z-index:6;bottom:calc(18px + env(safe-area-inset-bottom));left:calc(16px + env(safe-area-inset-left));background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
 .stage{position:absolute;left:50%;top:calc(50% + 34px);z-index:3;width:min(92vw,760px);transform:translate(-50%,-50%);text-align:center;opacity:0;transition:opacity .45s}
 .stage .t-img{display:block;height:auto;margin:0 auto}
 .stage .t-prev{width:min(88vw,560px)}
@@ -293,6 +297,9 @@ section[id]{scroll-margin-top:20px}
 .stage li{font:800 clamp(26px,7vw,44px)/1.35 var(--sans);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
 .stage li.on{opacity:1;transform:none}
 .stage li.cat{font:italic 600 20px/1.6 var(--sans);color:var(--mist)}
+.stage .nc p{font-size:clamp(36px,9.6vw,58px);line-height:1.15}
+.stage .nc .small{color:var(--gold);margin:0 0 8px;font-size:18px}
+.stage .nc p + .small{margin-top:28px}
 
 /* ---------- host mode ---------- */
 .host{position:fixed;inset:0;z-index:120;background:radial-gradient(70% 60% at 50% 40%,#93202A,#3A060B);color:#fff;display:flex;flex-direction:column;overflow:auto}
@@ -517,7 +524,8 @@ section[id]{scroll-margin-top:20px}
 
     <section class="block credits" aria-labelledby="cast-h">
       <h2 id="cast-h" class="sr-only">Starring</h2>
-      <img class="starring-img" id="starringImg" src="title-starring.png" alt="Starring Kristina and Chris, Ivana and Sam, Nicolas and John, Oscar and Sergen, Elon, Ozan, Paula, and the cat as the cat" width="898" height="1301">
+      <img class="starring-img" id="starringImg" src="title-starring.png" alt="Starring Kristina and Chris, Nicolas and John, Oscar and Sergen, Yonathan and Daniel, Ozan, Paula, Sam (could he BE any more of a maybe?), and the cat as the cat" width="960" height="1365">
+      <div class="newcast" id="newCast" hidden></div>
       <ul id="castList" hidden></ul>
       <p class="aside" style="margin-top:14px">In no particular order. Don't start.</p>
     </section>
@@ -668,8 +676,12 @@ var EVENT = {
 };
 
 // The cast, as listed on the page and in the opening credits
-var CAST = ['Kristina & Chris', 'Ivana & Sam', 'Nicolas & John', 'Oscar & Sergen', 'Elon', 'Ozan', 'Paula'];
+var CAST = ['Kristina & Chris', 'Nicolas & John', 'Oscar & Sergen', 'Yonathan & Daniel', 'Ozan', 'Paula', 'Sam (could he BE any more of a maybe?)'];
 var CAST_EXTRA = 'and the cat, as the cat';
+// People who aren't in the Starring picture (title-starring.png). They show underneath it,
+// and get their own credit after it in the opening credits. Empty both if a new picture has everyone.
+var CAST_NEW = [];
+var GUEST_STAR = '';
 
 // When the games are decided, list them here and they replace the sealed envelopes, e.g.
 // { name: 'Snow blower', about: 'Knock the cotton balls off the cups with a party horn. Last one standing wins.' },
@@ -1089,9 +1101,17 @@ var Bauble = (function () {
 })();
 
 $('#castList').innerHTML = CAST.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + (CAST_EXTRA ? '<li class="cat">' + esc(CAST_EXTRA) + '</li>' : '');
+function newCastHtml(label, name) {
+  var h = '';
+  if (CAST_NEW.length) h += label('Joining the cast this season') + CAST_NEW.map(name).join('');
+  if (GUEST_STAR) h += label('Special guest star') + name(GUEST_STAR);
+  return h;
+}
 (function () {
-  var img = $('#starringImg');
-  function fallback() { img.hidden = true; $('#castList').hidden = false; $('#cast-h').className = ''; $('#cast-h').textContent = 'Starring'; }
+  var img = $('#starringImg'), box = $('#newCast');
+  box.innerHTML = newCastHtml(function (t) { return '<p class="nc-label">' + esc(t) + '</p>'; }, function (n) { return '<p class="nc-name">' + esc(n) + '</p>'; });
+  box.hidden = !box.innerHTML;
+  function fallback() { img.hidden = true; box.hidden = true; $('#castList').hidden = false; $('#cast-h').className = ''; $('#cast-h').textContent = 'Starring'; }
   img.addEventListener('error', fallback);
   if (img.complete && !img.naturalWidth) fallback();
 })();
@@ -1322,7 +1342,7 @@ var Intro = (function () {
     return '<p class="small">Starring</p><ul>' + CAST.map(function (n) { return '<li class="on">' + esc(n) + '</li>'; }).join('') + (CAST_EXTRA ? '<li class="cat on">' + esc(CAST_EXTRA) + '</li>' : '') + '</ul>';
   }
   function play() {
-    var id = ++run;
+    var id = ++run, starFailed = false;
     Music.unmute(); Sound.unlock(); stop = null;
     if (Sound.enabled) {
       Music.play('theme', true).then(function (playing) {
@@ -1338,10 +1358,17 @@ var Intro = (function () {
       .then(function () { return scene(id, '<p>A candy cane went into a bottle with the focus of a brain surgeon.</p>', 5000); })
       .then(function () { return scene(id, '<p>Nobody has fully recovered.</p>', 3000); })
       .then(function () {
-        stage.innerHTML = '<img class="t-img t-starring roll" src="' + STARRING_FILE + '" alt="Starring ' + esc(CAST.join(', ')) + '">';
-        var im = $('img', stage); im.addEventListener('error', function () { stage.innerHTML = textCredits(); });
+        var pictured = CAST.filter(function (n) { return CAST_NEW.indexOf(n) < 0 && n !== GUEST_STAR; });
+        stage.innerHTML = '<img class="t-img t-starring roll" src="' + STARRING_FILE + '" alt="Starring ' + esc(pictured.join(', ')) + '">';
+        var im = $('img', stage); im.addEventListener('error', function () { starFailed = true; stage.innerHTML = textCredits(); });
         void stage.offsetWidth; stage.classList.add('on');
         return sleep(10200).then(function () { if (id !== run) throw 'skip'; stage.classList.remove('on'); return sleep(450); });
+      })
+      .then(function () {
+        if (id !== run) throw 'skip';
+        var h = newCastHtml(function (t) { return '<p class="small">' + esc(t) + '</p>'; }, function (n) { return '<p>' + esc(n) + '</p>'; });
+        if (starFailed || !h) return;
+        return scene(id, '<div class="nc">' + h + '</div>', 5200);
       })
       .then(function () {
         if (id !== run) throw 'skip';
