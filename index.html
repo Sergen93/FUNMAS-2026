@@ -301,29 +301,6 @@ section[id]{scroll-margin-top:20px}
 .stage .nc .small{color:var(--gold);margin:0 0 8px;font-size:18px}
 .stage .nc p + .small{margin-top:28px}
 
-/* ---------- host mode ---------- */
-.host{position:fixed;inset:0;z-index:120;background:radial-gradient(70% 60% at 50% 40%,#93202A,#3A060B);color:#fff;display:flex;flex-direction:column;overflow:auto}
-.host-setup{max-width:660px;width:100%;margin:0 auto;padding:calc(48px + env(safe-area-inset-top)) 20px 40px}
-.host-setup h1{font-size:clamp(40px,10vw,60px)}
-.host-setup p{color:var(--mist)}
-.host-setup label.paste{display:block;font-weight:800;margin:22px 0 8px}
-.host-setup textarea{width:100%;border:0;border-radius:12px;padding:14px;font:500 16px/1.5 var(--sans);background:var(--paper);color:var(--ink)}
-.host-setup .row-btns{margin-top:20px}
-.host-show{flex:1;display:flex;flex-direction:column;min-height:100%}
-.host-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
-.h-meta{color:var(--mist);font-weight:700;margin:0}
-.h-cat{font-family:var(--marker);color:var(--gold);font-size:clamp(24px,3.6vw,44px);margin:8px 0 18px}
-.h-text{font:800 clamp(28px,5.4vw,74px)/1.2 var(--sans);max-width:22ch;margin:0;text-wrap:balance}
-.h-text.rolling{animation:pulse .5s ease-in-out infinite alternate;color:var(--mist)}
-.h-text.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
-@keyframes pulse{to{opacity:.4;transform:scale(.97)}}
-@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
-.h-by{margin:24px 0 0;color:var(--mist);font-size:clamp(17px,2vw,26px)}
-.h-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px;background:rgba(0,0,0,.28)}
-.h-controls button{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;cursor:pointer}
-.h-controls button.primary{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.keys{text-align:center;color:var(--mist);font-size:13px;padding:0 16px 14px;margin:0;background:rgba(0,0,0,.28)}
-
 @media (min-width:760px){
   body{padding-bottom:0}
   .tabs{top:14px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);grid-template-columns:repeat(4,auto);border-radius:999px;border:1px solid var(--line);padding:4px}
@@ -617,46 +594,6 @@ section[id]{scroll-margin-top:20px}
 </div>
 </main>
 
-<!-- ================= HOST MODE (open with #host) ================= -->
-<div id="host" class="host" role="dialog" aria-modal="true" aria-labelledby="hostTitle" hidden>
-  <div class="host-setup" id="hostSetup">
-    <h1 id="hostTitle">Host mode</h1>
-    <p>Read the pitches out on the night. In Netlify, open <b>Forms</b>, choose <b>writers-room</b> and select <b>Download as CSV</b>. Load that file here, or paste the pitches in, one per line.</p>
-    <div class="row-btns">
-      <label class="btn btn-gold" for="hostFile">Load the CSV</label>
-      <input class="sr-only" type="file" id="hostFile" accept=".csv,text/csv,text/plain">
-    </div>
-    <label class="paste" for="hostPaste">Or paste them here</label>
-    <textarea id="hostPaste" rows="7" placeholder="One pitch per line"></textarea>
-    <p style="margin-top:16px"><label class="switch"><input type="checkbox" id="hostShuffle" checked> Shuffle the order</label></p>
-    <div class="row-btns">
-      <button class="btn btn-red" type="button" id="hostStart">Start the show</button>
-      <button class="btn btn-ghost" type="button" id="hostDemo">Try it with sample pitches</button>
-    </div>
-    <p class="form-status" id="hostMsg" role="status" aria-live="polite"></p>
-    <button class="linkbtn" type="button" data-host-exit>Back to the site</button>
-  </div>
-  <div class="host-show" id="hostShow" hidden>
-    <div class="host-stage">
-      <p class="h-meta" id="hMeta"></p>
-      <p class="h-cat" id="hCat"></p>
-      <p class="h-text" id="hText" aria-live="polite"></p>
-      <p class="h-by" id="hBy"></p>
-    </div>
-    <div class="h-controls">
-      <button type="button" id="hPrev">Back</button>
-      <button type="button" id="hNext" class="primary">Drumroll, next pitch</button>
-      <button type="button" data-sound="rimshot">Ba-dum-tss</button>
-      <button type="button" data-sound="applause">Applause</button>
-      <button type="button" data-sound="trombone">Sad trombone</button>
-      <button type="button" id="hFull">Full screen</button>
-      <button type="button" id="hSetup">Load different pitches</button>
-      <button type="button" data-host-exit>Exit</button>
-    </div>
-    <p class="keys">Keyboard: right arrow or space for next, left arrow to go back, R rimshot, A applause, T trombone, F full screen</p>
-  </div>
-</div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
@@ -800,12 +737,6 @@ var RESULTS = {
   C: ['The Sentimental One', 'Handmade, heartfelt and slightly over budget on emotional damage. Someone is going to cry, and it might be you.'],
   D: ['The Chaos Agent', 'Your gift is a decoy box inside a decoy box, and you\'ve already started a rumour about who has who. We love you. We\'re watching you.']
 };
-var SAMPLE_PITCHES = [
-  { category: 'Episode title', message: 'The One Where Nobody Stuck to the $50 Budget', name: 'Anonymous' },
-  { category: 'Cracker joke', message: 'What do you call a reindeer with no eyes? No idea.', name: 'Anonymous' },
-  { category: 'Prediction', message: 'Someone cries during the cotton ball game. It will be a grown adult.', name: 'Anonymous' }
-];
-
 /* ---------- helpers ---------- */
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -1398,102 +1329,6 @@ var Intro = (function () {
 })();
 
 /* ---------- host mode ---------- */
-var Host = (function () {
-  var el = $('#host'), setup = $('#hostSetup'), show = $('#hostShow'), items = [], idx = -1, busy = false;
-  function parseCSV(text) {
-    var rows = [], row = [], f = '', q = false;
-    for (var i = 0; i < text.length; i++) {
-      var c = text[i];
-      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; continue; }
-      if (c === '"') q = true;
-      else if (c === ',') { row.push(f); f = ''; }
-      else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
-      else if (c !== '\r') f += c;
-    }
-    if (f !== '' || row.length) { row.push(f); rows.push(row); }
-    return rows;
-  }
-  function parse(text) {
-    text = (text || '').replace(/^﻿/, '').trim();
-    if (!text) return [];
-    var rows = parseCSV(text), head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
-    var mi = head.indexOf('message');
-    if (mi > -1) {
-      var ni = head.indexOf('name'), ai = head.indexOf('anonymous'), ci = head.indexOf('category');
-      return rows.slice(1).map(function (r) {
-        var anon = ai > -1 && /yes|true|on/i.test(r[ai] || '');
-        return { message: (r[mi] || '').trim(), category: ci > -1 ? (r[ci] || '').trim() : '', name: anon ? '' : (ni > -1 ? (r[ni] || '').trim() : '') };
-      }).filter(function (p) { return p.message; });
-    }
-    return text.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) { return { message: l, category: '', name: '' }; });
-  }
-  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function paint(p) {
-    $('#hMeta').textContent = 'Pitch ' + (idx + 1) + ' of ' + items.length;
-    $('#hCat').textContent = p.category || 'From the writers\' room';
-    var t = $('#hText'); t.classList.remove('rolling', 'pop'); void t.offsetWidth; t.textContent = p.message; t.classList.add('pop');
-    $('#hBy').textContent = 'Pitched by ' + (p.name || 'Anonymous') + (p.name ? '' : ' (or are they?)');
-  }
-  function next() {
-    if (busy || !items.length) return;
-    if (idx >= items.length - 1) {
-      $('#hMeta').textContent = 'That\'s every pitch'; $('#hCat').textContent = 'Roll credits';
-      $('#hText').classList.remove('rolling'); $('#hText').textContent = 'Thanks for watching Friendsmas.'; $('#hBy').textContent = '';
-      Sound.play('applause'); idx = items.length; return;
-    }
-    busy = true; idx++;
-    var t = $('#hText'); t.classList.remove('pop'); t.classList.add('rolling'); t.textContent = 'Drumroll, please…';
-    $('#hMeta').textContent = 'Pitch ' + (idx + 1) + ' of ' + items.length; $('#hCat').textContent = ''; $('#hBy').textContent = '';
-    Sound.play('drumroll', 1.5);
-    setTimeout(function () { paint(items[idx]); busy = false; }, Sound.enabled ? 1550 : 500);
-  }
-  function prev() { if (busy || idx <= 0) return; idx = Math.min(idx, items.length) - 1; paint(items[idx]); }
-  function begin(list) {
-    items = $('#hostShuffle').checked ? shuffle(list.slice()) : list.slice();
-    if (!items.length) { $('#hostMsg').textContent = 'No pitches found. Load the CSV from Netlify, or paste one pitch per line.'; $('#hostMsg').classList.add('err'); return; }
-    $('#hostMsg').textContent = ''; idx = -1; setup.hidden = true; show.hidden = false; Sound.unlock();
-    $('#hMeta').textContent = items.length + (items.length === 1 ? ' pitch' : ' pitches') + ' loaded';
-    $('#hCat').textContent = 'The writers\' room';
-    $('#hText').classList.remove('rolling', 'pop'); $('#hText').textContent = 'Ready when you are.'; $('#hBy').textContent = '';
-    $('#hNext').focus();
-  }
-  $('#hostFile').addEventListener('change', function () {
-    var f = this.files && this.files[0]; if (!f) return;
-    var r = new FileReader();
-    r.onload = function () { var list = parse(r.result); $('#hostPaste').value = list.map(function (p) { return p.message; }).join('\n'); $('#hostMsg').classList.remove('err'); $('#hostMsg').textContent = list.length + ' pitches loaded from ' + f.name + '.'; el._loaded = list; };
-    r.readAsText(f);
-  });
-  $('#hostPaste').addEventListener('input', function () { el._loaded = null; });
-  $('#hostStart').addEventListener('click', function () { begin(el._loaded || parse($('#hostPaste').value)); });
-  $('#hostDemo').addEventListener('click', function () { begin(SAMPLE_PITCHES); });
-  $('#hNext').addEventListener('click', next);
-  $('#hPrev').addEventListener('click', prev);
-  $('#hSetup').addEventListener('click', function () { show.hidden = true; setup.hidden = false; });
-  $('#hFull').addEventListener('click', function () {
-    var d = document, de = d.documentElement;
-    try {
-      var r = (d.fullscreenElement || d.webkitFullscreenElement) ? (d.exitFullscreen || d.webkitExitFullscreen).call(d)
-        : de.requestFullscreen ? de.requestFullscreen() : de.webkitRequestFullscreen ? de.webkitRequestFullscreen() : null;
-      if (r && r.catch) r.catch(function () { toast('Full screen isn\'t available here'); });
-    } catch (e) { toast('Full screen isn\'t available here'); }
-  });
-  $$('[data-host-exit]').forEach(function (b) { b.addEventListener('click', function () { location.hash = 'episode'; }); });
-  document.addEventListener('keydown', function (e) {
-    if (el.hidden || show.hidden || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-    var k = e.key.toLowerCase();
-    if (k === 'arrowright' || k === ' ') { e.preventDefault(); next(); }
-    else if (k === 'arrowleft') prev();
-    else if (k === 'r') Sound.play('rimshot');
-    else if (k === 'a') Sound.play('applause');
-    else if (k === 't') Sound.play('trombone');
-    else if (k === 'f') $('#hFull').click();
-  });
-  return {
-    open: function () { el.hidden = false; document.body.style.overflow = 'hidden'; },
-    close: function () { if (el.hidden) return; el.hidden = true; document.body.style.overflow = ''; }
-  };
-})();
-
 /* ---------- garland, lights and hanging baubles ---------- */
 var Garland = (function () {
   var probe = $('#safeProbe'), heroW = 0, timer;
@@ -1594,9 +1429,7 @@ var views = { episode: $('#view-episode'), games: $('#view-games'), extras: $('#
 var activeView = null, booted = false, inHost = false;
 function route() {
   var h = decodeURIComponent(location.hash.slice(1));
-  if (h === 'host') { Host.open(); Music.suspend(); inHost = true; return; }
-  Host.close();
-  var leftHost = inHost; inHost = false;
+  if (h === 'host') { location.replace('host.html'); return; }
   var known = Object.prototype.hasOwnProperty.call(views, h);
   var view = known ? h : 'episode', target = known ? null : (h ? document.getElementById(h) : null);
   Object.keys(views).forEach(function (k) { views[k].hidden = k !== view; });
@@ -1604,7 +1437,7 @@ function route() {
   $$('.tabs a').forEach(function (a) { if (a.getAttribute('data-tab') === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (target) requestAnimationFrame(function () { target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); });
   else if (view !== activeView) { window.scrollTo(0, 0); if (activeView && view !== 'episode') { var h1 = $('h1', views[view]); if (h1) h1.focus({ preventScroll: true }); } }
-  if (view !== activeView || !booted || leftHost) Music.forView(view, booted ? 'play' : 'prepare');
+  if (view !== activeView || !booted) Music.forView(view, booted ? 'play' : 'prepare');
   activeView = view; booted = true;
 }
 $$('.tabs a').forEach(function (a) {

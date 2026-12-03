@@ -1,12 +1,14 @@
 # Friendsmas 2026
 
-The party site for Friendsmas, season 15, on Saturday 19 December. It has three pages (Episode, Games and Extras), opening credits, a song for every page, a joke box called the writers' room, and a host mode for reading the pitches out on the night.
+The party site for Friendsmas, season 15, on Saturday 19 December. It has three pages (Episode, Games and Extras), opening credits, a song for every page, a joke box called the writers' room, and a host app for running the night.
 
 ## What's in this folder
 
 | File | What it does |
 | --- | --- |
 | `index.html` | The whole website |
+| `host.html` | The host app for the night (pitches, Secret Santa, games, soundboard) |
+| `host.webmanifest`, `host-sw.js`, `host-icon-*.png` | Let the host app install on your phone's home screen and open without the browser bars |
 | `friendsmas.png` | The Merry Friendsmas artwork printed on the glass ornament (home page and opening credits) |
 | `title-the-games.png`, `title-bonus-features.png` | Titles at the top of the Games and Extras pages |
 | `title-secret-santa.png` | "The Secret Santa" under "The One With" on the Episode page and at the end of the opening credits |
@@ -44,20 +46,36 @@ To update the site later, open it in Netlify, go to **Deploys** and drop the new
 - Check the spam list before you download the CSV on the night.
 - To get an email for each new pitch, go to **Forms** > **Submission notifications**.
 
-## On the night: host mode
+## On the night: the host app
 
-1. In Netlify, open **Forms**, choose **writers-room** and select **Download as CSV**.
-2. On a laptop hooked up to the TV, open the site link with `/#host` on the end (for example `your-site.netlify.app/#host`).
-3. Load the CSV (or paste the pitches in, one per line) and select **Start the show**.
+The host app is at your site link with `/host.html` on the end (for example `https://friendmas-2026.netlify.app/host.html`). Guests never see a link to it.
+
+**Put it on your phone:** open that link in Safari, tap **Share**, then **Add to Home Screen**. On Android, open it in Chrome and select **Install app**. It opens full screen like a normal app, keeps the screen on while it's open, and remembers where you're up to if the phone locks.
+
+What's in it:
+
+- **Pitches:** in Netlify, open **Forms**, then **writers-room**, check the spam list, then select **Download as CSV**. In the app, select **Load the CSV**, then **Start reading**. Each pitch gets a drumroll before it appears.
+- **Secret Santa:** select **Pick the next person** to choose who opens their present next. Tap a name to mark them as not here. Use **Undo last pick** if you tap by mistake.
+- **Games:** a timer (30 seconds to 5 minutes, with a buzzer at the end), a scoreboard you can rename and add teams to, and **Pick at random** to choose who goes first.
+- **Sounds:** drumroll, ba-dum-tss, applause, sad trombone, wrong answer, ta-da, ding, sleigh bells, Jingle Bells and the four songs from the site.
+
+To show it on the TV, use screen mirroring from your phone, or open the link on a laptop plugged into the TV and select the full screen button.
+
+On a laptop, these keys work too:
 
 | Key | Does |
 | --- | --- |
-| Right arrow or space | Drumroll, then the next pitch |
+| Right arrow or space | Next pitch (on Pitches), start or pause the timer (on Games) |
 | Left arrow | Previous pitch |
+| D | Drumroll |
 | R | Ba-dum-tss |
 | A | Applause |
 | T | Sad trombone |
 | F | Full screen |
+
+The old `/#host` link now opens the host app.
+
+To change the Secret Santa names or the starting teams, edit `PEOPLE` and `TEAMS` near the top of the script in `host.html`.
 
 ## Making changes
 
@@ -73,7 +91,7 @@ Everything else on the page (the description, call sheet and Secret Santa rules)
 
 ## Good to know
 
-- Phones won't play sound until someone taps the page, so the music starts after the opening credits or when someone opens a page. The Mute button in the menu turns off the music and sound effects, and Unmute brings them back. Each phone or computer remembers its own choice. Host mode always plays its sound effects.
+- Phones won't play sound until someone taps the page, so the music starts after the opening credits or when someone opens a page. The Mute button in the menu turns off the music and sound effects, and Unmute brings them back. Each phone or computer remembers its own choice. The host app has its own sounds and isn't affected by Mute.
 - The opening credits show once per phone. To watch them again, go to **Extras** and choose **Replay the opening credits**.
 - On iPhones, the little sound effects (the ornament jingle and the soundboard) are muted when the silent switch is on. The songs still play.
 - The preview picture that shows when you share the link is set to the site's full address, https://friendmas-2026.netlify.app. If the site moves to a new address or domain, change the `og:url` and `og:image` lines near the top of `index.html` to match.

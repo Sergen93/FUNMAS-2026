@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Friendsmas Host</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3A060B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Friendsmas">
+<link rel="manifest" href="host.webmanifest">
+<link rel="apple-touch-icon" href="host-icon-180.png">
+<link rel="icon" type="image/png" href="host-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#6E1118; --deep:#3A060B; --paper:#FFFDF7; --ink:#2A1214;
+  --red:#E0312F; --gold:#F4C04E; --mist:#F7D3CE; --line:rgba(255,214,208,.24);
+  --marker:'Permanent Marker','Marker Felt','Comic Sans MS',cursive;
+  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --nav-h:68px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--deep)}
+body{margin:0;min-height:100vh;background:transparent;color:#fff;font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) 0 calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px);-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 70% at 50% 0%,#93202A 0%,var(--night) 45%,var(--deep) 100%)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+h1,h2{margin:0;font-weight:400}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:680px;margin:0 auto;padding:14px 18px 4px}
+.brand{font:22px/1 var(--marker);letter-spacing:.3px}
+.brand b{font-weight:400;color:var(--gold)}
+.bar-actions{display:flex;gap:8px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-weight:800;font-size:14px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;font-size:18px;line-height:1}
+.tip{max-width:644px;margin:8px auto 0;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.28);color:var(--mist);font-size:15px}
+.tip b{color:#fff}
+.tip button{margin-left:6px;border:0;background:none;color:var(--gold);font-weight:800;padding:0}
+
+main{max-width:680px;margin:0 auto;padding:6px 18px 0}
+.tab{padding-top:8px}
+.marker-h{font:clamp(38px,10vw,58px)/1.08 var(--marker);text-align:center;margin:10px 0 4px}
+.title-img{margin:12px 0 2px;line-height:0}
+.title-img img{display:block;width:min(100%,430px);height:auto;margin:0 auto}
+.lede{text-align:center;color:var(--mist);margin:6px auto 18px;max-width:34ch}
+.h2{font:28px/1.1 var(--marker);margin:30px 0 6px}
+.hint{color:var(--mist);font-size:15px;margin:0 0 12px}
+.msg{min-height:1.5em;color:var(--mist);font-weight:700;margin:12px 0 0}
+.msg.err{color:var(--gold)}
+
+/* cards and buttons */
+.card{background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:22px;padding:22px 18px;text-align:center}
+.stage{min-height:min(46vh,380px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.row.big .btn{min-height:64px;font-size:19px}
+.row.small .btn{min-height:44px;font-size:15px;flex:1 1 auto;padding:0 12px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:999px;border:2px solid transparent;font-weight:800;font-size:17px;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.btn.grow{flex:1}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.link{display:block;margin:16px auto 0;border:0;background:none;color:var(--gold);font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:8px}
+
+/* pitches */
+.steps{margin:0 0 18px;padding-left:22px;color:var(--mist)}
+.steps li{margin:4px 0}
+.paste{margin-top:16px}
+.paste summary{cursor:pointer;font-weight:800;color:var(--gold);padding:6px 0}
+.paste textarea{width:100%;margin-top:8px;border:0;border-radius:14px;padding:14px;font:500 16px/1.5 var(--sans);background:var(--paper);color:var(--ink)}
+.check{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:700}
+.check input{width:22px;height:22px;accent-color:var(--gold)}
+.meta{margin:0;color:var(--mist);font-weight:700;font-size:15px}
+.cat{margin:8px 0 14px;font:clamp(22px,6vw,40px)/1.1 var(--marker);color:var(--gold)}
+.pitch{margin:0;font:800 clamp(26px,7vw,62px)/1.22 var(--sans);max-width:22ch;text-wrap:balance;overflow-wrap:anywhere}
+.pitch.long{font-size:clamp(21px,5.2vw,44px)}
+.pitch.rolling{color:var(--mist);animation:pulse .5s ease-in-out infinite alternate}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.by{margin:18px 0 0;color:var(--mist);font-size:clamp(16px,4vw,24px)}
+@keyframes pulse{to{opacity:.45;transform:scale(.97)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+
+/* secret santa */
+.name{margin:6px 0;font:clamp(46px,14vw,112px)/1.04 var(--marker);overflow-wrap:anywhere}
+.name.small{font-size:clamp(30px,9vw,64px)}
+.name.cycling{color:var(--mist)}
+.sub{margin:6px 0 0;color:var(--gold);font-weight:800;font-size:clamp(17px,4.4vw,26px);min-height:1.4em}
+.people{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.people button{min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:transparent;font-weight:800}
+.people .done button{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.people .done button::before{content:'✓ '}
+.people .away button{opacity:.45;text-decoration:line-through}
+.add{display:flex;gap:10px;margin-top:14px}
+.add input{flex:1;min-width:0;min-height:48px;border:0;border-radius:999px;padding:0 18px;background:var(--paper);color:var(--ink);font-weight:600}
+
+/* games */
+.timer{padding:20px 16px 12px}
+.clock{margin:0;font:800 clamp(88px,27vw,210px)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-2px}
+.timer.warn .clock{color:var(--gold)}
+.timer.done .clock{color:var(--gold);animation:flash .45s steps(2,start) 6}
+@keyframes flash{to{visibility:hidden}}
+.presets{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.presets button{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;font-weight:800;font-size:15px}
+.presets button.on{background:#fff;color:var(--ink);border-color:#fff}
+.scores{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.scores li{display:grid;grid-template-columns:1fr 48px 46px 48px;align-items:center;gap:6px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 14px;min-height:64px}
+.scores li.edit{grid-template-columns:1fr 44px}
+.scores .tn{font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.scores input{min-width:0;border:0;border-bottom:1.5px dashed rgba(255,255,255,.45);background:transparent;padding:8px 0;font-weight:800;font-size:16px}
+.scores .pts{text-align:center;font:800 28px/1 var(--sans);font-variant-numeric:tabular-nums}
+.scores .pm{height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);font:800 26px/1 var(--sans)}
+.scores .pm.plus{background:var(--gold);color:var(--ink)}
+.scores .del{height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:20px}
+.scores li.lead{border-color:var(--gold)}
+.picker{padding:22px 16px}
+
+/* sounds */
+.pads{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;border-radius:20px;border:1px solid var(--line);background:rgba(0,0,0,.24);font-weight:800;font-size:16px;transition:transform .1s,background .2s}
+.pad span{font-size:34px;line-height:1}
+.pad:active{transform:scale(.96);background:rgba(255,255,255,.12)}
+.pad.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#jinglePad{grid-column:span 2}
+.tracks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tracks button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.22);font-weight:800;text-align:left}
+.tracks .ico{width:34px;height:34px;flex:none;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:14px}
+.tracks .on button{border-color:var(--gold)}
+.tracks .on .ico{background:var(--gold)}
+
+/* bottom tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(30,3,7,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{height:var(--nav-h);border:0;background:none;color:var(--mist);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:12.5px}
+.tabs .ico{font-size:22px;line-height:1}
+.tabs [aria-current="page"]{color:#fff}
+.tabs [aria-current="page"] .lbl{border-bottom:2px solid var(--gold)}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:80;background:var(--paper);color:var(--ink);padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;width:max-content;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+
+@media (min-width:760px){
+  .pads{grid-template-columns:repeat(3,1fr)}
+  #jinglePad{grid-column:auto}
+  .tabs{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:min(560px,calc(100% - 32px));border:1px solid var(--line);border-radius:999px;padding:0 6px}
+  .tabs button{height:58px;flex-direction:row;gap:8px;font-size:15px}
+  body{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pitch.rolling,.pop,.timer.done .clock{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="brand">Friendsmas <b>Host</b></span>
+  <span class="bar-actions">
+    <button class="chip" id="installBtn" type="button" hidden>Install app</button>
+    <button class="icon-btn" id="fsBtn" type="button" hidden aria-label="Full screen" title="Full screen">⤢</button>
+  </span>
+</header>
+<p class="tip" id="iosTip" hidden>To keep this on your phone, tap <b>Share</b>, then <b>Add to Home Screen</b>. <button type="button" id="tipClose">Got it</button></p>
+
+<main>
+  <!-- ============ PITCHES ============ -->
+  <section class="tab" id="tab-pitches" aria-labelledby="pitches-h">
+    <div id="pSetup">
+      <h1 id="pitches-h" class="marker-h">The writers' room</h1>
+      <p class="lede">Read out the guests' pitches one at a time, with a drumroll before each one.</p>
+      <ol class="steps">
+        <li>In Netlify, open Forms, then writers-room.</li>
+        <li>Check the spam list and mark any real pitches as verified.</li>
+        <li>Select Download as CSV, then load that file here.</li>
+      </ol>
+      <div class="row">
+        <label class="btn gold grow" for="pFile">Load the CSV</label>
+        <input class="sr-only" type="file" id="pFile" accept=".csv,text/csv,text/plain">
+      </div>
+      <details class="paste"><summary>Or paste them in, one per line</summary><textarea id="pPaste" rows="6" placeholder="One pitch per line"></textarea></details>
+      <label class="check"><input type="checkbox" id="pShuffle" checked> Shuffle the order</label>
+      <div class="row">
+        <button class="btn red grow" id="pStart" type="button">Start reading</button>
+        <button class="btn ghost grow" id="pDemo" type="button">Try it with sample pitches</button>
+      </div>
+      <p class="msg" id="pMsg" role="status" aria-live="polite"></p>
+    </div>
+    <div id="pShow" hidden>
+      <div class="card stage">
+        <p class="meta" id="pMeta"></p>
+        <p class="cat" id="pCat"></p>
+        <p class="pitch" id="pText" aria-live="polite"></p>
+        <p class="by" id="pBy"></p>
+      </div>
+      <div class="row big">
+        <button class="btn ghost" id="pPrev" type="button">Back</button>
+        <button class="btn gold grow" id="pNext" type="button">Next pitch</button>
+      </div>
+      <button class="link" id="pBack" type="button">Load different pitches</button>
+    </div>
+  </section>
+
+  <!-- ============ SECRET SANTA ============ -->
+  <section class="tab" id="tab-santa" aria-labelledby="santa-h" hidden>
+    <h1 id="santa-h" class="title-img"><img src="title-secret-santa.png" alt="The Secret Santa" width="1200" height="161"></h1>
+    <p class="lede">Pick who opens their present next.</p>
+    <div class="card stage">
+      <p class="meta" id="sMeta"></p>
+      <p class="name" id="sName" aria-live="polite">Who's first?</p>
+      <p class="sub" id="sSub"></p>
+    </div>
+    <div class="row big"><button class="btn gold grow" id="sPick" type="button">Pick the next person</button></div>
+    <div class="row small">
+      <button class="btn ghost" id="sUndo" type="button">Undo last pick</button>
+      <button class="btn ghost" id="sReset" type="button">Start over</button>
+    </div>
+    <h2 class="h2">Who's here</h2>
+    <p class="hint">Tap a name to mark them as not here. Tap it again to bring them back.</p>
+    <ul class="people" id="sPeople"></ul>
+    <form class="add" id="sAdd">
+      <label class="sr-only" for="sAddName">Add a name</label>
+      <input id="sAddName" placeholder="Add a name" autocomplete="off" enterkeyhint="done">
+      <button class="btn ghost" type="submit">Add</button>
+    </form>
+  </section>
+
+  <!-- ============ GAMES ============ -->
+  <section class="tab" id="tab-games" aria-labelledby="games-h" hidden>
+    <h1 id="games-h" class="title-img"><img src="title-the-games.png" alt="The games" width="1200" height="221"></h1>
+    <div class="card timer" id="timer">
+      <p class="clock" id="tClock" role="timer" aria-live="off">1:00</p>
+      <div class="presets" role="group" aria-label="Timer length">
+        <button type="button" data-secs="30">30 sec</button>
+        <button type="button" data-secs="60">1 min</button>
+        <button type="button" data-secs="120">2 min</button>
+        <button type="button" data-secs="300">5 min</button>
+      </div>
+      <div class="row big">
+        <button class="btn ghost" id="tMinus" type="button" aria-label="Take off 10 seconds">−10</button>
+        <button class="btn gold grow" id="tGo" type="button">Start</button>
+        <button class="btn ghost" id="tPlus" type="button" aria-label="Add 10 seconds">+10</button>
+      </div>
+      <button class="link" id="tReset" type="button">Reset the timer</button>
+    </div>
+
+    <h2 class="h2">Scores</h2>
+    <ul class="scores" id="scores"></ul>
+    <div class="row small">
+      <button class="btn ghost" id="scAdd" type="button">Add team</button>
+      <button class="btn ghost" id="scEdit" type="button" aria-pressed="false">Edit teams</button>
+      <button class="btn ghost" id="scReset" type="button">Reset scores</button>
+    </div>
+
+    <h2 class="h2">Who goes first?</h2>
+    <div class="card picker"><p class="name small" id="gPicked" aria-live="polite">Tap below to pick a team.</p></div>
+    <div class="row big"><button class="btn red grow" id="gPick" type="button">Pick at random</button></div>
+  </section>
+
+  <!-- ============ SOUNDS ============ -->
+  <section class="tab" id="tab-sounds" aria-labelledby="sounds-h" hidden>
+    <h1 id="sounds-h" class="marker-h">Soundboard</h1>
+    <div class="pads" id="pads">
+      <button type="button" class="pad" data-fx="drumroll"><span aria-hidden="true">🥁</span>Drumroll</button>
+      <button type="button" class="pad" data-fx="rimshot"><span aria-hidden="true">😆</span>Ba-dum-tss</button>
+      <button type="button" class="pad" data-fx="applause"><span aria-hidden="true">👏</span>Applause</button>
+      <button type="button" class="pad" data-fx="trombone"><span aria-hidden="true">🎺</span>Sad trombone</button>
+      <button type="button" class="pad" data-fx="buzzer"><span aria-hidden="true">❌</span>Wrong answer</button>
+      <button type="button" class="pad" data-fx="tada"><span aria-hidden="true">🎉</span>Ta-da</button>
+      <button type="button" class="pad" data-fx="ding"><span aria-hidden="true">🛎️</span>Ding</button>
+      <button type="button" class="pad" data-fx="sleigh"><span aria-hidden="true">🛷</span>Sleigh bells</button>
+      <button type="button" class="pad" id="jinglePad" aria-pressed="false"><span aria-hidden="true">🎄</span>Jingle Bells</button>
+    </div>
+    <h2 class="h2">Music</h2>
+    <ul class="tracks" id="tracks"></ul>
+    <p class="hint" style="margin-top:14px">Can't hear anything? Turn the volume up, and check the phone isn't on silent.</p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Host tools">
+  <button type="button" data-tab="pitches"><span class="ico" aria-hidden="true">🎤</span><span class="lbl">Pitches</span></button>
+  <button type="button" data-tab="santa"><span class="ico" aria-hidden="true">🎁</span><span class="lbl">Secret Santa</span></button>
+  <button type="button" data-tab="games"><span class="ico" aria-hidden="true">⏱️</span><span class="lbl">Games</span></button>
+  <button type="button" data-tab="sounds"><span class="ico" aria-hidden="true">🔊</span><span class="lbl">Sounds</span></button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+'use strict';
+
+/* ============ EDIT ME ============ */
+// Everyone in the Secret Santa, one name each
+var PEOPLE = ['Kristina', 'Chris', 'Nicolas', 'John', 'Oscar', 'Sergen', 'Yonathan', 'Daniel', 'Ozan', 'Paula', 'Sam'];
+// Starting teams on the scoreboard (you can rename, add and remove them in the app)
+var TEAMS = ['Kristina & Chris', 'Nicolas & John', 'Oscar & Sergen', 'Yonathan & Daniel', 'Ozan', 'Paula', 'Sam'];
+// Songs on the soundboard (the same files as the party site)
+var TRACKS = [
+  { src: 'theme.mp3', title: 'Friends theme (8-bit)' },
+  { src: 'episode.mp3', title: 'Phoebe\'s Christmas song' },
+  { src: 'games.mp3', title: 'Smelly Cat' },
+  { src: 'extras.mp3', title: 'Ross had to stop mid-bite' }
+];
+var SAMPLE_PITCHES = [
+  { category: 'Episode title', message: 'The One Where Nobody Stuck to the $50 Budget', name: '' },
+  { category: 'Cracker joke', message: 'What do you call a reindeer with no eyes? No idea.', name: '' },
+  { category: 'Prediction', message: 'Someone cries during the cotton ball game. It will be a grown adult.', name: '' }
+];
+/* ================================== */
+
+/* ---------- helpers ---------- */
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var store = {
+  get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  json: function (k, fallback) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? fallback : v; } catch (e) { return fallback; } },
+  save: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+var toastTimer;
+function toast(msg) {
+  var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+}
+var inHost = true;
+
+/* ---------- sound (synthesised, shared with the party site) ---------- */
+var Sound = (function () {
+  var ctx = null, master = null, noiseBuf = null;
+  var enabled = true, quiet = false;
+  var NOTE = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
+  // Jingle Bells chorus (public domain, 1857). [note, beats]
+  var MELODY = [['E',1],['E',1],['E',2], ['E',1],['E',1],['E',2], ['E',1],['G',1],['C',1.5],['D',.5], ['E',4],
+    ['F',1],['F',1],['F',1.5],['F',.5], ['F',1],['E',1],['E',1],['E',.5],['E',.5], ['E',1],['D',1],['D',1],['E',1], ['D',2],['G',2],
+    ['E',1],['E',1],['E',2], ['E',1],['E',1],['E',2], ['E',1],['G',1],['C',1.5],['D',.5], ['E',4],
+    ['F',1],['F',1],['F',1.5],['F',.5], ['F',1],['E',1],['E',1],['E',.5],['E',.5], ['G',1],['G',1],['F',1],['D',1], ['C',4]];
+  var BASS = [[130.81,98],[130.81,98],[130.81,98],[130.81,98],[174.61,130.81],[130.81,98],[146.83,110],[98,146.83],
+              [130.81,98],[130.81,98],[130.81,98],[130.81,98],[174.61,130.81],[130.81,98],[98,146.83],[130.81,130.81]];
+
+  function ac() {
+    if (!enabled) return null;
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { return null; }
+      master = ctx.createGain(); master.gain.value = 0.85; master.connect(ctx.destination);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === 'suspended') { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); }
+    return ctx;
+  }
+  function env(g, t, attack, peak, decay) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+  }
+  function tone(type, freq, t, attack, peak, decay, dest) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq; env(g, t, attack, peak, decay);
+    o.connect(g); g.connect(dest || master); o.start(t); o.stop(t + attack + decay + 0.05);
+  }
+  function bell(freq, t, dur, vol, dest) {
+    tone('sine', freq, t, 0.004, vol, dur, dest);
+    tone('sine', freq * 2.76, t, 0.003, vol * 0.3, dur * 0.45, dest);
+    tone('sine', freq * 5.4, t, 0.002, vol * 0.12, dur * 0.25, dest);
+  }
+  function noise(t, dur, type, freq, q, vol, dest) {
+    var s = ctx.createBufferSource(); s.buffer = noiseBuf;
+    var f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    var g = ctx.createGain(); env(g, t, 0.002, vol, dur);
+    s.connect(f); f.connect(g); g.connect(dest || master);
+    s.start(t, Math.random() * Math.max(0, 1.9 - dur)); s.stop(t + dur + 0.05);
+  }
+  function drum(t, f0, f1, vol, len) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len * 0.8);
+    env(g, t, 0.003, vol, len); o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.05);
+  }
+  function snare(t, vol) { noise(t, 0.13, 'bandpass', 1900, 0.8, vol); drum(t, 230, 150, vol * 0.5, 0.08); }
+  function cymbal(t, dur, vol) { noise(t, dur, 'highpass', 6500, 0.5, vol); noise(t, dur * 0.6, 'bandpass', 9500, 1.2, vol * 0.6); }
+  function sleighShake(t, vol, dest) {
+    for (var j = 0; j < 5; j++) noise(t + j * 0.013, 0.07, 'bandpass', 6500 + Math.random() * 3000, 3, vol, dest);
+  }
+
+  var fx = {
+    rimshot: function (n) { snare(n, 0.32); drum(n, 260, 170, 0.5, 0.18); drum(n + 0.17, 180, 105, 0.6, 0.22); drum(n + 0.4, 140, 48, 0.8, 0.3); cymbal(n + 0.4, 1.1, 0.24); },
+    drumroll: function (n, len) {
+      len = len || 1.6;
+      for (var t = 0; t < len; t += 0.036) snare(n + t, (0.05 + 0.27 * (t / len)) * (0.8 + Math.random() * 0.4));
+      drum(n + len, 140, 45, 0.9, 0.35); cymbal(n + len, 1.5, 0.3);
+    },
+    applause: function (n) {
+      var len = 2.8;
+      for (var i = 0; i < 300; i++) {
+        var t = Math.random() * len, shape = Math.pow(Math.sin(Math.PI * Math.min(1, t / len)), 0.5);
+        noise(n + t, 0.02 + Math.random() * 0.035, 'bandpass', 900 + Math.random() * 1900, 0.9, 0.16 * shape + 0.01);
+      }
+    },
+    trombone: function (n) {
+      var notes = [[233.08, 0.42], [220, 0.42], [207.65, 0.42], [196, 1.5]], t = n;
+      notes.forEach(function (nt, i) {
+        var f = nt[0], d = nt[1];
+        var o = ctx.createOscillator(); o.type = 'sawtooth';
+        o.frequency.setValueAtTime(f * 1.03, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.07);
+        var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 5;
+        lp.frequency.setValueAtTime(380, t); lp.frequency.linearRampToValueAtTime(1500, t + 0.12); lp.frequency.linearRampToValueAtTime(560, t + d);
+        var g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.2, t + 0.05);
+        g.gain.setValueAtTime(0.2, t + d - 0.09); g.gain.linearRampToValueAtTime(0.0001, t + d);
+        if (i === 3) { var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 6; lg.gain.value = 5; lfo.connect(lg); lg.connect(o.frequency); lfo.start(t + 0.3); lfo.stop(t + d); }
+        o.connect(lp); lp.connect(g); g.connect(master); o.start(t); o.stop(t + d + 0.05); t += d;
+      });
+    },
+    sleigh: function (n) { for (var k = 0; k < 8; k++) sleighShake(n + k * 0.16, 0.09); bell(2093, n + 0.02, 0.5, 0.05); bell(2637, n + 0.66, 0.5, 0.04); },
+    tick: function (n) { bell(1568, n, 0.18, 0.08); },
+    buzzer: function (n) { tone('square', 146.83, n, 0.01, 0.17, 0.95); tone('sawtooth', 155.56, n, 0.01, 0.11, 0.95); tone('square', 73.42, n, 0.01, 0.1, 0.95); },
+    ding: function (n) { bell(1318.51, n, 1.3, 0.2); bell(1975.53, n + 0.13, 1.1, 0.12); },
+    tada: function (n) { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { bell(f, n + i * 0.075, 1.5, 0.13); }); drum(n + 0.3, 150, 60, 0.5, 0.3); cymbal(n + 0.3, 1.2, 0.18); },
+    jingle: function (n) { jingle(4, 0.22); }
+  };
+
+  // returns a stop() function
+  function jingle(bars, q) {
+    if ((quiet && !inHost) || !ac()) return function () {};
+    var bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master);
+    var t = ctx.currentTime + 0.06, beats = 0, limit = bars * 4;
+    for (var i = 0; beats < limit; i++) {
+      var m = MELODY[i % MELODY.length];
+      bell(NOTE[m[0]], t + beats * q, Math.min(1.1, 0.35 + m[1] * q), 0.2, bus);
+      beats += m[1];
+    }
+    for (var b = 0; b < bars; b++) {
+      var bb = BASS[b % BASS.length];
+      tone('triangle', bb[0], t + b * 4 * q, 0.01, 0.2, 2 * q, bus);
+      tone('triangle', bb[1], t + (b * 4 + 2) * q, 0.01, 0.16, 2 * q, bus);
+      for (var k = 0; k < 4; k++) sleighShake(t + (b * 4 + k) * q, k % 2 ? 0.035 : 0.06, bus);
+    }
+    return function stop() {
+      try { var n = ctx.currentTime; bus.gain.cancelScheduledValues(n); bus.gain.setValueAtTime(bus.gain.value, n); bus.gain.linearRampToValueAtTime(0, n + 0.25); setTimeout(function () { bus.disconnect(); }, 400); } catch (e) {}
+    };
+  }
+
+  return {
+    play: function (name, arg) { if ((quiet && !inHost) || !ac() || !fx[name]) return; fx[name](ctx.currentTime + 0.03, arg); },
+    quiet: function (on) { quiet = !!on; },
+    jingle: jingle,
+    unlock: function () { ac(); },
+    get enabled() { return enabled; },
+    set: function (on) { enabled = on; store.set('fm26-sound', on ? 'on' : 'off'); if (!on && ctx) ctx.suspend(); if (on && ctx) ctx.resume(); }
+  };
+})();
+
+function confetti() {
+  if (reduced) return;
+  var c = $('#confetti'), x = c.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+  var W = window.innerWidth, H = window.innerHeight;
+  c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var cols = ['#E0312F', '#F4C04E', '#FFFDF7', '#2FA36B', '#FF7A59'], ps = [];
+  for (var i = 0; i < 150; i++) ps.push({ x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * 0.45, vx: (Math.random() - 0.5) * 13, vy: -Math.random() * 15 - 5, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.35, c: cols[i % cols.length] });
+  var t0 = performance.now();
+  (function frame(t) {
+    var age = t - t0; x.clearRect(0, 0, W, H);
+    ps.forEach(function (p) { p.vy += 0.42; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.globalAlpha = Math.max(0, 1 - age / 2600); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); x.restore(); });
+    if (age < 2600) requestAnimationFrame(frame); else x.clearRect(0, 0, W, H);
+  })(t0);
+}
+
+// play sound effects even when the phone's silent switch is on (where the browser allows it)
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+document.addEventListener('pointerdown', function () { Sound.unlock(); keepAwake(); }, { passive: true });
+
+/* "slot machine" name reveal: flicks through names, then lands on one */
+function reveal(el, names, finalName, ms, done) {
+  if (reduced || names.length < 2) { el.textContent = finalName; done(); return; }
+  var start = performance.now(), last = 0, i = 0;
+  el.classList.add('cycling');
+  (function step(now) {
+    var t = now - start;
+    if (t >= ms) { el.classList.remove('cycling'); el.textContent = finalName; done(); return; }
+    var gap = 55 + 260 * Math.pow(t / ms, 2.2);
+    if (now - last >= gap) { last = now; i = (i + 1 + Math.floor(Math.random() * (names.length - 1))) % names.length; el.textContent = names[i]; }
+    requestAnimationFrame(step);
+  })(start);
+}
+function popIn(el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+
+/* ---------- tabs ---------- */
+var current = null;
+function showTab(tab) {
+  if (!$('#tab-' + tab)) tab = 'pitches';
+  $$('.tab').forEach(function (s) { s.hidden = s.id !== 'tab-' + tab; });
+  $$('.tabs button').forEach(function (b) { if (b.getAttribute('data-tab') === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  if (current !== tab) window.scrollTo(0, 0);
+  current = tab; store.set('fmh-tab', tab);
+}
+$$('.tabs button').forEach(function (b) { b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); }); });
+
+/* ---------- pitches ---------- */
+var Pitches = (function () {
+  var st = store.json('fmh-pitches', { items: [], idx: -1, mode: 'setup' }), busy = false, loaded = null;
+  function save() { store.save('fmh-pitches', st); }
+  function parseCSV(text) {
+    var rows = [], row = [], f = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; continue; }
+      if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+      else if (c !== '\r') f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  function parse(text) {
+    text = (text || '').replace(/^﻿/, '').trim();
+    if (!text) return [];
+    var rows = parseCSV(text), head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+    var mi = head.indexOf('message');
+    if (mi > -1) {
+      var ni = head.indexOf('name'), ai = head.indexOf('anonymous'), ci = head.indexOf('category');
+      return rows.slice(1).map(function (r) {
+        var anon = ai > -1 && /yes|true|on/i.test(r[ai] || '');
+        return { message: (r[mi] || '').trim(), category: ci > -1 ? (r[ci] || '').trim() : '', name: anon ? '' : (ni > -1 ? (r[ni] || '').trim() : '') };
+      }).filter(function (p) { return p.message; });
+    }
+    return text.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) { return { message: l, category: '', name: '' }; });
+  }
+  function setText(msg, cls) {
+    var t = $('#pText'); t.className = 'pitch' + (msg.length > 130 ? ' long' : '') + (cls ? ' ' + cls : ''); t.textContent = msg;
+  }
+  function paint() {
+    var n = st.items.length;
+    if (st.idx < 0) {
+      $('#pMeta').textContent = n + (n === 1 ? ' pitch' : ' pitches') + ' loaded';
+      $('#pCat').textContent = 'The writers\' room'; setText('Ready when you are.'); $('#pBy').textContent = '';
+      $('#pNext').textContent = 'First pitch';
+    } else if (st.idx >= n) {
+      $('#pMeta').textContent = 'That\'s every pitch'; $('#pCat').textContent = 'Roll credits';
+      setText('Thanks for watching Friendsmas.'); $('#pBy').textContent = ''; $('#pNext').textContent = 'Start again';
+    } else {
+      var p = st.items[st.idx];
+      $('#pMeta').textContent = 'Pitch ' + (st.idx + 1) + ' of ' + n;
+      $('#pCat').textContent = p.category || 'From the writers\' room';
+      setText(p.message, 'pop');
+      $('#pBy').textContent = p.name ? 'Pitched by ' + p.name : 'Pitched by Anonymous (or are they?)';
+      $('#pNext').textContent = st.idx === n - 1 ? 'Finish' : 'Next pitch';
+    }
+    $('#pPrev').disabled = st.idx <= 0;
+  }
+  function view() {
+    var show = st.mode === 'show' && st.items.length;
+    $('#pSetup').hidden = !!show; $('#pShow').hidden = !show;
+    if (show) paint();
+  }
+  function next() {
+    if (busy || !st.items.length) return;
+    var n = st.items.length;
+    if (st.idx >= n) { st.idx = -1; save(); paint(); return; }
+    if (st.idx === n - 1) { st.idx = n; save(); paint(); Sound.play('applause'); confetti(); return; }
+    busy = true; st.idx++; save();
+    $('#pMeta').textContent = 'Pitch ' + (st.idx + 1) + ' of ' + n; $('#pCat').textContent = ''; $('#pBy').textContent = '';
+    setText('Drumroll, please…', 'rolling');
+    Sound.play('drumroll', 1.5);
+    setTimeout(function () { busy = false; paint(); }, 1550);
+  }
+  function prev() { if (busy || st.idx <= 0) return; st.idx = Math.min(st.idx, st.items.length) - 1; save(); paint(); }
+  function begin(list) {
+    if (!list.length) { $('#pMsg').textContent = 'No pitches found. Load the CSV from Netlify, or paste the pitches in, one per line.'; $('#pMsg').classList.add('err'); return; }
+    st = { items: $('#pShuffle').checked ? shuffle(list.slice()) : list.slice(), idx: -1, mode: 'show' }; save();
+    $('#pMsg').textContent = ''; $('#pMsg').classList.remove('err'); view(); window.scrollTo(0, 0);
+  }
+  $('#pFile').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      loaded = parse(r.result);
+      $('#pPaste').value = loaded.map(function (p) { return p.message; }).join('\n');
+      $('#pMsg').classList.toggle('err', !loaded.length);
+      $('#pMsg').textContent = loaded.length ? loaded.length + (loaded.length === 1 ? ' pitch' : ' pitches') + ' loaded from ' + f.name + '. Select Start reading.' : 'That file has no pitches in it.';
+    };
+    r.readAsText(f); this.value = '';
+  });
+  $('#pPaste').addEventListener('input', function () { loaded = null; });
+  $('#pStart').addEventListener('click', function () { begin(loaded || parse($('#pPaste').value)); });
+  $('#pDemo').addEventListener('click', function () { begin(SAMPLE_PITCHES); });
+  $('#pNext').addEventListener('click', next);
+  $('#pPrev').addEventListener('click', prev);
+  $('#pBack').addEventListener('click', function () { st.mode = 'setup'; save(); view(); });
+  view();
+  return { next: next, prev: prev, showing: function () { return !$('#pShow').hidden; } };
+})();
+
+/* ---------- secret santa ---------- */
+var Santa = (function () {
+  var st = store.json('fmh-santa', null), busy = false;
+  if (!st || !st.people) st = { people: PEOPLE.map(function (n) { return { n: n, s: 'wait' }; }), order: [] };
+  function save() { store.save('fmh-santa', st); }
+  function find(n) { for (var i = 0; i < st.people.length; i++) if (st.people[i].n === n) return st.people[i]; return null; }
+  function counts() {
+    var here = st.people.filter(function (p) { return p.s !== 'away'; });
+    return { here: here.length, done: here.filter(function (p) { return p.s === 'done'; }).length, waiting: here.filter(function (p) { return p.s === 'wait'; }) };
+  }
+  function render(keepName) {
+    var c = counts();
+    $('#sMeta').textContent = c.done + ' of ' + c.here + ' presents opened';
+    if (!keepName) {
+      var last = st.order.length ? st.order[st.order.length - 1] : null;
+      if (c.here && !c.waiting.length) { $('#sName').textContent = 'That\'s everyone'; $('#sSub').textContent = 'Every present has been opened'; }
+      else if (last) { $('#sName').textContent = last; $('#sSub').textContent = 'is opening their present'; }
+      else { $('#sName').textContent = 'Who\'s first?'; $('#sSub').textContent = ''; }
+    }
+    $('#sPick').textContent = st.order.length ? 'Pick the next person' : 'Pick the first person';
+    $('#sPick').disabled = !c.waiting.length;
+    $('#sUndo').disabled = !st.order.length;
+    $('#sPeople').innerHTML = st.people.map(function (p) {
+      var label = p.s === 'done' ? ', opened' : p.s === 'away' ? ', not here' : '';
+      return '<li class="' + p.s + '"><button type="button" data-n="' + esc(p.n) + '" aria-label="' + esc(p.n + label) + '">' + esc(p.n) + '</button></li>';
+    }).join('');
+  }
+  function pick() {
+    if (busy) return;
+    var c = counts();
+    if (!c.waiting.length) return;
+    busy = true; $('#sPick').disabled = true;
+    var names = c.waiting.map(function (p) { return p.n; }), chosen = names[Math.floor(Math.random() * names.length)];
+    $('#sSub').textContent = '';
+    if (names.length > 1) Sound.play('drumroll', 1.6);
+    reveal($('#sName'), names, chosen, names.length > 1 ? 1650 : 300, function () {
+      find(chosen).s = 'done'; st.order.push(chosen); save();
+      popIn($('#sName')); $('#sSub').textContent = 'is opening their present';
+      if (names.length > 1) { Sound.play('tada'); confetti(); } else Sound.play('applause');
+      busy = false; render(true);
+      if (!counts().waiting.length) setTimeout(function () { toast('That\'s the last present'); }, 900);
+    });
+  }
+  $('#sPick').addEventListener('click', pick);
+  $('#sUndo').addEventListener('click', function () {
+    if (busy || !st.order.length) return;
+    var n = st.order.pop(), p = find(n); if (p) p.s = 'wait'; save(); render(); toast(n + ' is back in the draw');
+  });
+  $('#sReset').addEventListener('click', function () {
+    if (busy) return;
+    if (!st.order.length) { toast('Nobody has been picked yet'); return; }
+    st.people.forEach(function (p) { if (p.s === 'done') p.s = 'wait'; }); st.order = []; save(); render();
+    toast('Started over');
+  });
+  $('#sPeople').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || busy) return;
+    var p = find(b.getAttribute('data-n')); if (!p) return;
+    if (p.s === 'done') { toast('Use Undo last pick to put ' + p.n + ' back'); return; }
+    p.s = p.s === 'away' ? 'wait' : 'away'; save(); render();
+  });
+  $('#sAdd').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('#sAddName').value.trim(); if (!v) return;
+    if (find(v)) { toast(v + ' is already on the list'); return; }
+    st.people.push({ n: v, s: 'wait' }); save(); render(); $('#sAddName').value = ''; toast(v + ' added');
+  });
+  render();
+  return {};
+})();
+
+/* ---------- games: timer ---------- */
+var Timer = (function () {
+  var dur = +store.get('fmh-timer') || 60, left = dur, endAt = 0, running = false, raf = 0, lastWhole = null;
+  var box = $('#timer'), clock = $('#tClock'), go = $('#tGo');
+  function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function remaining() { return running ? (endAt - Date.now()) / 1000 : left; }
+  function paint() {
+    var r = remaining();
+    clock.textContent = r <= 0 && box.classList.contains('done') ? 'Time!' : fmt(r);
+    box.classList.toggle('warn', running && r <= 10 && r > 0);
+    go.textContent = running ? 'Pause' : (left < dur && left > 0 ? 'Resume' : 'Start');
+    $$('.presets button').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-secs') === dur); });
+  }
+  function loop() {
+    if (!running) return;
+    var r = remaining(), whole = Math.ceil(r);
+    if (r <= 0) { finish(); return; }
+    if (whole !== lastWhole) { if (whole <= 10 && lastWhole !== null) Sound.play('tick'); lastWhole = whole; paint(); }
+    raf = requestAnimationFrame(loop);
+  }
+  function finish() {
+    running = false; left = 0; cancelAnimationFrame(raf);
+    box.classList.remove('warn'); box.classList.add('done');
+    Sound.play('buzzer'); try { if (navigator.vibrate) navigator.vibrate([300, 120, 300]); } catch (e) {}
+    paint();
+  }
+  function start() {
+    if (left <= 0) left = dur;
+    box.classList.remove('done'); running = true; endAt = Date.now() + left * 1000; lastWhole = null; Sound.unlock(); loop(); paint();
+  }
+  function pause() { left = remaining(); running = false; cancelAnimationFrame(raf); paint(); }
+  function reset() { running = false; cancelAnimationFrame(raf); left = dur; box.classList.remove('done', 'warn'); paint(); }
+  function nudge(d) {
+    if (running) { endAt += d * 1000; if (remaining() <= 0) { finish(); return; } }
+    else { left = Math.max(0, left + d); if (left > 0) box.classList.remove('done'); }
+    lastWhole = null; paint();
+  }
+  go.addEventListener('click', function () { if (running) pause(); else start(); });
+  $('#tReset').addEventListener('click', reset);
+  $('#tMinus').addEventListener('click', function () { nudge(-10); });
+  $('#tPlus').addEventListener('click', function () { nudge(10); });
+  $$('.presets button').forEach(function (b) { b.addEventListener('click', function () { dur = +b.getAttribute('data-secs'); store.set('fmh-timer', String(dur)); reset(); }); });
+  document.addEventListener('visibilitychange', function () { if (running && document.visibilityState === 'visible') loop(); });
+  paint();
+  return { toggle: function () { go.click(); } };
+})();
+
+/* ---------- games: scores ---------- */
+var Scores = (function () {
+  var teams = store.json('fmh-scores', null);
+  if (!teams || !teams.length) teams = TEAMS.map(function (n) { return { n: n, p: 0 }; });
+  var list = $('#scores'), editing = false;
+  function save() { store.save('fmh-scores', teams); }
+  function render(focusLast) {
+    var top = Math.max.apply(null, teams.map(function (t) { return t.p; }).concat([0]));
+    list.innerHTML = teams.map(function (t, i) {
+      if (editing) return '<li class="edit" data-i="' + i + '"><input aria-label="Team name" value="' + esc(t.n) + '" maxlength="40" enterkeyhint="done">' +
+        '<button type="button" class="del" aria-label="Remove ' + esc(t.n) + '">×</button></li>';
+      return '<li class="' + (top > 0 && t.p === top ? 'lead' : '') + '" data-i="' + i + '"><span class="tn">' + esc(t.n || 'Team ' + (i + 1)) + '</span>' +
+        '<button type="button" class="pm minus" aria-label="Take a point off ' + esc(t.n) + '">−</button>' +
+        '<span class="pts" aria-live="polite">' + t.p + '</span>' +
+        '<button type="button" class="pm plus" aria-label="Give ' + esc(t.n) + ' a point">+</button></li>';
+    }).join('');
+    $('#scEdit').textContent = editing ? 'Done' : 'Edit teams';
+    $('#scEdit').setAttribute('aria-pressed', String(editing));
+    if (focusLast) { var inp = $('li:last-child input', list); if (inp) { inp.focus(); inp.select(); } }
+  }
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var i = +b.closest('li').getAttribute('data-i'), t = teams[i]; if (!t) return;
+    if (b.classList.contains('plus')) { t.p++; Sound.play('tick'); }
+    else if (b.classList.contains('minus')) t.p = Math.max(0, t.p - 1);
+    else if (b.classList.contains('del')) { teams.splice(i, 1); toast(t.n + ' removed'); }
+    save(); render();
+  });
+  list.addEventListener('input', function (e) {
+    if (e.target.tagName !== 'INPUT') return;
+    var i = +e.target.closest('li').getAttribute('data-i'); if (teams[i]) { teams[i].n = e.target.value; save(); }
+  });
+  list.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.target.blur(); });
+  $('#scAdd').addEventListener('click', function () { teams.push({ n: 'Team ' + (teams.length + 1), p: 0 }); editing = true; save(); render(true); });
+  $('#scEdit').addEventListener('click', function () { editing = !editing; teams.forEach(function (t, i) { t.n = t.n.trim() || 'Team ' + (i + 1); }); save(); render(); });
+  $('#scReset').addEventListener('click', function () { teams.forEach(function (t) { t.p = 0; }); save(); render(); toast('Scores reset'); });
+  render();
+  return { names: function () { return teams.map(function (t) { return t.n.trim(); }).filter(Boolean); } };
+})();
+
+/* ---------- games: who goes first ---------- */
+(function () {
+  var busy = false;
+  $('#gPick').addEventListener('click', function () {
+    if (busy) return;
+    var names = Scores.names();
+    if (!names.length) { toast('Add a team first'); return; }
+    busy = true; $('#gPick').disabled = true;
+    var chosen = names[Math.floor(Math.random() * names.length)];
+    Sound.play('drumroll', 1.2);
+    reveal($('#gPicked'), names, chosen, 1250, function () { popIn($('#gPicked')); Sound.play('tada'); busy = false; $('#gPick').disabled = false; });
+  });
+})();
+
+/* ---------- soundboard ---------- */
+(function () {
+  $$('.pad[data-fx]').forEach(function (b) {
+    b.addEventListener('click', function () { var fx = b.getAttribute('data-fx'); Sound.play(fx, fx === 'drumroll' ? 1.8 : undefined); });
+  });
+  var jp = $('#jinglePad'), stopJ = null, jt = 0;
+  function jingleOff() { if (stopJ) stopJ(); stopJ = null; clearTimeout(jt); jp.classList.remove('on'); jp.setAttribute('aria-pressed', 'false'); }
+  jp.addEventListener('click', function () {
+    if (stopJ) { jingleOff(); return; }
+    stopJ = Sound.jingle(16, 0.21); jp.classList.add('on'); jp.setAttribute('aria-pressed', 'true');
+    jt = setTimeout(jingleOff, 16 * 4 * 0.21 * 1000 + 600);
+  });
+
+  var audio = new Audio(), playing = -1;
+  audio.preload = 'none';
+  var list = $('#tracks');
+  function render() {
+    list.innerHTML = TRACKS.map(function (t, i) {
+      var on = i === playing;
+      return '<li class="' + (on ? 'on' : '') + '"><button type="button" data-i="' + i + '" aria-pressed="' + on + '"><span class="ico" aria-hidden="true">' + (on ? '❚❚' : '▶') + '</span>' + esc(t.title) + '</button></li>';
+    }).join('');
+  }
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var i = +b.getAttribute('data-i');
+    if (i === playing) { audio.pause(); playing = -1; render(); return; }
+    audio.src = TRACKS[i].src; audio.currentTime = 0; playing = i; render();
+    var p = audio.play(); if (p && p.catch) p.catch(function () { playing = -1; render(); toast('That song couldn\'t play. Check you\'re online.'); });
+  });
+  audio.addEventListener('ended', function () { playing = -1; render(); });
+  render();
+})();
+
+/* ---------- keep the screen on ---------- */
+var wakeLock = null;
+function keepAwake() {
+  if (!('wakeLock' in navigator) || document.visibilityState !== 'visible' || wakeLock) return;
+  navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; l.addEventListener('release', function () { wakeLock = null; }); }).catch(function () {});
+}
+document.addEventListener('visibilitychange', keepAwake);
+keepAwake();
+
+/* ---------- install, full screen, keyboard ---------- */
+var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var installEvt = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; $('#installBtn').hidden = false; });
+$('#installBtn').addEventListener('click', function () {
+  if (!installEvt) return;
+  installEvt.prompt();
+  var done = function () { installEvt = null; $('#installBtn').hidden = true; };
+  if (installEvt.userChoice) installEvt.userChoice.then(done, done); else done();
+});
+if (ios && !standalone && store.get('fmh-tip') !== 'done') $('#iosTip').hidden = false;
+$('#tipClose').addEventListener('click', function () { $('#iosTip').hidden = true; store.set('fmh-tip', 'done'); });
+if (!standalone && !ios && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) $('#fsBtn').hidden = false;
+$('#fsBtn').addEventListener('click', function () {
+  var d = document, de = d.documentElement;
+  try {
+    var r = (d.fullscreenElement || d.webkitFullscreenElement) ? (d.exitFullscreen || d.webkitExitFullscreen).call(d)
+      : de.requestFullscreen ? de.requestFullscreen() : de.webkitRequestFullscreen ? de.webkitRequestFullscreen() : null;
+    if (r && r.catch) r.catch(function () { toast('Full screen isn\'t available here'); });
+  } catch (e) { toast('Full screen isn\'t available here'); }
+});
+document.addEventListener('keydown', function (e) {
+  if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+  var k = e.key.toLowerCase();
+  if (current === 'pitches' && Pitches.showing()) {
+    if (k === 'arrowright' || k === ' ') { e.preventDefault(); Pitches.next(); return; }
+    if (k === 'arrowleft') { Pitches.prev(); return; }
+  }
+  if (current === 'games' && k === ' ') { e.preventDefault(); Timer.toggle(); return; }
+  if (k === 'r') Sound.play('rimshot');
+  else if (k === 'a') Sound.play('applause');
+  else if (k === 't') Sound.play('trombone');
+  else if (k === 'd') Sound.play('drumroll', 1.8);
+  else if (k === 'f' && !$('#fsBtn').hidden) $('#fsBtn').click();
+});
+
+/* ---------- start ---------- */
+var first = location.hash.slice(1);
+showTab(first && $('#tab-' + first) ? first : (store.get('fmh-tab') || 'pitches'));
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('host-sw.js', { scope: './host' }).catch(function () {}); });
+}
+})();
+</script>
+</body>
+</html>
