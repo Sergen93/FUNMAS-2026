@@ -8,7 +8,7 @@ The party site for Friendsmas, season 15, on Saturday 19 December. It has three 
 | --- | --- |
 | `index.html` | The whole website |
 | `host.html` | The host app for the night (pitches, Secret Santa, games, soundboard) |
-| `host.webmanifest`, `host-sw.js`, `host-icon-*.png` | Let the host app install on your phone's home screen and open without the browser bars |
+| `host-manifest.json`, `host-sw.js`, `host-icon-*.png` | Let the host app install on your phone's home screen and open without the browser bars |
 | `friendsmas.png` | The Merry Friendsmas artwork printed on the glass ornament (home page and opening credits) |
 | `title-the-games.png`, `title-bonus-features.png` | Titles at the top of the Games and Extras pages |
 | `title-secret-santa.png` | "The Secret Santa" under "The One With" on the Episode page and at the end of the opening credits |
