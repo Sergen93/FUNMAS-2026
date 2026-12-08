@@ -1,5 +1,5 @@
 // Service worker for the Friendsmas host app (host.html). Keeps it opening fast and working on patchy Wi-Fi.
-var V = 'fmh-20261204095509';
+var V = 'fmh-20261208135553';
 var CORE = ['host.html', 'host-manifest.json', 'host-icon-180.png', 'host-icon-192.png', 'host-icon-512.png', 'title-secret-santa.png', 'title-the-games.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));

@@ -19,6 +19,7 @@ The party site for Friendsmas, season 15, on Saturday 19 December. It has three 
 | `episode.mp3` | Phoebe's Christmas song, plays on the Episode page |
 | `games.mp3` | Smelly Cat, plays on the Games page |
 | `extras.mp3` | The Ross clip, plays on the Extras page |
+| `game1.mp3` | Out of My Mind (B.o.B and Nicki Minaj). Plays when someone opens the Game 1 envelope, and it's in the host app's music for running Snatch the Bob |
 | `friendsmas-2026.ics` | The calendar invite behind "Add to calendar" |
 | `preview.jpg` | The picture that shows when the link is shared in a chat |
 | `README.md` | This file |
@@ -84,7 +85,8 @@ The settings you're most likely to change are at the top of the script in `index
 - `EVENT`: the date, times, address and calendar details.
 - `CAST`: the full guest list. The page and the opening credits show `title-starring.png`, and the site only falls back to the `CAST` list as text if that image is missing.
 - `CAST_NEW` and `GUEST_STAR`: people who aren't in `title-starring.png`. They show underneath it on the Episode page ("Joining the cast this season" and "Special guest star"), and get their own credit straight after it in the opening credits. If you make a new Starring image with everyone in it, set `CAST_NEW = []` and `GUEST_STAR = ''`.
-- `GAMES`: when the games are decided, add them here, for example `{ name: 'Snow blower', about: 'Knock the cotton balls off the cups with a party horn.' }`. The sealed envelopes turn into game cards.
+- `GAMES`: the games you've revealed, for example `{ name: 'Snatch the Bob', about: 'Everyone plays in a bob wig…' }`. Each one shows as an opened card on the Games page. Snatch the Bob has `demo: 'bob'` for the stick-figure animation, `song: 'game1'` so its song plays when it's opened, and `sealed: true` so it starts as an envelope. Remove `sealed: true` to show it already open.
+- `SEALED_ENVELOPES`: the games still to come. Take one off this list each time you add a game to `GAMES`.
 - `TRACKS`: the song for each page. To swap a song, replace the mp3 with a new one of the same name.
 
 Everything else on the page (the description, call sheet and Secret Santa rules) is plain text further down in `index.html`. If the date or details change, update `friendsmas-2026.ics` too, as it has its own copy.
