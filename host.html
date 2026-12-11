@@ -305,6 +305,9 @@ var TEAMS = ['Kristina & Chris', 'Nicolas & John', 'Oscar & Sergen', 'Yonathan &
 // Songs on the soundboard (the same files as the party site)
 var TRACKS = [
   { src: 'game1.mp3', title: 'Out of My Mind (for Snatch the Bob)' },
+  { src: 'game2.mp3', title: 'Head, Shoulders, Knees and Toes (for the cup game)' },
+  { src: 'game3.mp3', title: 'Merry Christmas Vine (for Candle Blow Out, on repeat)', loop: true },
+  { src: 'game4.mp3', title: 'Piedra Papel o Tijera (for the cheer squad game)' },
   { src: 'theme.mp3', title: 'Friends theme (8-bit)' },
   { src: 'episode.mp3', title: 'Phoebe\'s Christmas song' },
   { src: 'games.mp3', title: 'Smelly Cat' },
@@ -801,7 +804,7 @@ var Scores = (function () {
     var b = e.target.closest('button'); if (!b) return;
     var i = +b.getAttribute('data-i');
     if (i === playing) { audio.pause(); playing = -1; render(); return; }
-    audio.src = TRACKS[i].src; audio.currentTime = 0; playing = i; render();
+    audio.src = TRACKS[i].src; audio.loop = !!TRACKS[i].loop; audio.currentTime = 0; playing = i; render();
     var p = audio.play(); if (p && p.catch) p.catch(function () { playing = -1; render(); toast('That song couldn\'t play. Check you\'re online.'); });
   });
   audio.addEventListener('ended', function () { playing = -1; render(); });
