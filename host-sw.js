@@ -1,8 +1,9 @@
 // Service worker for the Friendsmas host app (host.html). Keeps it opening fast and working on patchy Wi-Fi.
-var V = 'fmh-20261211230114';
-var CORE = ['host.html', 'host-manifest.json', 'host-icon-180.png', 'host-icon-192.png', 'host-icon-512.png', 'title-secret-santa.png', 'title-the-games.png'];
+var V = 'fmh-20261212181952';
+var CORE = ['host.html', 'host-manifest.json', 'host-icon-180.png', 'host-icon-192.png', 'host-icon-512.png', 'title-secret-santa.png', 'title-the-games.png', 'title-secret-santa-es.png', 'title-the-games-es.png'];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(V).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
+  // each file on its own, so one missing file doesn't stop the rest being saved
+  e.waitUntil(caches.open(V).then(function (c) { return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {

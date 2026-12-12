@@ -36,11 +36,13 @@ button{cursor:pointer;touch-action:manipulation}
 h1,h2{margin:0;font-weight:400}
 
 /* top bar */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:680px;margin:0 auto;padding:14px 18px 4px}
-.brand{font:22px/1 var(--marker);letter-spacing:.3px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;max-width:680px;margin:0 auto;padding:14px 18px 4px}
+.brand{font:clamp(18px,5.6vw,22px)/1 var(--marker);letter-spacing:.3px}
 .brand b{font-weight:400;color:var(--gold)}
-.bar-actions{display:flex;gap:8px}
+.bar-actions{display:flex;gap:8px;margin-left:auto}
 .chip{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-weight:800;font-size:14px}
+.lang-chip{display:inline-flex;align-items:center;gap:6px;padding:0 14px 0 11px}
+.lang-chip svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .icon-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;font-size:18px;line-height:1}
 .tip{max-width:644px;margin:8px auto 0;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.28);color:var(--mist);font-size:15px}
 .tip b{color:#fff}
@@ -107,10 +109,12 @@ main{max-width:680px;margin:0 auto;padding:6px 18px 0}
 .timer{padding:20px 16px 12px}
 .clock{margin:0;font:800 clamp(88px,27vw,210px)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-2px}
 .timer.warn .clock{color:var(--gold)}
+.timer .row.big .btn.ghost{padding:0 14px}
 .timer.done .clock{color:var(--gold);animation:flash .45s steps(2,start) 6}
+.clock.word{font-size:clamp(60px,18vw,170px);padding:.12em 0}
 @keyframes flash{to{visibility:hidden}}
 .presets{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
-.presets button{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;font-weight:800;font-size:15px}
+.presets button{min-height:42px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;font-weight:800;font-size:15px}
 .presets button.on{background:#fff;color:var(--ink);border-color:#fff}
 .scores{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .scores li{display:grid;grid-template-columns:1fr 48px 46px 48px;align-items:center;gap:6px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 14px;min-height:64px}
@@ -127,7 +131,7 @@ main{max-width:680px;margin:0 auto;padding:6px 18px 0}
 /* sounds */
 .pads{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .pad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;border-radius:20px;border:1px solid var(--line);background:rgba(0,0,0,.24);font-weight:800;font-size:16px;transition:transform .1s,background .2s}
-.pad span{font-size:34px;line-height:1}
+.pad .em{font-size:34px;line-height:1}
 .pad:active{transform:scale(.96);background:rgba(255,255,255,.12)}
 .pad.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 #jinglePad{grid-column:span 2}
@@ -141,6 +145,9 @@ main{max-width:680px;margin:0 auto;padding:6px 18px 0}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(30,3,7,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{height:var(--nav-h);border:0;background:none;color:var(--mist);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:12.5px}
 .tabs .ico{font-size:22px;line-height:1}
+.tabs button{padding:0 2px;min-width:0}
+.tabs .lbl{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:370px){.tabs button{font-size:12px}}
 .tabs [aria-current="page"]{color:#fff}
 .tabs [aria-current="page"] .lbl{border-bottom:2px solid var(--gold)}
 
@@ -162,34 +169,35 @@ main{max-width:680px;margin:0 auto;padding:6px 18px 0}
 </head>
 <body>
 <header class="bar">
-  <span class="brand">Friendsmas <b>Host</b></span>
+  <span class="brand">Friendsmas <b data-es="Anfitrión">Host</b></span>
   <span class="bar-actions">
-    <button class="chip" id="installBtn" type="button" hidden>Install app</button>
-    <button class="icon-btn" id="fsBtn" type="button" hidden aria-label="Full screen" title="Full screen">⤢</button>
+    <button class="chip lang-chip" id="langBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg><span id="langLbl">Español</span></button>
+    <button class="chip" id="installBtn" type="button" hidden data-es="Instalar app">Install app</button>
+    <button class="icon-btn" id="fsBtn" type="button" hidden aria-label="Full screen" title="Full screen" data-es-aria-label="Pantalla completa" data-es-title="Pantalla completa">⤢</button>
   </span>
 </header>
-<p class="tip" id="iosTip" hidden>To keep this on your phone, tap <b>Share</b>, then <b>Add to Home Screen</b>. <button type="button" id="tipClose">Got it</button></p>
+<p class="tip" id="iosTip" hidden><span data-es-html="Para tenerla en tu celular, toca &lt;b&gt;Compartir&lt;/b&gt; y luego &lt;b&gt;Agregar a pantalla de inicio&lt;/b&gt;.">To keep this on your phone, tap <b>Share</b>, then <b>Add to Home Screen</b>.</span> <button type="button" id="tipClose" data-es="Entendido">Got it</button></p>
 
 <main>
   <!-- ============ PITCHES ============ -->
   <section class="tab" id="tab-pitches" aria-labelledby="pitches-h">
     <div id="pSetup">
-      <h1 id="pitches-h" class="marker-h">The writers' room</h1>
-      <p class="lede">Read out the guests' pitches one at a time, with a drumroll before each one.</p>
+      <h1 id="pitches-h" class="marker-h" data-es="El cuarto de guionistas">The writers' room</h1>
+      <p class="lede" data-es="Lee las propuestas de los invitados una por una, con un redoble de tambor antes de cada una.">Read out the guests' pitches one at a time, with a drumroll before each one.</p>
       <ol class="steps">
-        <li>In Netlify, open Forms, then writers-room.</li>
-        <li>Check the spam list and mark any real pitches as verified.</li>
-        <li>Select Download as CSV, then load that file here.</li>
+        <li data-es="En Netlify, abre Forms y luego writers-room.">In Netlify, open Forms, then writers-room.</li>
+        <li data-es="Revisa la lista de spam y marca como verificadas las propuestas reales.">Check the spam list and mark any real pitches as verified.</li>
+        <li data-es="Selecciona Download as CSV y carga ese archivo aquí.">Select Download as CSV, then load that file here.</li>
       </ol>
       <div class="row">
-        <label class="btn gold grow" for="pFile">Load the CSV</label>
+        <label class="btn gold grow" for="pFile" data-es="Cargar el CSV">Load the CSV</label>
         <input class="sr-only" type="file" id="pFile" accept=".csv,text/csv,text/plain">
       </div>
-      <details class="paste"><summary>Or paste them in, one per line</summary><textarea id="pPaste" rows="6" placeholder="One pitch per line"></textarea></details>
-      <label class="check"><input type="checkbox" id="pShuffle" checked> Shuffle the order</label>
+      <details class="paste"><summary data-es="O pégalas aquí, una por línea">Or paste them in, one per line</summary><textarea id="pPaste" rows="6" placeholder="One pitch per line" data-es-placeholder="Una propuesta por línea"></textarea></details>
+      <label class="check"><input type="checkbox" id="pShuffle" checked> <span data-es="Mezclar el orden">Shuffle the order</span></label>
       <div class="row">
-        <button class="btn red grow" id="pStart" type="button">Start reading</button>
-        <button class="btn ghost grow" id="pDemo" type="button">Try it with sample pitches</button>
+        <button class="btn red grow" id="pStart" type="button" data-es="Empezar a leer">Start reading</button>
+        <button class="btn ghost grow" id="pDemo" type="button" data-es="Probar con propuestas de ejemplo">Try it with sample pitches</button>
       </div>
       <p class="msg" id="pMsg" role="status" aria-live="polite"></p>
     </div>
@@ -201,17 +209,17 @@ main{max-width:680px;margin:0 auto;padding:6px 18px 0}
         <p class="by" id="pBy"></p>
       </div>
       <div class="row big">
-        <button class="btn ghost" id="pPrev" type="button">Back</button>
+        <button class="btn ghost" id="pPrev" type="button" data-es="Atrás">Back</button>
         <button class="btn gold grow" id="pNext" type="button">Next pitch</button>
       </div>
-      <button class="link" id="pBack" type="button">Load different pitches</button>
+      <button class="link" id="pBack" type="button" data-es="Cargar otras propuestas">Load different pitches</button>
     </div>
   </section>
 
   <!-- ============ SECRET SANTA ============ -->
   <section class="tab" id="tab-santa" aria-labelledby="santa-h" hidden>
-    <h1 id="santa-h" class="title-img"><img src="title-secret-santa.png" alt="The Secret Santa" width="1200" height="161"></h1>
-    <p class="lede">Pick who opens their present next.</p>
+    <h1 id="santa-h" class="title-img"><img src="title-secret-santa.png" alt="The Secret Santa" width="1200" height="161" data-es-src="title-secret-santa-es.png" data-es-alt="Amigo secreto" data-es-width="1332" data-es-height="161" data-es-style="width:min(100%,470px)"></h1>
+    <p class="lede" data-es="Elige quién es el siguiente en abrir su regalo.">Pick who opens their present next.</p>
     <div class="card stage">
       <p class="meta" id="sMeta"></p>
       <p class="name" id="sName" aria-live="polite">Who's first?</p>
@@ -219,76 +227,76 @@ main{max-width:680px;margin:0 auto;padding:6px 18px 0}
     </div>
     <div class="row big"><button class="btn gold grow" id="sPick" type="button">Pick the next person</button></div>
     <div class="row small">
-      <button class="btn ghost" id="sUndo" type="button">Undo last pick</button>
-      <button class="btn ghost" id="sReset" type="button">Start over</button>
+      <button class="btn ghost" id="sUndo" type="button" data-es="Deshacer la última">Undo last pick</button>
+      <button class="btn ghost" id="sReset" type="button" data-es="Empezar de nuevo">Start over</button>
     </div>
-    <h2 class="h2">Who's here</h2>
-    <p class="hint">Tap a name to mark them as not here. Tap it again to bring them back.</p>
+    <h2 class="h2" data-es="Quiénes están">Who's here</h2>
+    <p class="hint" data-es="Toca un nombre para marcar que no está. Tócalo otra vez para que vuelva.">Tap a name to mark them as not here. Tap it again to bring them back.</p>
     <ul class="people" id="sPeople"></ul>
     <form class="add" id="sAdd">
-      <label class="sr-only" for="sAddName">Add a name</label>
-      <input id="sAddName" placeholder="Add a name" autocomplete="off" enterkeyhint="done">
-      <button class="btn ghost" type="submit">Add</button>
+      <label class="sr-only" for="sAddName" data-es="Agregar un nombre">Add a name</label>
+      <input id="sAddName" placeholder="Add a name" autocomplete="off" enterkeyhint="done" data-es-placeholder="Agregar un nombre">
+      <button class="btn ghost" type="submit" data-es="Agregar">Add</button>
     </form>
   </section>
 
   <!-- ============ GAMES ============ -->
   <section class="tab" id="tab-games" aria-labelledby="games-h" hidden>
-    <h1 id="games-h" class="title-img"><img src="title-the-games.png" alt="The games" width="1200" height="221"></h1>
+    <h1 id="games-h" class="title-img"><img src="title-the-games.png" alt="The games" width="1200" height="221" data-es-src="title-the-games-es.png" data-es-alt="Los juegos" data-es-width="1782" data-es-height="221" data-es-style="width:min(100%,560px)"></h1>
     <div class="card timer" id="timer">
       <p class="clock" id="tClock" role="timer" aria-live="off">1:00</p>
-      <div class="presets" role="group" aria-label="Timer length">
-        <button type="button" data-secs="30">30 sec</button>
+      <div class="presets" role="group" aria-label="Timer length" data-es-aria-label="Duración del temporizador">
+        <button type="button" data-secs="30" data-es="30 s">30 sec</button>
         <button type="button" data-secs="60">1 min</button>
         <button type="button" data-secs="120">2 min</button>
         <button type="button" data-secs="300">5 min</button>
       </div>
       <div class="row big">
-        <button class="btn ghost" id="tMinus" type="button" aria-label="Take off 10 seconds">−10</button>
+        <button class="btn ghost" id="tMinus" type="button" aria-label="Take off 10 seconds" data-es-aria-label="Quitar 10 segundos">−10</button>
         <button class="btn gold grow" id="tGo" type="button">Start</button>
-        <button class="btn ghost" id="tPlus" type="button" aria-label="Add 10 seconds">+10</button>
+        <button class="btn ghost" id="tPlus" type="button" aria-label="Add 10 seconds" data-es-aria-label="Agregar 10 segundos">+10</button>
       </div>
-      <button class="link" id="tReset" type="button">Reset the timer</button>
+      <button class="link" id="tReset" type="button" data-es="Reiniciar el temporizador">Reset the timer</button>
     </div>
 
-    <h2 class="h2">Scores</h2>
+    <h2 class="h2" data-es="Puntos">Scores</h2>
     <ul class="scores" id="scores"></ul>
     <div class="row small">
-      <button class="btn ghost" id="scAdd" type="button">Add team</button>
+      <button class="btn ghost" id="scAdd" type="button" data-es="Agregar equipo">Add team</button>
       <button class="btn ghost" id="scEdit" type="button" aria-pressed="false">Edit teams</button>
-      <button class="btn ghost" id="scReset" type="button">Reset scores</button>
+      <button class="btn ghost" id="scReset" type="button" data-es="Reiniciar puntos">Reset scores</button>
     </div>
 
-    <h2 class="h2">Who goes first?</h2>
+    <h2 class="h2" data-es="¿Quién empieza?">Who goes first?</h2>
     <div class="card picker"><p class="name small" id="gPicked" aria-live="polite">Tap below to pick a team.</p></div>
-    <div class="row big"><button class="btn red grow" id="gPick" type="button">Pick at random</button></div>
+    <div class="row big"><button class="btn red grow" id="gPick" type="button" data-es="Elegir al azar">Pick at random</button></div>
   </section>
 
   <!-- ============ SOUNDS ============ -->
   <section class="tab" id="tab-sounds" aria-labelledby="sounds-h" hidden>
-    <h1 id="sounds-h" class="marker-h">Soundboard</h1>
+    <h1 id="sounds-h" class="marker-h" data-es="Efectos de sonido">Soundboard</h1>
     <div class="pads" id="pads">
-      <button type="button" class="pad" data-fx="drumroll"><span aria-hidden="true">🥁</span>Drumroll</button>
-      <button type="button" class="pad" data-fx="rimshot"><span aria-hidden="true">😆</span>Ba-dum-tss</button>
-      <button type="button" class="pad" data-fx="applause"><span aria-hidden="true">👏</span>Applause</button>
-      <button type="button" class="pad" data-fx="trombone"><span aria-hidden="true">🎺</span>Sad trombone</button>
-      <button type="button" class="pad" data-fx="buzzer"><span aria-hidden="true">❌</span>Wrong answer</button>
-      <button type="button" class="pad" data-fx="tada"><span aria-hidden="true">🎉</span>Ta-da</button>
-      <button type="button" class="pad" data-fx="ding"><span aria-hidden="true">🛎️</span>Ding</button>
-      <button type="button" class="pad" data-fx="sleigh"><span aria-hidden="true">🛷</span>Sleigh bells</button>
-      <button type="button" class="pad" id="jinglePad" aria-pressed="false"><span aria-hidden="true">🎄</span>Jingle Bells</button>
+      <button type="button" class="pad" data-fx="drumroll"><span class="em" aria-hidden="true">🥁</span><span data-es="Redoble">Drumroll</span></button>
+      <button type="button" class="pad" data-fx="rimshot"><span class="em" aria-hidden="true">😆</span><span>Ba-dum-tss</span></button>
+      <button type="button" class="pad" data-fx="applause"><span class="em" aria-hidden="true">👏</span><span data-es="Aplausos">Applause</span></button>
+      <button type="button" class="pad" data-fx="trombone"><span class="em" aria-hidden="true">🎺</span><span data-es="Trombón triste">Sad trombone</span></button>
+      <button type="button" class="pad" data-fx="buzzer"><span class="em" aria-hidden="true">❌</span><span data-es="Respuesta incorrecta">Wrong answer</span></button>
+      <button type="button" class="pad" data-fx="tada"><span class="em" aria-hidden="true">🎉</span><span data-es="¡Tarán!">Ta-da</span></button>
+      <button type="button" class="pad" data-fx="ding"><span class="em" aria-hidden="true">🛎️</span><span>Ding</span></button>
+      <button type="button" class="pad" data-fx="sleigh"><span class="em" aria-hidden="true">🛷</span><span data-es="Cascabeles">Sleigh bells</span></button>
+      <button type="button" class="pad" id="jinglePad" aria-pressed="false"><span class="em" aria-hidden="true">🎄</span><span>Jingle Bells</span></button>
     </div>
-    <h2 class="h2">Music</h2>
+    <h2 class="h2" data-es="Música">Music</h2>
     <ul class="tracks" id="tracks"></ul>
-    <p class="hint" style="margin-top:14px">Can't hear anything? Turn the volume up, and check the phone isn't on silent.</p>
+    <p class="hint" style="margin-top:14px" data-es="¿No se oye nada? Sube el volumen y revisa que el celular no esté en silencio.">Can't hear anything? Turn the volume up, and check the phone isn't on silent.</p>
   </section>
 </main>
 
-<nav class="tabs" aria-label="Host tools">
-  <button type="button" data-tab="pitches"><span class="ico" aria-hidden="true">🎤</span><span class="lbl">Pitches</span></button>
-  <button type="button" data-tab="santa"><span class="ico" aria-hidden="true">🎁</span><span class="lbl">Secret Santa</span></button>
-  <button type="button" data-tab="games"><span class="ico" aria-hidden="true">⏱️</span><span class="lbl">Games</span></button>
-  <button type="button" data-tab="sounds"><span class="ico" aria-hidden="true">🔊</span><span class="lbl">Sounds</span></button>
+<nav class="tabs" aria-label="Host tools" data-es-aria-label="Herramientas del anfitrión">
+  <button type="button" data-tab="pitches"><span class="ico" aria-hidden="true">🎤</span><span class="lbl" data-es="Propuestas">Pitches</span></button>
+  <button type="button" data-tab="santa"><span class="ico" aria-hidden="true">🎁</span><span class="lbl" data-es="Amigo secreto">Secret Santa</span></button>
+  <button type="button" data-tab="games"><span class="ico" aria-hidden="true">⏱️</span><span class="lbl" data-es="Juegos">Games</span></button>
+  <button type="button" data-tab="sounds"><span class="ico" aria-hidden="true">🔊</span><span class="lbl" data-es="Sonidos">Sounds</span></button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -304,20 +312,27 @@ var PEOPLE = ['Kristina', 'Chris', 'Nicolas', 'John', 'Oscar', 'Sergen', 'Yonath
 var TEAMS = ['Kristina & Chris', 'Nicolas & John', 'Oscar & Sergen', 'Yonathan & Daniel', 'Ozan', 'Paula', 'Sam'];
 // Songs on the soundboard (the same files as the party site)
 var TRACKS = [
-  { src: 'game1.mp3', title: 'Out of My Mind (for Snatch the Bob)' },
-  { src: 'game2.mp3', title: 'Head, Shoulders, Knees and Toes (for the cup game)' },
-  { src: 'game3.mp3', title: 'Merry Christmas Vine (for Candle Blow Out, on repeat)', loop: true },
-  { src: 'game4.mp3', title: 'Piedra Papel o Tijera (for the cheer squad game)' },
-  { src: 'theme.mp3', title: 'Friends theme (8-bit)' },
-  { src: 'episode.mp3', title: 'Phoebe\'s Christmas song' },
+  { src: 'game1.mp3', title: 'Out of My Mind (for Snatch the Bob)', title_es: 'Out of My Mind (para Roba la Peluca)' },
+  { src: 'game2.mp3', title: 'Head, Shoulders, Knees and Toes (for the cup game)', title_es: 'Head, Shoulders, Knees and Toes (para el juego del vaso)' },
+  { src: 'game3.mp3', title: 'Merry Christmas Vine (for Candle Blow Out, on repeat)', title_es: 'Merry Christmas Vine (para Apaga las Velas, en repetición)', loop: true },
+  { src: 'game4.mp3', title: 'Piedra Papel o Tijera (for the cheer squad game)', title_es: 'Piedra Papel o Tijera (para el juego de la barra)' },
+  { src: 'theme.mp3', title: 'Friends theme (8-bit)', title_es: 'Tema de Friends (8 bits)' },
+  { src: 'episode.mp3', title: 'Phoebe\'s Christmas song', title_es: 'La canción navideña de Phoebe' },
   { src: 'games.mp3', title: 'Smelly Cat' },
-  { src: 'extras.mp3', title: 'Ross had to stop mid-bite' }
+  { src: 'extras.mp3', title: 'Ross had to stop mid-bite', title_es: 'Ross tuvo que parar a mitad de mordisco' }
 ];
 var SAMPLE_PITCHES = [
   { category: 'Episode title', message: 'The One Where Nobody Stuck to the $50 Budget', name: '' },
   { category: 'Cracker joke', message: 'What do you call a reindeer with no eyes? No idea.', name: '' },
   { category: 'Prediction', message: 'Someone cries during the cotton ball game. It will be a grown adult.', name: '' }
 ];
+var SAMPLE_PITCHES_ES = [
+  { category: 'Episode title', message: 'El del que nadie respetó el presupuesto de $50', name: '' },
+  { category: 'Cracker joke', message: '¿Qué le dice un reno a otro reno? Nada, los renos no hablan.', name: '' },
+  { category: 'Prediction', message: 'Alguien va a llorar en el juego de las bolitas de algodón. Y va a ser un adulto.', name: '' }
+];
+// The pitch types from the party site, as they read in Spanish
+var CATEGORY_ES = { 'Episode title': 'Título del episodio', 'Cracker joke': 'Chiste malo', 'Confession': 'Confesión', 'Prediction': 'Predicción', 'Roast': 'Vacile', 'Game idea': 'Idea de juego' };
 /* ================================== */
 
 /* ---------- helpers ---------- */
@@ -332,6 +347,71 @@ var store = {
   json: function (k, fallback) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? fallback : v; } catch (e) { return fallback; } },
   save: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
+/* ---------- language: English or Spanish (Colombia) ---------- */
+// Elements carry their Spanish in data-es (text), data-es-html, or data-es-<attribute>.
+// The script's own words use L('English', 'Spanish'). The host app remembers its own choice, separate from the site.
+var LANG = (function () {
+  var s = store.get('fmh-lang');
+  if (s === 'es' || s === 'en') return s;
+  var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  return /^es\b/i.test(l) ? 'es' : 'en';
+})();
+function L(en, es) { return LANG === 'es' && es != null ? es : en; }
+var I18N_ATTRS = ['alt', 'aria-label', 'placeholder', 'title', 'src', 'width', 'height', 'style'];
+var I18N_SEL = '[data-es],[data-es-html]' + I18N_ATTRS.map(function (a) { return ',[data-es-' + a + ']'; }).join('');
+var langHooks = [];
+// If a Spanish title picture can't load (for example it's missing from the upload), show the English one instead of a broken box.
+function esFallback(el) {
+  var m = (el.getAttribute('src') || '').match(/^(.*)-es(\.png)$/i);
+  if (!m) return false;
+  el._swapped = true;
+  ['width', 'height', 'style'].forEach(function (a) {
+    if (!el.hasAttribute('data-en-' + a)) return;
+    var v = el.getAttribute('data-en-' + a);
+    if (v === '' && a === 'style') el.removeAttribute('style'); else el.setAttribute(a, v);
+  });
+  var p = el.parentNode;
+  if (p && p.hasAttribute && p.hasAttribute('data-en-style')) { var s = p.getAttribute('data-en-style'); if (s) p.setAttribute('style', s); else p.removeAttribute('style'); }
+  el.setAttribute('src', m[1] + m[2]);
+  return true;
+}
+document.addEventListener('error', function (e) { var el = e.target; if (el && el.tagName === 'IMG') esFallback(el); }, true);
+function applyLang() {
+  var es = LANG === 'es';
+  $$(I18N_SEL).forEach(function (el) {
+    if (el.hasAttribute('data-es')) {
+      if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.textContent);
+      el.textContent = el.getAttribute(es ? 'data-es' : 'data-en');
+    }
+    if (el.hasAttribute('data-es-html')) {
+      if (!el.hasAttribute('data-en-html')) el.setAttribute('data-en-html', el.innerHTML);
+      el.innerHTML = el.getAttribute(es ? 'data-es-html' : 'data-en-html');
+    }
+    I18N_ATTRS.forEach(function (a) {
+      if (!el.hasAttribute('data-es-' + a)) return;
+      if (!el.hasAttribute('data-en-' + a)) el.setAttribute('data-en-' + a, el.getAttribute(a) || '');
+      var v = el.getAttribute((es ? 'data-es-' : 'data-en-') + a);
+      if (v === '' && a === 'style') el.removeAttribute('style'); else el.setAttribute(a, v);
+    });
+  });
+}
+function paintLang() {
+  document.documentElement.lang = L('en-AU', 'es-CO');
+  document.title = L('Friendsmas Host', 'Friendsmas Anfitrión');
+  var b = $('#langBtn');
+  $('#langLbl').textContent = L('Español', 'English');
+  b.setAttribute('lang', L('es', 'en'));
+  b.setAttribute('aria-label', L('Ver la app en español', 'View the app in English'));
+}
+function setLang(l) {
+  if (l === LANG) return;
+  LANG = l; store.set('fmh-lang', l);
+  applyLang(); paintLang();
+  langHooks.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
+}
+function toggleLang() { setLang(LANG === 'es' ? 'en' : 'es'); }
+applyLang(); paintLang();
+
 var toastTimer;
 function toast(msg) {
   var t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -545,22 +625,23 @@ var Pitches = (function () {
   function setText(msg, cls) {
     var t = $('#pText'); t.className = 'pitch' + (msg.length > 130 ? ' long' : '') + (cls ? ' ' + cls : ''); t.textContent = msg;
   }
-  function paint() {
+  function count(i, n) { return L('Pitch ', 'Propuesta ') + i + L(' of ', ' de ') + n; }
+  function paint(still) {
     var n = st.items.length;
     if (st.idx < 0) {
-      $('#pMeta').textContent = n + (n === 1 ? ' pitch' : ' pitches') + ' loaded';
-      $('#pCat').textContent = 'The writers\' room'; setText('Ready when you are.'); $('#pBy').textContent = '';
-      $('#pNext').textContent = 'First pitch';
+      $('#pMeta').textContent = L(n + (n === 1 ? ' pitch' : ' pitches') + ' loaded', n + (n === 1 ? ' propuesta cargada' : ' propuestas cargadas'));
+      $('#pCat').textContent = L('The writers\' room', 'El cuarto de guionistas'); setText(L('Ready when you are.', 'Listos cuando quieras.')); $('#pBy').textContent = '';
+      $('#pNext').textContent = L('First pitch', 'Primera propuesta');
     } else if (st.idx >= n) {
-      $('#pMeta').textContent = 'That\'s every pitch'; $('#pCat').textContent = 'Roll credits';
-      setText('Thanks for watching Friendsmas.'); $('#pBy').textContent = ''; $('#pNext').textContent = 'Start again';
+      $('#pMeta').textContent = L('That\'s every pitch', 'Esas fueron todas las propuestas'); $('#pCat').textContent = L('Roll credits', 'Que pasen los créditos');
+      setText(L('Thanks for watching Friendsmas.', 'Gracias por ver Friendsmas.')); $('#pBy').textContent = ''; $('#pNext').textContent = L('Start again', 'Empezar otra vez');
     } else {
       var p = st.items[st.idx];
-      $('#pMeta').textContent = 'Pitch ' + (st.idx + 1) + ' of ' + n;
-      $('#pCat').textContent = p.category || 'From the writers\' room';
-      setText(p.message, 'pop');
-      $('#pBy').textContent = p.name ? 'Pitched by ' + p.name : 'Pitched by Anonymous (or are they?)';
-      $('#pNext').textContent = st.idx === n - 1 ? 'Finish' : 'Next pitch';
+      $('#pMeta').textContent = count(st.idx + 1, n);
+      $('#pCat').textContent = p.category ? L(p.category, CATEGORY_ES[p.category]) : L('From the writers\' room', 'Del cuarto de guionistas');
+      setText(p.message, still ? '' : 'pop');
+      $('#pBy').textContent = p.name ? L('Pitched by ', 'Propuesta de ') + p.name : L('Pitched by Anonymous (or are they?)', 'Propuesta de Anónimo (¿o no?)');
+      $('#pNext').textContent = st.idx === n - 1 ? L('Finish', 'Terminar') : L('Next pitch', 'Siguiente propuesta');
     }
     $('#pPrev').disabled = st.idx <= 0;
   }
@@ -575,16 +656,18 @@ var Pitches = (function () {
     if (st.idx >= n) { st.idx = -1; save(); paint(); return; }
     if (st.idx === n - 1) { st.idx = n; save(); paint(); Sound.play('applause'); confetti(); return; }
     busy = true; st.idx++; save();
-    $('#pMeta').textContent = 'Pitch ' + (st.idx + 1) + ' of ' + n; $('#pCat').textContent = ''; $('#pBy').textContent = '';
-    setText('Drumroll, please…', 'rolling');
+    $('#pMeta').textContent = count(st.idx + 1, n); $('#pCat').textContent = ''; $('#pBy').textContent = '';
+    setText(L('Drumroll, please…', 'Redoble de tambores, por favor…'), 'rolling');
     Sound.play('drumroll', 1.5);
     setTimeout(function () { busy = false; paint(); }, 1550);
   }
   function prev() { if (busy || st.idx <= 0) return; st.idx = Math.min(st.idx, st.items.length) - 1; save(); paint(); }
+  var msgFn = null;
+  function say(fn, err) { msgFn = fn; $('#pMsg').textContent = fn ? fn() : ''; $('#pMsg').classList.toggle('err', !!err); }
   function begin(list) {
-    if (!list.length) { $('#pMsg').textContent = 'No pitches found. Load the CSV from Netlify, or paste the pitches in, one per line.'; $('#pMsg').classList.add('err'); return; }
+    if (!list.length) { say(function () { return L('No pitches found. Load the CSV from Netlify, or paste the pitches in, one per line.', 'No se encontraron propuestas. Carga el CSV de Netlify o pega las propuestas, una por línea.'); }, true); return; }
     st = { items: $('#pShuffle').checked ? shuffle(list.slice()) : list.slice(), idx: -1, mode: 'show' }; save();
-    $('#pMsg').textContent = ''; $('#pMsg').classList.remove('err'); view(); window.scrollTo(0, 0);
+    say(null); view(); window.scrollTo(0, 0);
   }
   $('#pFile').addEventListener('change', function () {
     var f = this.files && this.files[0]; if (!f) return;
@@ -592,14 +675,21 @@ var Pitches = (function () {
     r.onload = function () {
       loaded = parse(r.result);
       $('#pPaste').value = loaded.map(function (p) { return p.message; }).join('\n');
-      $('#pMsg').classList.toggle('err', !loaded.length);
-      $('#pMsg').textContent = loaded.length ? loaded.length + (loaded.length === 1 ? ' pitch' : ' pitches') + ' loaded from ' + f.name + '. Select Start reading.' : 'That file has no pitches in it.';
+      var k = loaded.length, file = f.name;
+      say(k ? function () { return L(k + (k === 1 ? ' pitch' : ' pitches') + ' loaded from ' + file + '. Select Start reading.', k + (k === 1 ? ' propuesta cargada' : ' propuestas cargadas') + ' desde ' + file + '. Selecciona Empezar a leer.'); }
+        : function () { return L('That file has no pitches in it.', 'Ese archivo no tiene propuestas.'); }, !k);
     };
     r.readAsText(f); this.value = '';
   });
   $('#pPaste').addEventListener('input', function () { loaded = null; });
   $('#pStart').addEventListener('click', function () { begin(loaded || parse($('#pPaste').value)); });
-  $('#pDemo').addEventListener('click', function () { begin(SAMPLE_PITCHES); });
+  $('#pDemo').addEventListener('click', function () { begin(L(SAMPLE_PITCHES, SAMPLE_PITCHES_ES)); });
+  langHooks.push(function () {
+    if (msgFn) $('#pMsg').textContent = msgFn();
+    if ($('#pShow').hidden) return;
+    if (!busy) paint(true);
+    else { $('#pMeta').textContent = count(st.idx + 1, st.items.length); setText(L('Drumroll, please…', 'Redoble de tambores, por favor…'), 'rolling'); }
+  });
   $('#pNext').addEventListener('click', next);
   $('#pPrev').addEventListener('click', prev);
   $('#pBack').addEventListener('click', function () { st.mode = 'setup'; save(); view(); });
@@ -619,18 +709,18 @@ var Santa = (function () {
   }
   function render(keepName) {
     var c = counts();
-    $('#sMeta').textContent = c.done + ' of ' + c.here + ' presents opened';
+    $('#sMeta').textContent = c.done + L(' of ', ' de ') + c.here + L(' presents opened', ' regalos abiertos');
     if (!keepName) {
       var last = st.order.length ? st.order[st.order.length - 1] : null;
-      if (c.here && !c.waiting.length) { $('#sName').textContent = 'That\'s everyone'; $('#sSub').textContent = 'Every present has been opened'; }
-      else if (last) { $('#sName').textContent = last; $('#sSub').textContent = 'is opening their present'; }
-      else { $('#sName').textContent = 'Who\'s first?'; $('#sSub').textContent = ''; }
+      if (c.here && !c.waiting.length) { $('#sName').textContent = L('That\'s everyone', 'Ya están todos'); $('#sSub').textContent = L('Every present has been opened', 'Ya se abrieron todos los regalos'); }
+      else if (last) { $('#sName').textContent = last; $('#sSub').textContent = L('is opening their present', 'está abriendo su regalo'); }
+      else { $('#sName').textContent = L('Who\'s first?', '¿Quién empieza?'); $('#sSub').textContent = ''; }
     }
-    $('#sPick').textContent = st.order.length ? 'Pick the next person' : 'Pick the first person';
+    $('#sPick').textContent = st.order.length ? L('Pick the next person', 'Elegir a la siguiente persona') : L('Pick the first person', 'Elegir a la primera persona');
     $('#sPick').disabled = !c.waiting.length;
     $('#sUndo').disabled = !st.order.length;
     $('#sPeople').innerHTML = st.people.map(function (p) {
-      var label = p.s === 'done' ? ', opened' : p.s === 'away' ? ', not here' : '';
+      var label = p.s === 'done' ? L(', opened', ', ya abrió') : p.s === 'away' ? L(', not here', ', no está') : '';
       return '<li class="' + p.s + '"><button type="button" data-n="' + esc(p.n) + '" aria-label="' + esc(p.n + label) + '">' + esc(p.n) + '</button></li>';
     }).join('');
   }
@@ -644,36 +734,36 @@ var Santa = (function () {
     if (names.length > 1) Sound.play('drumroll', 1.6);
     reveal($('#sName'), names, chosen, names.length > 1 ? 1650 : 300, function () {
       find(chosen).s = 'done'; st.order.push(chosen); save();
-      popIn($('#sName')); $('#sSub').textContent = 'is opening their present';
+      popIn($('#sName')); $('#sSub').textContent = L('is opening their present', 'está abriendo su regalo');
       if (names.length > 1) { Sound.play('tada'); confetti(); } else Sound.play('applause');
       busy = false; render(true);
-      if (!counts().waiting.length) setTimeout(function () { toast('That\'s the last present'); }, 900);
+      if (!counts().waiting.length) setTimeout(function () { toast(L('That\'s the last present', 'Ese es el último regalo')); }, 900);
     });
   }
   $('#sPick').addEventListener('click', pick);
   $('#sUndo').addEventListener('click', function () {
     if (busy || !st.order.length) return;
-    var n = st.order.pop(), p = find(n); if (p) p.s = 'wait'; save(); render(); toast(n + ' is back in the draw');
+    var n = st.order.pop(), p = find(n); if (p) p.s = 'wait'; save(); render(); toast(n + L(' is back in the draw', ' vuelve al sorteo'));
   });
   $('#sReset').addEventListener('click', function () {
     if (busy) return;
-    if (!st.order.length) { toast('Nobody has been picked yet'); return; }
+    if (!st.order.length) { toast(L('Nobody has been picked yet', 'Todavía no han elegido a nadie')); return; }
     st.people.forEach(function (p) { if (p.s === 'done') p.s = 'wait'; }); st.order = []; save(); render();
-    toast('Started over');
+    toast(L('Started over', 'Empezamos de nuevo'));
   });
   $('#sPeople').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || busy) return;
     var p = find(b.getAttribute('data-n')); if (!p) return;
-    if (p.s === 'done') { toast('Use Undo last pick to put ' + p.n + ' back'); return; }
+    if (p.s === 'done') { toast(L('Use Undo last pick to put ' + p.n + ' back', 'Usa Deshacer la última para devolver a ' + p.n)); return; }
     p.s = p.s === 'away' ? 'wait' : 'away'; save(); render();
   });
   $('#sAdd').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = $('#sAddName').value.trim(); if (!v) return;
-    if (find(v)) { toast(v + ' is already on the list'); return; }
-    st.people.push({ n: v, s: 'wait' }); save(); render(); $('#sAddName').value = ''; toast(v + ' added');
+    if (find(v)) { toast(v + L(' is already on the list', ' ya está en la lista')); return; }
+    st.people.push({ n: v, s: 'wait' }); save(); render(); $('#sAddName').value = ''; toast(L(v + ' added', 'Se agregó a ' + v));
   });
-  render();
+  render(); langHooks.push(function () { if (!busy) render(); });
   return {};
 })();
 
@@ -685,9 +775,10 @@ var Timer = (function () {
   function remaining() { return running ? (endAt - Date.now()) / 1000 : left; }
   function paint() {
     var r = remaining();
-    clock.textContent = r <= 0 && box.classList.contains('done') ? 'Time!' : fmt(r);
+    var over = r <= 0 && box.classList.contains('done');
+    clock.textContent = over ? L('Time!', '¡Tiempo!') : fmt(r); clock.classList.toggle('word', over);
     box.classList.toggle('warn', running && r <= 10 && r > 0);
-    go.textContent = running ? 'Pause' : (left < dur && left > 0 ? 'Resume' : 'Start');
+    go.textContent = running ? L('Pause', 'Pausar') : (left < dur && left > 0 ? L('Resume', 'Seguir') : L('Start', 'Empezar'));
     $$('.presets button').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-secs') === dur); });
   }
   function loop() {
@@ -720,7 +811,7 @@ var Timer = (function () {
   $('#tPlus').addEventListener('click', function () { nudge(10); });
   $$('.presets button').forEach(function (b) { b.addEventListener('click', function () { dur = +b.getAttribute('data-secs'); store.set('fmh-timer', String(dur)); reset(); }); });
   document.addEventListener('visibilitychange', function () { if (running && document.visibilityState === 'visible') loop(); });
-  paint();
+  paint(); langHooks.push(paint);
   return { toggle: function () { go.click(); } };
 })();
 
@@ -733,14 +824,14 @@ var Scores = (function () {
   function render(focusLast) {
     var top = Math.max.apply(null, teams.map(function (t) { return t.p; }).concat([0]));
     list.innerHTML = teams.map(function (t, i) {
-      if (editing) return '<li class="edit" data-i="' + i + '"><input aria-label="Team name" value="' + esc(t.n) + '" maxlength="40" enterkeyhint="done">' +
-        '<button type="button" class="del" aria-label="Remove ' + esc(t.n) + '">×</button></li>';
-      return '<li class="' + (top > 0 && t.p === top ? 'lead' : '') + '" data-i="' + i + '"><span class="tn">' + esc(t.n || 'Team ' + (i + 1)) + '</span>' +
-        '<button type="button" class="pm minus" aria-label="Take a point off ' + esc(t.n) + '">−</button>' +
+      if (editing) return '<li class="edit" data-i="' + i + '"><input aria-label="' + L('Team name', 'Nombre del equipo') + '" value="' + esc(t.n) + '" maxlength="40" enterkeyhint="done">' +
+        '<button type="button" class="del" aria-label="' + esc(L('Remove ', 'Quitar a ') + t.n) + '">×</button></li>';
+      return '<li class="' + (top > 0 && t.p === top ? 'lead' : '') + '" data-i="' + i + '"><span class="tn">' + esc(t.n || L('Team ', 'Equipo ') + (i + 1)) + '</span>' +
+        '<button type="button" class="pm minus" aria-label="' + esc(L('Take a point off ' + t.n, 'Quitarle un punto a ' + t.n)) + '">−</button>' +
         '<span class="pts" aria-live="polite">' + t.p + '</span>' +
-        '<button type="button" class="pm plus" aria-label="Give ' + esc(t.n) + ' a point">+</button></li>';
+        '<button type="button" class="pm plus" aria-label="' + esc(L('Give ' + t.n + ' a point', 'Darle un punto a ' + t.n)) + '">+</button></li>';
     }).join('');
-    $('#scEdit').textContent = editing ? 'Done' : 'Edit teams';
+    $('#scEdit').textContent = editing ? L('Done', 'Listo') : L('Edit teams', 'Editar equipos');
     $('#scEdit').setAttribute('aria-pressed', String(editing));
     if (focusLast) { var inp = $('li:last-child input', list); if (inp) { inp.focus(); inp.select(); } }
   }
@@ -749,7 +840,7 @@ var Scores = (function () {
     var i = +b.closest('li').getAttribute('data-i'), t = teams[i]; if (!t) return;
     if (b.classList.contains('plus')) { t.p++; Sound.play('tick'); }
     else if (b.classList.contains('minus')) t.p = Math.max(0, t.p - 1);
-    else if (b.classList.contains('del')) { teams.splice(i, 1); toast(t.n + ' removed'); }
+    else if (b.classList.contains('del')) { teams.splice(i, 1); toast(L(t.n + ' removed', 'Se quitó a ' + t.n)); }
     save(); render();
   });
   list.addEventListener('input', function (e) {
@@ -757,24 +848,26 @@ var Scores = (function () {
     var i = +e.target.closest('li').getAttribute('data-i'); if (teams[i]) { teams[i].n = e.target.value; save(); }
   });
   list.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.target.blur(); });
-  $('#scAdd').addEventListener('click', function () { teams.push({ n: 'Team ' + (teams.length + 1), p: 0 }); editing = true; save(); render(true); });
-  $('#scEdit').addEventListener('click', function () { editing = !editing; teams.forEach(function (t, i) { t.n = t.n.trim() || 'Team ' + (i + 1); }); save(); render(); });
-  $('#scReset').addEventListener('click', function () { teams.forEach(function (t) { t.p = 0; }); save(); render(); toast('Scores reset'); });
-  render();
+  $('#scAdd').addEventListener('click', function () { teams.push({ n: L('Team ', 'Equipo ') + (teams.length + 1), p: 0 }); editing = true; save(); render(true); });
+  $('#scEdit').addEventListener('click', function () { editing = !editing; teams.forEach(function (t, i) { t.n = t.n.trim() || L('Team ', 'Equipo ') + (i + 1); }); save(); render(); });
+  $('#scReset').addEventListener('click', function () { teams.forEach(function (t) { t.p = 0; }); save(); render(); toast(L('Scores reset', 'Puntos reiniciados')); });
+  render(); langHooks.push(function () { render(); });
   return { names: function () { return teams.map(function (t) { return t.n.trim(); }).filter(Boolean); } };
 })();
 
 /* ---------- games: who goes first ---------- */
 (function () {
-  var busy = false;
+  var busy = false, picked = false;
+  function prompt() { if (!picked && !busy) $('#gPicked').textContent = L('Tap below to pick a team.', 'Toca abajo para elegir un equipo.'); }
+  prompt(); langHooks.push(prompt);
   $('#gPick').addEventListener('click', function () {
     if (busy) return;
     var names = Scores.names();
-    if (!names.length) { toast('Add a team first'); return; }
+    if (!names.length) { toast(L('Add a team first', 'Primero agrega un equipo')); return; }
     busy = true; $('#gPick').disabled = true;
     var chosen = names[Math.floor(Math.random() * names.length)];
     Sound.play('drumroll', 1.2);
-    reveal($('#gPicked'), names, chosen, 1250, function () { popIn($('#gPicked')); Sound.play('tada'); busy = false; $('#gPick').disabled = false; });
+    reveal($('#gPicked'), names, chosen, 1250, function () { picked = true; popIn($('#gPicked')); Sound.play('tada'); busy = false; $('#gPick').disabled = false; });
   });
 })();
 
@@ -797,7 +890,7 @@ var Scores = (function () {
   function render() {
     list.innerHTML = TRACKS.map(function (t, i) {
       var on = i === playing;
-      return '<li class="' + (on ? 'on' : '') + '"><button type="button" data-i="' + i + '" aria-pressed="' + on + '"><span class="ico" aria-hidden="true">' + (on ? '❚❚' : '▶') + '</span>' + esc(t.title) + '</button></li>';
+      return '<li class="' + (on ? 'on' : '') + '"><button type="button" data-i="' + i + '" aria-pressed="' + on + '"><span class="ico" aria-hidden="true">' + (on ? '❚❚' : '▶') + '</span>' + esc(L(t.title, t.title_es)) + '</button></li>';
     }).join('');
   }
   list.addEventListener('click', function (e) {
@@ -805,10 +898,10 @@ var Scores = (function () {
     var i = +b.getAttribute('data-i');
     if (i === playing) { audio.pause(); playing = -1; render(); return; }
     audio.src = TRACKS[i].src; audio.loop = !!TRACKS[i].loop; audio.currentTime = 0; playing = i; render();
-    var p = audio.play(); if (p && p.catch) p.catch(function () { playing = -1; render(); toast('That song couldn\'t play. Check you\'re online.'); });
+    var p = audio.play(); if (p && p.catch) p.catch(function () { playing = -1; render(); toast(L('That song couldn\'t play. Check you\'re online.', 'Esa canción no se pudo poner. Revisa que tengas internet.')); });
   });
   audio.addEventListener('ended', function () { playing = -1; render(); });
-  render();
+  render(); langHooks.push(render);
 })();
 
 /* ---------- keep the screen on ---------- */
@@ -839,8 +932,8 @@ $('#fsBtn').addEventListener('click', function () {
   try {
     var r = (d.fullscreenElement || d.webkitFullscreenElement) ? (d.exitFullscreen || d.webkitExitFullscreen).call(d)
       : de.requestFullscreen ? de.requestFullscreen() : de.webkitRequestFullscreen ? de.webkitRequestFullscreen() : null;
-    if (r && r.catch) r.catch(function () { toast('Full screen isn\'t available here'); });
-  } catch (e) { toast('Full screen isn\'t available here'); }
+    if (r && r.catch) r.catch(function () { toast(L('Full screen isn\'t available here', 'La pantalla completa no está disponible aquí')); });
+  } catch (e) { toast(L('Full screen isn\'t available here', 'La pantalla completa no está disponible aquí')); }
 });
 document.addEventListener('keydown', function (e) {
   if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -855,7 +948,10 @@ document.addEventListener('keydown', function (e) {
   else if (k === 't') Sound.play('trombone');
   else if (k === 'd') Sound.play('drumroll', 1.8);
   else if (k === 'f' && !$('#fsBtn').hidden) $('#fsBtn').click();
+  else if (k === 'l') toggleLang();
 });
+
+$('#langBtn').addEventListener('click', function () { toggleLang(); Sound.play('tick'); });
 
 /* ---------- start ---------- */
 var first = location.hash.slice(1);

@@ -1555,6 +1555,22 @@ function L(en, es) { return LANG === 'es' && es != null ? es : en; }
 var I18N_ATTRS = ['alt', 'aria-label', 'placeholder', 'src', 'width', 'height', 'style', 'x', 'd', 'font-size'];
 var I18N_SEL = '[data-es],[data-es-html]' + I18N_ATTRS.map(function (a) { return ',[data-es-' + a + ']'; }).join('');
 var langHooks = [];
+// If a Spanish title picture can't load (for example it's missing from the upload), show the English one instead of a broken box.
+function esFallback(el) {
+  var m = (el.getAttribute('src') || '').match(/^(.*)-es(\.png)$/i);
+  if (!m) return false;
+  el._swapped = true;
+  ['width', 'height', 'style'].forEach(function (a) {
+    if (!el.hasAttribute('data-en-' + a)) return;
+    var v = el.getAttribute('data-en-' + a);
+    if (v === '' && a === 'style') el.removeAttribute('style'); else el.setAttribute(a, v);
+  });
+  var p = el.parentNode;
+  if (p && p.hasAttribute && p.hasAttribute('data-en-style')) { var s = p.getAttribute('data-en-style'); if (s) p.setAttribute('style', s); else p.removeAttribute('style'); }
+  el.setAttribute('src', m[1] + m[2]);
+  return true;
+}
+document.addEventListener('error', function (e) { var el = e.target; if (el && el.tagName === 'IMG') esFallback(el); }, true);
 function applyLang(root) {
   var es = LANG === 'es';
   $$(I18N_SEL, root || document).forEach(function (el) {
@@ -1893,8 +1909,8 @@ function newCastHtml(label, name) {
   paintNew(); langHooks.push(paintNew);
   box.hidden = !box.innerHTML;
   function fallback() { img.hidden = true; box.hidden = true; $('#castList').hidden = false; $('#cast-h').className = ''; }
-  img.addEventListener('error', fallback);
-  if (img.complete && !img.naturalWidth) fallback();
+  img.addEventListener('error', function () { if (img._swapped) { img._swapped = false; return; } fallback(); });
+  if (img.complete && !img.naturalWidth && !/-es\.png$/i.test(img.getAttribute('src') || '')) fallback();
 })();
 
 /* ---------- writers' room ---------- */
@@ -2233,7 +2249,7 @@ var Intro = (function () {
       .then(function () {
         var pictured = CAST.filter(function (n) { return CAST_NEW.indexOf(n) < 0 && n !== GUEST_STAR; });
         stage.innerHTML = '<img class="t-img t-starring roll" src="' + L(STARRING_FILE, STARRING_FILE_ES) + '" alt="' + L('Starring ', 'Elenco: ') + esc(pictured.map(function (n) { return L(n, CAST_ES[n]); }).join(', ')) + '">';
-        var im = $('img', stage); im.addEventListener('error', function () { starFailed = true; stage.innerHTML = textCredits(); });
+        var im = $('img', stage); im.addEventListener('error', function () { if (im._swapped) { im._swapped = false; return; } starFailed = true; stage.innerHTML = textCredits(); });
         void stage.offsetWidth; stage.classList.add('on');
         return sleep(10200).then(function () { if (id !== run) throw 'skip'; stage.classList.remove('on'); return sleep(450); });
       })

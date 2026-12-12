@@ -77,6 +77,7 @@ On a laptop, these keys work too:
 | A | Applause |
 | T | Sad trombone |
 | F | Full screen |
+| L | Switch between English and Spanish |
 
 The old `/#host` link now opens the host app.
 
@@ -88,7 +89,7 @@ To change the Secret Santa names or the starting teams, edit `PEOPLE` and `TEAMS
 - Phones set to Spanish open the site in Spanish automatically. Everyone else gets English. Each phone remembers the last choice.
 - Pitches arrive in Netlify in whatever language the guest wrote them in. The prompt they answered is saved with them in the language they saw it in.
 - Song titles stay in English (they're the real song names), except the theme and Phoebe's song, which are translated.
-- The host app is still English only.
+- The host app has its own Español / English button in its top bar, so it's there on every tab (on a laptop, press L). It remembers its own choice, separate from the site.
 
 ## Making changes
 
