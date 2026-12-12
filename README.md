@@ -1,6 +1,6 @@
 # Friendsmas 2026
 
-The party site for Friendsmas, season 15, on Saturday 19 December. It has three pages (Episode, Games and Extras), opening credits, a song for every page, a joke box called the writers' room, and a host app for running the night.
+The party site for Friendsmas, season 15, on Saturday 19 December. It has three pages (Episode, Games and Extras), opening credits, a song for every page, a joke box called the writers' room, a Spanish version, and a host app for running the night.
 
 ## What's in this folder
 
@@ -15,6 +15,7 @@ The party site for Friendsmas, season 15, on Saturday 19 December. It has three 
 | `title-episode.png`, `title-music.png` | Section titles on the Episode page |
 | `title-previously.png` | "Previously on Funmas…" title (Episode page and opening credits) |
 | `title-starring.png` | The cast list (Episode page and opening credits) |
+| `title-*-es.png` | Spanish versions of the seven title images above, used when the site is in Spanish |
 | `theme.mp3` | 8-bit theme, plays over the opening credits |
 | `episode.mp3` | Phoebe's Christmas song, plays on the Episode page |
 | `games.mp3` | Smelly Cat, plays on the Games page |
@@ -81,6 +82,14 @@ The old `/#host` link now opens the host app.
 
 To change the Secret Santa names or the starting teams, edit `PEOPLE` and `TEAMS` near the top of the script in `host.html`.
 
+## The Spanish version
+
+- The **Español** button in the menu (and **Ver en español** on the opening screen) switches the whole site to Colombian Spanish: every page, the opening credits, the games and their demos, the writers' room, the excuse generator, the gift ideas and the quiz. The same button then reads **English** to switch back.
+- Phones set to Spanish open the site in Spanish automatically. Everyone else gets English. Each phone remembers the last choice.
+- Pitches arrive in Netlify in whatever language the guest wrote them in. The prompt they answered is saved with them in the language they saw it in.
+- Song titles stay in English (they're the real song names), except the theme and Phoebe's song, which are translated.
+- The host app is still English only.
+
 ## Making changes
 
 The settings you're most likely to change are at the top of the script in `index.html`, under **EDIT ME**:
@@ -93,6 +102,8 @@ The settings you're most likely to change are at the top of the script in `index
 - `TRACKS`: the song for each page and game. To swap a song, replace the mp3 with a new one of the same name. A track with `loop: true` plays on repeat (the Candle Blow Out one does).
 
 Everything else on the page (the description, call sheet and Secret Santa rules) is plain text further down in `index.html`. If the date or details change, update `friendsmas-2026.ics` too, as it has its own copy.
+
+**Keeping the Spanish in step:** each piece of text on the page has its Spanish beside it in a `data-es="…"` attribute, so if you change a sentence, change its `data-es` too. In the script, games have `name_es` and `about_es`, tracks have `title_es` and `where_es`, and the lists ending in `_ES` (prompts, excuses, gift ideas, quiz and so on) are the Spanish copies of the English lists, in the same order. If you add a new game, give it a `name_es` and `about_es` too, or Spanish visitors will see the English.
 
 ## Good to know
 
